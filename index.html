@@ -15,7 +15,6 @@ a{cursor:pointer}
 .btn{border:none;cursor:pointer;padding:13px 16px;border-radius:14px;font-weight:800}
 .btn-grad{background:linear-gradient(90deg,#ff7a00,#ff2e8a);color:#fff}
 .btn-dark{background:#1a1a1a;color:#fff;border:1px solid #2a2a2a}
-.btn-ghost{background:#1f1f1f;color:#fff;border:1px solid #333;padding:10px 14px;border-radius:99px;font-weight:700;cursor:pointer}
 .wrap{max-width:520px;margin:0 auto;padding:14px 14px 100px}
 .field{width:100%;padding:13px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;margin:6px 0}
 select.field{appearance:none}
@@ -36,7 +35,6 @@ select.field{appearance:none}
 .gitem p{font-size:11px;margin:6px 0 0;color:#bbb}
 .cardBox{background:#141414;border:1px solid #222;border-radius:20px;padding:16px;margin-top:12px}
 .label{color:#888;font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:700}
-.big{font-size:28px;font-weight:800;font-family:'Space Grotesk'}
 .tx{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #222}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:flex-end;justify-content:center;z-index:60}
 .modal.on{display:flex}
@@ -46,20 +44,14 @@ select.field{appearance:none}
 .copy{word-break:break-all;background:#000;border:1px dashed #ff7a00;padding:10px;border-radius:12px;font-size:12px;color:#ffd9b0}
 .vcard{border-radius:24px;padding:18px;min-height:180px;background:linear-gradient(120deg,#0f0f0f,#2a0a2a 35%,#7c2d12 65%,#ff2e8a);position:relative;box-shadow:0 18px 40px rgba(255,46,138,.25)}
 .vcard.lock{filter:grayscale(1);opacity:.7}
-.num{font-size:19px;letter-spacing:1px;font-family:'Space Grotesk';margin:14px 0}
 .cryptoGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cry{background:#141414;border:1px solid #222;border-radius:18px;padding:12px;cursor:pointer}
 .billsGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .bill{background:#141414;border:1px solid #222;border-radius:18px;padding:14px;cursor:pointer}
-.bar{height:8px;background:#2a2a2a;border-radius:99px;overflow:hidden;margin:10px 0}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,#ff7a00,#ff2e8a,#a855f7)}
 .bottomNav{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:480px;background:#1a1a1a;border:1px solid #333;border-radius:99px;display:flex;justify-content:space-around;padding:8px;z-index:40}
 .bottomNav button{background:none;border:none;font-size:22px;cursor:pointer;padding:8px 16px;border-radius:99px}
 .bottomNav button.active{background:linear-gradient(90deg,#ff7a00,#ff2e8a)}
 .adminRow{display:flex;justify-content:space-between;gap:8px;padding:12px;border:1px solid #2a2a2a;border-radius:12px;margin:8px 0;flex-wrap:wrap;align-items:center;background:#0f0f0f}
-.switch{width:52px;height:28px;background:#22c55e;border-radius:99px;position:relative;cursor:pointer}
-.switch i{position:absolute;top:3px;right:3px;width:22px;height:22px;background:#fff;border-radius:50%}
-.switch.off{background:#333}.switch.off i{left:3px;right:auto}
 </style>
 </head>
 <body>
@@ -69,7 +61,7 @@ select.field{appearance:none}
 <div><a onclick="showHome()">Home</a><a onclick="goPage('billsPage')">Bills</a><a onclick="goPage('cardPage')">My Card</a></div>
 </div>
 
-<!-- HOME / LANDING -->
+<!-- HOME -->
 <div class="wrap" id="home">
 <div style="text-align:center;padding:10px 0 4px">
 <img src="logo.jpg" style="width:110px;border-radius:14px">
@@ -89,22 +81,23 @@ select.field{appearance:none}
 <div style="text-align:center;margin-top:10px"><a onclick="showAuth('login')" style="color:#888;font-size:13px">Already have account? Login here</a></div>
 </div>
 
-<!-- AUTH -->
+<!-- AUTH - FIXED -->
 <div class="auth" id="authBox">
 <img src="logo.jpg" style="width:150px;display:block;margin:0 auto 8px;border-radius:12px">
 <h2 id="authTitle" style="text-align:center">Create Account</h2>
+<p id="authSub" style="text-align:center;color:#aaa;font-size:13px;margin-top:-8px">Create your free CryptoBank wallet</p>
 <input class="field" id="auName" placeholder="Full Name">
 <input class="field" id="auEmail" placeholder="Email">
 <input class="field" id="auPhone" placeholder="Phone e.g. 0803...">
 <input class="field" id="auPass" type="password" placeholder="Password (6+)">
 <input class="field" id="auRef" placeholder="Referral Code (optional)">
-<button class="btn btn-grad" style="width:100%" onclick="doAuth()">Continue →</button>
+<button class="btn btn-grad" style="width:100%" id="authBtn" onclick="doAuth()">Create Account →</button>
 <p id="authMsg" style="color:#ff6b6b;text-align:center"></p>
-<p style="text-align:center"><span id="authSwitchText">Already have account?</span> <a onclick="toggleAuth(event)" style="color:#ff7a00">Login</a></p>
+<p style="text-align:center"><span id="authSwitchText">Already have account?</span> <a id="authSwitchLink" onclick="toggleAuth(event)" style="color:#ff7a00">Login</a></p>
 <button class="btn btn-dark" style="width:100%" onclick="showHome()">← Back</button>
 </div>
 
-<!-- ADMIN LOGIN HIDDEN -->
+<!-- ADMIN -->
 <div class="auth" id="adminBox">
 <h2 style="text-align:center">🔐 CryptoBank Admin</h2>
 <input class="field" id="adEmail" value="ajewoletemitope11@gmail.com">
@@ -161,7 +154,6 @@ select.field{appearance:none}
 <div class="cardBox"><b>Income sources</b><div id="incomeList" style="font-size:13px;margin-top:8px"></div></div>
 <div class="cardBox"><b>Recent Transactions</b><div id="txList"></div></div>
 </div>
-
 <div class="page" id="tradePage">
 <h2>Trade Crypto</h2>
 <p style="color:#aaa;font-size:13px">Buy / Sell crypto with Naira wallet. Rate: 1 BTC = ₦<span id="btcRateTxt">165,000,000</span></p>
@@ -169,38 +161,34 @@ select.field{appearance:none}
 <div class="cardBox"><b>Live Prices (₦)</b><div id="tradeList"></div></div>
 <button class="btn btn-dark" style="width:100%" onclick="goPage('dashPage')">← Back</button>
 </div>
-
 <div class="page" id="billsPage">
 <h2>Pay Bills</h2><p style="color:#aaa;font-size:13px">Pay with Naira wallet — Instant</p>
 <div class="billsGrid">
-<div class="bill" onclick="openBill('Airtime')"><b>Airtime</b><p style="color:#aaa;font-size:12px">Instant airtime top-up anytime, anywhere. Never run out of talk time again.</p><div style="font-size:22px">📞</div></div>
-<div class="bill" onclick="openBill('Data Bundles')"><b>Data Bundles</b><p style="color:#aaa;font-size:12px">Stay connected with affordable, fast data bundles for all networks.</p><div style="font-size:22px">📶</div></div>
-<div class="bill" onclick="openBill('Cable TV')"><b>Cable TV</b><p style="color:#aaa;font-size:12px">Renew your DSTV, GOTV and more. No queues, no stress.</p><div style="font-size:22px">📺</div></div>
-<div class="bill" onclick="openBill('Electricity')"><b>Electricity</b><p style="color:#aaa;font-size:12px">Pay your electricity bills in minutes. Light up your home hassle-free.</p><div style="font-size:22px">💡</div></div>
-<div class="bill" onclick="openBill('ePins')"><b>ePins</b><p style="color:#aaa;font-size:12px">Get airtime PINs instantly and securely for all major networks.</p><div style="font-size:22px">🎫</div></div>
-<div class="bill" onclick="openBill('Betting')"><b>Betting</b><p style="color:#aaa;font-size:12px">Fund your betting wallet quickly and securely. Play without delay.</p><div style="font-size:22px">🎲</div></div>
+<div class="bill" onclick="openBill('Airtime')"><b>Airtime</b><p style="color:#aaa;font-size:12px">Instant airtime top-up anytime, anywhere.</p><div style="font-size:22px">📞</div></div>
+<div class="bill" onclick="openBill('Data Bundles')"><b>Data Bundles</b><p style="color:#aaa;font-size:12px">Stay connected with affordable, fast data bundles.</p><div style="font-size:22px">📶</div></div>
+<div class="bill" onclick="openBill('Cable TV')"><b>Cable TV</b><p style="color:#aaa;font-size:12px">Renew your DSTV, GOTV and more.</p><div style="font-size:22px">📺</div></div>
+<div class="bill" onclick="openBill('Electricity')"><b>Electricity</b><p style="color:#aaa;font-size:12px">Pay your electricity bills in minutes.</p><div style="font-size:22px">💡</div></div>
+<div class="bill" onclick="openBill('ePins')"><b>ePins</b><p style="color:#aaa;font-size:12px">Get airtime PINs instantly and securely.</p><div style="font-size:22px">🎫</div></div>
+<div class="bill" onclick="openBill('Betting')"><b>Betting</b><p style="color:#aaa;font-size:12px">Fund your betting wallet quickly and securely.</p><div style="font-size:22px">🎲</div></div>
 </div>
 <div class="cardBox"><b>Bill Payment</b><select class="field" id="billType"><option>Airtime</option><option>Data Bundles</option><option>Cable TV</option><option>Electricity</option><option>ePins</option><option>Betting</option></select><input class="field" id="billPhone" placeholder="Phone / Meter / Smartcard Number"><input class="field" id="billAmt" type="number" placeholder="Amount ₦"><button class="btn btn-grad" style="width:100%" onclick="payBill()">Pay Bill →</button><p id="billMsg" style="font-size:13px;text-align:center"></p></div>
 <button class="btn btn-dark" style="width:100%" onclick="goPage('dashPage')">← Back</button>
 </div>
-
 <div class="page" id="cardPage">
 <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:22px" onclick="goPage('dashPage')">‹</span><h2 style="margin:0">My Card</h2><span>🔔</span></div>
 <div class="vcard" id="vcardBox" style="margin-top:14px"><div style="display:flex;justify-content:space-between"><b>✦ CryptoBank</b><span>⚠️</span></div><div style="font-size:26px;font-weight:800;margin-top:16px" id="cardBalTxt">$120 <span style="font-size:14px">◉</span></div><div id="cardNumTxt" style="font-size:16px">5623 **** **** 9543</div><div style="display:flex;justify-content:space-between;margin-top:14px"><span id="cardHolderTxt">Andre Uche</span><span>●●</span></div></div>
 <div style="display:flex;justify-content:space-around;text-align:center;margin:14px 0"><div onclick="fundCard()"><div style="background:#1a1a1a;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;border:1px solid #22c55e">⊕</div><p style="font-size:12px">Top up</p></div><div onclick="toggleFreeze()"><div style="background:#1a1a1a;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px">❄️</div><p style="font-size:12px">Freeze</p></div><div onclick="deleteCard()"><div style="background:#1a1a1a;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px">🗑️</div><p style="font-size:12px">Delete</p></div><div onclick="showCardDetails()"><div style="background:#1a1a1a;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px">ⓘ</div><p style="font-size:12px">Details</p></div></div>
 <div style="display:flex;justify-content:space-between"><b style="color:#888;font-size:12px;letter-spacing:1px">RECENT ACTIVITY</b></div>
 <div id="cardTxList"></div>
-<div class="cardBox" id="buyCardBox"><b>Get Your Virtual Card — $8 (₦<span id="cardPriceNaira">13,200</span>)</b><p style="color:#aaa;font-size:13px">One-time fee. Linked to your Naira wallet. Spend on Netflix, Amazon, Ads, Apple Pay.</p><button class="btn btn-grad" style="width:100%" onclick="buyCard()">Buy Virtual Card — ₦13,200 →</button></div>
+<div class="cardBox" id="buyCardBox"><b>Get Your Virtual Card — $8 (₦<span id="cardPriceNaira">13,200</span>)</b><p style="color:#aaa;font-size:13px">One-time fee. Linked to your Naira wallet.</p><button class="btn btn-grad" style="width:100%" onclick="buyCard()">Buy Virtual Card — ₦13,200 →</button></div>
 <button class="btn btn-dark" style="width:100%;margin-top:10px" onclick="goPage('dashPage')">← Back to Wallet</button>
 </div>
-
 <div class="page" id="analyticsPage">
 <h2>Analytics</h2>
 <div class="cardBox"><b>Total Income, Daily</b><p style="font-size:26px;font-weight:800">₦142.5k</p><div style="display:flex;gap:6px;align-items:flex-end;height:80px"><div style="flex:1;background:#333;height:30%"></div><div style="flex:1;background:#333;height:45%"></div><div style="flex:1;background:#333;height:35%"></div><div style="flex:1;background:linear-gradient(180deg,#ff7a00,#ff2e8a);height:90%"></div><div style="flex:1;background:#333;height:55%"></div><div style="flex:1;background:#333;height:40%"></div><div style="flex:1;background:#333;height:28%"></div></div></div>
 <div class="cardBox"><b>Income Sources</b><div id="analyticsIncome"></div></div>
 <button class="btn btn-dark" style="width:100%" onclick="goPage('dashPage')">← Back</button>
 </div>
-
 <div class="page" id="leaderPage">
 <h2>Leaderboard 🏆</h2><p style="color:#aaa;font-size:13px">Top earners this week</p>
 <div id="leaderList"></div>
@@ -238,14 +226,15 @@ function SP(p){localStorage.setItem('cbng_p',JSON.stringify(p))}
 function fmt(n){return '₦'+Number(n).toLocaleString('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function hideAll(){document.getElementById('home').style.display='none';document.getElementById('authBox').classList.remove('on');document.getElementById('adminBox').classList.remove('on');document.getElementById('app').classList.remove('on');document.getElementById('adminDash').classList.remove('on');document.getElementById('bottomNav').style.display='none'}
 function showHome(){hideAll();document.getElementById('home').style.display='block'}
-function showAuth(m){mode=m;hideAll();document.getElementById('authBox').classList.add('on');document.getElementById('authTitle').innerText=m=='signup'?'Create Account':'Welcome Back';document.getElementById('authSwitchText').innerText=m=='signup'?'Already have account?':'New here?'}
+// *** FIXED AUTH - LOGIN SHOWS ONLY EMAIL + PASSWORD ***
+function showAuth(m){mode=m;hideAll();var b=document.getElementById('authBox');b.classList.add('on');document.getElementById('authMsg').innerText='';if(m=='signup'){document.getElementById('authTitle').innerText='Create Account';document.getElementById('authSub').innerText='Create your free CryptoBank wallet';document.getElementById('authBtn').innerText='Create Account →';document.getElementById('authSwitchText').innerText='Already have account?';document.getElementById('authSwitchLink').innerText='Login';document.getElementById('auName').style.display='block';document.getElementById('auPhone').style.display='block';document.getElementById('auRef').style.display='block';}else{document.getElementById('authTitle').innerText='Welcome Back';document.getElementById('authSub').innerText='Login to your CryptoBank wallet';document.getElementById('authBtn').innerText='Login →';document.getElementById('authSwitchText').innerText='New here?';document.getElementById('authSwitchLink').innerText='Signup';document.getElementById('auName').style.display='none';document.getElementById('auPhone').style.display='none';document.getElementById('auRef').style.display='none';}}
 function toggleAuth(e){e.preventDefault();showAuth(mode=='signup'?'login':'signup')}
 function goPage(id){if(!cur) return showAuth('login');document.querySelectorAll('#app .page').forEach(function(p){p.classList.remove('on')});document.getElementById(id).classList.add('on');document.querySelectorAll('.bottomNav button').forEach(function(b){b.classList.remove('active')});if(id=='dashPage')document.getElementById('navHome').classList.add('active');window.scrollTo(0,0)}
 function openProfile(){alert('👤 Profile — CryptoBank NG\n\nName: '+cur.name+'\nEmail: '+cur.email+'\nPhone: '+(cur.phone||'')+'\nReferral: '+cur.refCode+'\nBalance: '+fmt(cur.balance)+'\nCard: '+(cur.hasCard?'Active':'No Card'))}
 function isAdminRoute(){var p=location.pathname.toLowerCase(),s=location.search.toLowerCase(),h=location.hash.toLowerCase();return p.indexOf('admin')>-1||s.indexOf('admin')>-1||h.indexOf('admin')>-1}
 function doAdmin(){var e=document.getElementById('adEmail').value.trim().toLowerCase(),p=document.getElementById('adPass').value;if(e=='ajewoletemitope11@gmail.com'&&(p=='admin123'||p=='Mikkymouses')){localStorage.setItem('cbng_admin','1');hideAll();document.getElementById('adminDash').classList.add('on');renderAdmin();toast('Welcome Admin 👑')}else document.getElementById('adMsg').innerText='Wrong admin'}
 function adminOut(){localStorage.removeItem('cbng_admin');showHome()}
-function doAuth(){var n=document.getElementById('auName').value.trim(),e=document.getElementById('auEmail').value.trim().toLowerCase(),ph=document.getElementById('auPhone').value.trim(),p=document.getElementById('auPass').value,ref=document.getElementById('auRef').value.trim().toUpperCase(),msg=document.getElementById('authMsg');if(mode=='signup'){if(!n||!e||!ph) return msg.innerText='Fill name, email, phone';if(!p||p.length<6) return msg.innerText='Password 6+';var u=GU();if(u.find(function(x){return x.email==e})) return msg.innerText='Email exists. Login.';var code=(n.split(' ')[0].toUpperCase()+'500');var nu={name:n,email:e,phone:ph,pass:p,balance:84500,hasCard:false,card:null,cardBal:0,cardTx:[],tx:[{label:'Welcome Bonus',amount:500,date:new Date().toLocaleString()}],spent:0,frozen:false,refCode:code,referredBy:ref,created:new Date().toLocaleString()};if(ref){var referrer=u.find(function(x){return x.refCode==ref});if(referrer){referrer.balance+=500;referrer.tx.push({label:'Referral Bonus +₦500',amount:500,date:new Date().toLocaleString()});SU(u);toast('Referrer got ₦500!')}}u.push(nu);SU(u);localStorage.setItem('cbng_cur',e);cur=nu;toast('Welcome '+n.split(' ')[0]+'! +₦500 bonus');openApp();}else{var f=GU().find(function(x){return x.email==e&&x.pass==p});if(!f) return msg.innerText='Wrong email or password.';localStorage.setItem('cbng_cur',e);cur=f;openApp();}}
+function doAuth(){var n=document.getElementById('auName').value.trim(),e=document.getElementById('auEmail').value.trim().toLowerCase(),ph=document.getElementById('auPhone').value.trim(),p=document.getElementById('auPass').value,ref=document.getElementById('auRef').value.trim().toUpperCase(),msg=document.getElementById('authMsg');if(mode=='signup'){if(!n||!e||!ph) return msg.innerText='Fill name, email, phone';if(!p||p.length<6) return msg.innerText='Password 6+';var u=GU();if(u.find(function(x){return x.email==e})) return msg.innerText='Email exists. Login.';var code=(n.split(' ')[0].toUpperCase()+'500');var nu={name:n,email:e,phone:ph,pass:p,balance:84500,hasCard:false,card:null,cardBal:0,cardTx:[],tx:[{label:'Welcome Bonus',amount:500,date:new Date().toLocaleString()}],spent:0,frozen:false,refCode:code,referredBy:ref,created:new Date().toLocaleString()};if(ref){var referrer=u.find(function(x){return x.refCode==ref});if(referrer){referrer.balance+=500;referrer.tx.push({label:'Referral Bonus +₦500',amount:500,date:new Date().toLocaleString()});SU(u);toast('Referrer got ₦500!')}}u.push(nu);SU(u);localStorage.setItem('cbng_cur',e);cur=nu;toast('Welcome '+n.split(' ')[0]+'! +₦500 bonus');openApp();}else{if(!e||!p) return msg.innerText='Enter email + password';var f=GU().find(function(x){return x.email==e&&x.pass==p});if(!f) return msg.innerText='Wrong email or password.';localStorage.setItem('cbng_cur',e);cur=f;openApp();}}
 function doLogout(){localStorage.removeItem('cbng_cur');cur=null;showHome()}
 function saveCur(){var u=GU(),i=u.findIndex(function(x){return x.email==cur.email});if(i>=0)u[i]=cur;SU(u)}
 function openApp(){hideAll();document.getElementById('app').classList.add('on');document.getElementById('bottomNav').style.display='flex';goPage('dashPage');renderAll()}
@@ -286,4 +275,4 @@ function deleteUser(email){if(!confirm('Delete '+email+'?'))return;SU(GU().filte
 window.onload=function(){calcTrade();if(isAdminRoute()){if(localStorage.getItem('cbng_admin')=='1'){hideAll();document.getElementById('adminDash').classList.add('on');renderAdmin();return}hideAll();document.getElementById('adminBox').classList.add('on');return}var e=localStorage.getItem('cbng_cur');if(e){var f=GU().find(function(x){return x.email==e});if(f){cur=f;openApp()}}}
 </script>
 </body>
-</html>
+  </html>
