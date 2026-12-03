@@ -57,14 +57,14 @@ select.field{appearance:none}
 <body>
 
 <div class="top">
-<img src="logo.jpg" class="logo-top" onclick="showHome()" style="cursor:pointer">
+<img src="logo(2).jpg" class="logo-top" onclick="showHome()" style="cursor:pointer">
 <div><a onclick="showHome()">Home</a><a onclick="goPage('billsPage')">Bills</a><a onclick="goPage('cardPage')">My Card</a></div>
 </div>
 
 <!-- HOME -->
 <div class="wrap" id="home">
 <div style="text-align:center;padding:10px 0 4px">
-<img src="logo.jpg" style="width:110px;border-radius:14px">
+<img src="logo(2).jpg" style="width:110px;border-radius:14px">
 <span style="display:inline-block;background:#1f1f1f;border:1px solid #ff7a00;padding:6px 10px;border-radius:99px;font-size:12px;margin-top:6px">● LIVE • NIGERIA • BTC • VISA</span>
 <h1 style="font-family:'Space Grotesk';font-size:34px;line-height:1.05">Your Crypto Bank.<br>Fund with <span style="color:#ff7a00">Bitcoin.</span><br>Spend Anywhere.</h1>
 <p style="color:#aaa">Deposit BTC → Get ₦ instantly. Withdraw to any Nigerian bank. Pay bills. Use Virtual Card online.</p>
@@ -83,7 +83,7 @@ select.field{appearance:none}
 
 <!-- AUTH - FIXED -->
 <div class="auth" id="authBox">
-<img src="logo.jpg" style="width:150px;display:block;margin:0 auto 8px;border-radius:12px">
+<img src="logo(2).jpg" style="width:150px;display:block;margin:0 auto 8px;border-radius:12px">
 <h2 id="authTitle" style="text-align:center">Create Account</h2>
 <p id="authSub" style="text-align:center;color:#aaa;font-size:13px;margin-top:-8px">Create your free CryptoBank wallet</p>
 <input class="field" id="auName" placeholder="Full Name">
@@ -226,7 +226,6 @@ function SP(p){localStorage.setItem('cbng_p',JSON.stringify(p))}
 function fmt(n){return '₦'+Number(n).toLocaleString('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function hideAll(){document.getElementById('home').style.display='none';document.getElementById('authBox').classList.remove('on');document.getElementById('adminBox').classList.remove('on');document.getElementById('app').classList.remove('on');document.getElementById('adminDash').classList.remove('on');document.getElementById('bottomNav').style.display='none'}
 function showHome(){hideAll();document.getElementById('home').style.display='block'}
-// *** FIXED AUTH - LOGIN SHOWS ONLY EMAIL + PASSWORD ***
 function showAuth(m){mode=m;hideAll();var b=document.getElementById('authBox');b.classList.add('on');document.getElementById('authMsg').innerText='';if(m=='signup'){document.getElementById('authTitle').innerText='Create Account';document.getElementById('authSub').innerText='Create your free CryptoBank wallet';document.getElementById('authBtn').innerText='Create Account →';document.getElementById('authSwitchText').innerText='Already have account?';document.getElementById('authSwitchLink').innerText='Login';document.getElementById('auName').style.display='block';document.getElementById('auPhone').style.display='block';document.getElementById('auRef').style.display='block';}else{document.getElementById('authTitle').innerText='Welcome Back';document.getElementById('authSub').innerText='Login to your CryptoBank wallet';document.getElementById('authBtn').innerText='Login →';document.getElementById('authSwitchText').innerText='New here?';document.getElementById('authSwitchLink').innerText='Signup';document.getElementById('auName').style.display='none';document.getElementById('auPhone').style.display='none';document.getElementById('auRef').style.display='none';}}
 function toggleAuth(e){e.preventDefault();showAuth(mode=='signup'?'login':'signup')}
 function goPage(id){if(!cur) return showAuth('login');document.querySelectorAll('#app .page').forEach(function(p){p.classList.remove('on')});document.getElementById(id).classList.add('on');document.querySelectorAll('.bottomNav button').forEach(function(b){b.classList.remove('active')});if(id=='dashPage')document.getElementById('navHome').classList.add('active');window.scrollTo(0,0)}
@@ -275,4 +274,4 @@ function deleteUser(email){if(!confirm('Delete '+email+'?'))return;SU(GU().filte
 window.onload=function(){calcTrade();if(isAdminRoute()){if(localStorage.getItem('cbng_admin')=='1'){hideAll();document.getElementById('adminDash').classList.add('on');renderAdmin();return}hideAll();document.getElementById('adminBox').classList.add('on');return}var e=localStorage.getItem('cbng_cur');if(e){var f=GU().find(function(x){return x.email==e});if(f){cur=f;openApp()}}}
 </script>
 </body>
-  </html>
+</html>
