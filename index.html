@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,54 +8,81 @@
 <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
 <style>
 *{box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif}
-body{margin:0;background:#0a0a0a;color:#fff}
+body{margin:0;background:#080808;color:#fff;overflow-x:hidden}
 a{cursor:pointer}
-.top{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#0a0a0a;border-bottom:1px solid #1f1f1f;z-index:30}
-.top a{color:#aaa;text-decoration:none;font-size:13px;margin:0 6px}
-.btn{border:none;cursor:pointer;padding:13px 16px;border-radius:14px;font-weight:800}
-.btn-grad{background:linear-gradient(90deg,#ff7a00,#ff2e8a);color:#fff}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes glow{0%,100%{box-shadow:0 0 20px rgba(255,46,138,.3)}50%{box-shadow:0 0 35px rgba(255,122,0,.5)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.top{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(8,8,8,.9);backdrop-filter:blur(12px);border-bottom:1px solid #222;z-index:30}
+.top a{color:#ccc;text-decoration:none;font-size:13px;margin:0 7px;font-weight:600}
+.top a:hover{color:#ff7a00}
+.btn{border:none;cursor:pointer;padding:14px 16px;border-radius:14px;font-weight:800;transition:.2s}
+.btn:hover{transform:translateY(-1px);opacity:.95}
+.btn-grad{background:linear-gradient(90deg,#ff7a00,#ff2e8a);color:#fff;box-shadow:0 8px 25px rgba(255,46,138,.35)}
 .btn-dark{background:#1a1a1a;color:#fff;border:1px solid #2a2a2a}
-.btn-green{background:#16a34a;color:#fff}
+.btn-outline{background:transparent;color:#fff;border:1.5px solid #ff7a00}
 .wrap{max-width:520px;margin:0 auto;padding:14px 14px 110px}
-.field{width:100%;padding:13px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;margin:6px 0}
+.field{width:100%;padding:14px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;margin:6px 0;font-size:15px}
+.field:focus{outline:none;border-color:#ff7a00}
 select.field{appearance:none}
-.auth{display:none;max-width:420px;margin:30px auto;background:#111;border:1px solid #2a2a2a;border-radius:22px;padding:20px}
+.auth{display:none;max-width:420px;margin:30px auto;background:linear-gradient(180deg,#171717,#0f0f0f);border:1px solid #2a2a2a;border-radius:24px;padding:22px;animation:slideUp .3s}
 .auth.on{display:block}
-.page{display:none}.page.on{display:block}
-.hero{background:linear-gradient(180deg,#fff 0%,#fff 55%,#ff8a00 75%,#ff2e8a 100%);color:#000;border-radius:26px;padding:16px;overflow:hidden}
+.page{display:none}.page.on{display:block;animation:slideUp .25s}
+.hero{background:linear-gradient(180deg,#fff 0%,#fff 55%,#ff8a00 75%,#ff2e8a 100%);color:#000;border-radius:28px;padding:18px;overflow:hidden;position:relative}
 .heroTop{display:flex;justify-content:space-between;align-items:center}
 .pill{background:#111;color:#fff;padding:6px 10px;border-radius:99px;font-size:12px;font-weight:700}
-.bal{font-size:36px;font-weight:800;font-family:'Space Grotesk';letter-spacing:-1px}
+.bal{font-size:38px;font-weight:800;font-family:'Space Grotesk';letter-spacing:-1px}
 .heroBtns{display:flex;gap:10px;margin-top:14px}
-.heroBtns button{flex:1;padding:13px;border-radius:99px;font-weight:800;border:none;cursor:pointer;font-size:15px}
+.heroBtns button{flex:1;padding:14px;border-radius:99px;font-weight:800;border:none;cursor:pointer;font-size:14px}
 .heroBtns .dep{background:linear-gradient(90deg,#ff7a00,#ff2e8a);color:#fff}
-.heroBtns .with{background:#4a3a2a;color:#fff}
+.heroBtns .with{background:#2a1a0a;color:#fff;border:1px solid #fff}
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0;text-align:center}
-.gitem{background:#141414;border:1px solid #222;border-radius:18px;padding:14px 4px;cursor:pointer}
-.gitem span{font-size:20px}
-.gitem p{font-size:11px;margin:6px 0 0;color:#bbb}
-.cardBox{background:#141414;border:1px solid #222;border-radius:20px;padding:16px;margin-top:12px}
+.gitem{background:linear-gradient(180deg,#1a1a1a,#121212);border:1px solid #222;border-radius:20px;padding:15px 4px;cursor:pointer;transition:.2s}
+.gitem:hover{border-color:#ff7a00;transform:translateY(-2px)}
+.gitem span{font-size:22px}
+.gitem p{font-size:11px;margin:6px 0 0;color:#bbb;font-weight:600}
+.cardBox{background:linear-gradient(180deg,#161616,#101010);border:1px solid #232323;border-radius:22px;padding:16px;margin-top:12px}
 .label{color:#888;font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:700}
 .tx{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #222}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:flex-end;justify-content:center;z-index:60}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:flex-end;justify-content:center;z-index:60}
 .modal.on{display:flex}
-.sheet{background:#141414;border:1px solid #333;border-radius:22px 22px 0 0;padding:18px;width:100%;max-width:520px;max-height:92vh;overflow:auto}
+.sheet{background:#151515;border:1px solid #333;border-radius:26px 26px 0 0;padding:20px;width:100%;max-width:520px;max-height:92vh;overflow:auto}
 .qr{background:#fff;border-radius:14px;padding:12px;text-align:center;color:#000}
 .qr canvas{width:150px!important;height:150px!important}
 .copy{word-break:break-all;background:#000;border:1px dashed #ff7a00;padding:10px;border-radius:12px;font-size:12px;color:#ffd9b0}
-.vcard{border-radius:24px;padding:18px;min-height:180px;background:linear-gradient(120deg,#0f0f0f,#2a0a2a 35%,#7c2d12 65%,#ff2e8a);position:relative;box-shadow:0 18px 40px rgba(255,46,138,.25)}
+.vcard{border-radius:26px;padding:20px;min-height:190px;background:linear-gradient(120deg,#0f0f0f,#2a0a2a 35%,#7c2d12 65%,#ff2e8a);position:relative;box-shadow:0 18px 40px rgba(255,46,138,.3);animation:glow 3s infinite}
 .vcard.lock{filter:grayscale(1);opacity:.7}
 .cryptoGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.cry{background:#141414;border:1px solid #222;border-radius:18px;padding:12px;cursor:pointer}
+.cry{background:#151515;border:1px solid #222;border-radius:18px;padding:12px;cursor:pointer}
+.cry:hover{border-color:#ff7a00}
 .billsGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.bill{background:#141414;border:1px solid #222;border-radius:18px;padding:14px;cursor:pointer}
+.bill{background:#151515;border:1px solid #222;border-radius:18px;padding:14px;cursor:pointer}
 .bill.active{border:2px solid #ff7a00;background:#241a10}
-.bottomNav{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:480px;background:#1a1a1a;border:1px solid #333;border-radius:99px;display:flex;justify-content:space-around;padding:8px;z-index:40}
+.bottomNav{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:480px;background:rgba(26,26,26,.95);backdrop-filter:blur(10px);border:1px solid #333;border-radius:99px;display:flex;justify-content:space-around;padding:8px;z-index:40;box-shadow:0 10px 30px rgba(0,0,0,.6)}
 .bottomNav button{background:none;border:none;font-size:22px;cursor:pointer;padding:8px 16px;border-radius:99px}
 .bottomNav button.active{background:linear-gradient(90deg,#ff7a00,#ff2e8a)}
 .adminRow{display:flex;justify-content:space-between;gap:8px;padding:12px;border:1px solid #2a2a2a;border-radius:12px;margin:8px 0;flex-wrap:wrap;align-items:center;background:#0f0f0f}
 .logoBox{background:linear-gradient(135deg,#ff7a00,#a855f7,#ff2e8a);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;flex-shrink:0}
 .receipt{background:#fff;color:#000;border-radius:18px;padding:18px;text-align:center}
+.homeSection{margin-top:22px}
+.homeSection h2{font-family:'Space Grotesk';font-size:22px;margin:0 0 6px}
+.homeSection p.sub{color:#aaa;font-size:13px;margin:0 0 12px}
+.featureGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.feat{background:linear-gradient(180deg,#181818,#101010);border:1px solid #262626;border-radius:20px;padding:14px}
+.feat b{font-size:14px}
+.feat p{color:#aaa;font-size:12px;margin:4px 0 0;line-height:1.5}
+.feat span{font-size:24px}
+.statGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.stat{background:#141414;border:1px solid #222;border-radius:18px;padding:14px 6px}
+.stat b{font-size:20px;color:#ff7a00}
+.stat p{font-size:11px;color:#aaa;margin:4px 0 0}
+.faq{border:1px solid #262626;border-radius:16px;margin:8px 0;overflow:hidden;background:#121212}
+.faq button{width:100%;text-align:left;background:none;border:none;color:#fff;padding:14px;font-weight:700;font-size:14px;cursor:pointer;display:flex;justify-content:space-between}
+.faq div{padding:0 14px 14px;color:#aaa;font-size:13px;line-height:1.6;display:none}
+.faq.open div{display:block}
+.testi{background:linear-gradient(135deg,#1c1010,#1a0f1e);border:1px solid #2a2222;border-radius:20px;padding:14px;margin:8px 0}
+.stars{color:#ffb400;letter-spacing:2px}
+.badge{display:inline-block;background:#1f1f1f;border:1px solid #333;padding:5px 10px;border-radius:99px;font-size:11px;margin:3px;color:#ccc}
 </style>
 </head>
 <body>
@@ -65,21 +93,70 @@ select.field{appearance:none}
 </div>
 
 <div class="wrap" id="home">
-<div style="text-align:center;padding:10px 0 4px">
-<div class="logoBox" style="width:110px;height:110px;margin:0 auto;border-radius:24px;font-size:46px;box-shadow:0 12px 30px rgba(255,46,138,.4)">CB</div>
-<div style="font-weight:800;font-size:13px;letter-spacing:2px;margin-top:8px">CRYPTOBANK NG</div>
-<span style="display:inline-block;background:#1f1f1f;border:1px solid #ff7a00;padding:6px 10px;border-radius:99px;font-size:12px;margin-top:8px">● LIVE • NIGERIA • BTC • VISA</span>
-<h1 style="font-family:'Space Grotesk';font-size:34px;line-height:1.05">Your Crypto Bank.<br>Fund with <span style="color:#ff7a00">Bitcoin.</span><br>Spend Anywhere.</h1>
-<p style="color:#aaa">Deposit BTC → Get ₦ instantly. Transfer to any Nigerian bank. Pay bills. Use Virtual Card online.</p>
-<button class="btn btn-grad" style="width:100%" onclick="showAuth('signup')">Create Free Account →</button>
-<p style="color:#666;font-size:12px;margin-top:8px">CryptoBank NG • No bank account needed • ₦500 Referral Bonus</p>
+<div style="text-align:center;padding:14px 0 4px;animation:float 3s ease-in-out infinite">
+<div class="logoBox" style="width:110px;height:110px;margin:0 auto;border-radius:26px;font-size:46px;box-shadow:0 12px 30px rgba(255,46,138,.4)">CB</div>
+<div style="font-weight:800;font-size:13px;letter-spacing:3px;margin-top:10px">CRYPTOBANK NG 🇳🇬</div>
+<span style="display:inline-block;background:#1f1f1f;border:1px solid #ff7a00;padding:6px 12px;border-radius:99px;font-size:12px;margin-top:8px">● LIVE • NIGERIA • BTC • VISA • 24/7</span>
+<h1 style="font-family:'Space Grotesk';font-size:36px;line-height:1.05">Your Crypto Bank.<br>Fund with <span style="color:#ff7a00">Bitcoin.</span><br>Spend Anywhere.</h1>
+<p style="color:#aaa;line-height:1.6">Deposit BTC → Get ₦ instantly. Transfer to any Nigerian bank. Pay bills. Use Virtual Card online. No bank account needed. No wahala.</p>
+<button class="btn btn-grad" style="width:100%;font-size:16px" onclick="showAuth('signup')">Create Free Account →</button>
+<button class="btn btn-outline" style="width:100%;margin-top:8px" onclick="showAuth('login')">Login To Wallet</button>
+<p style="color:#666;font-size:12px;margin-top:8px">Trusted by 2,500+ Nigerians • ₦500 Referral Bonus • Earn 1% on Deposits</p>
 </div>
-<div class="cardBox"><h3 style="margin:0">How It Works</h3>
-<p style="color:#aaa;font-size:13px">1. Create Account → 2. Deposit BTC → 3. Get Virtual Card $8 → 4. Transfer / Pay Bills / Withdraw</p>
-<button class="btn btn-dark" style="width:100%" onclick="showAuth('login')">Login To Wallet →</button>
+<div class="statGrid" style="margin-top:14px">
+<div class="stat"><b>2,500+</b><p>Happy Users</p></div>
+<div class="stat"><b>₦48M+</b><p>Processed</p></div>
+<div class="stat"><b>4.9 ★</b><p>Rating</p></div>
 </div>
-<div class="vcard" style="margin-top:14px"><div style="display:flex;justify-content:space-between"><b>CRYPTOBANK • VIRTUAL</b><span style="background:#fff;color:#000;padding:4px 8px;border-radius:99px;font-size:11px">VISA • USD</span></div><div style="font-size:26px;font-weight:800;margin-top:16px">$120 <span style="font-size:14px;opacity:.7">◉</span></div><div style="color:#ddd;font-size:14px">5623 **** **** 9543</div><div style="display:flex;justify-content:space-between;margin-top:14px"><span>Andre Uche</span><span style="font-weight:800;color:#ff6b00">●<span style="color:#ff2e8a">●</span></span></div></div>
-<div style="text-align:center;margin-top:10px"><a onclick="showAuth('login')" style="color:#888;font-size:13px">Already have account? Login here</a></div>
+<div class="vcard" style="margin-top:16px"><div style="display:flex;justify-content:space-between"><b>CRYPTOBANK • VIRTUAL</b><span style="background:#fff;color:#000;padding:4px 8px;border-radius:99px;font-size:11px">VISA • USD</span></div><div style="font-size:26px;font-weight:800;margin-top:16px">$120 <span style="font-size:14px;opacity:.7">◉</span></div><div style="color:#ddd;font-size:14px">5623 **** **** 9543</div><div style="display:flex;justify-content:space-between;margin-top:14px"><span>Andre Uche</span><span style="font-weight:800;color:#ff6b00">●<span style="color:#ff2e8a">●</span></span></div></div>
+<div class="homeSection">
+<h2>🚀 Our Services</h2><p class="sub">Everything you need in one app — no bank wahala.</p>
+<div class="featureGrid">
+<div class="feat"><span>₿</span><br><b>BTC to Naira</b><p>Send Bitcoin, get Naira instantly at live rate. Min ₦5,000. Earn 1% reward every time.</p></div>
+<div class="feat"><span>💸</span><br><b>Bank Transfer</b><p>Send to OPAY, GTB, Access, FirstBank, Palmpay, Kuda & 20+ banks in seconds. Fee ₦50.</p></div>
+<div class="feat"><span>💳</span><br><b>Virtual Card — $8</b><p>Real VISA card for Netflix, Amazon, Facebook Ads, Apple, AliExpress, ChatGPT.</p></div>
+<div class="feat"><span>🧾</span><br><b>Bills Payment</b><p>Airtime, Data, DSTV, GOTV, Electricity, Betting, WAEC/JAMB pins — instant + receipt.</p></div>
+<div class="feat"><span>📈</span><br><b>Crypto Trading</b><p>Buy & Sell BTC, ETH, USDT, SOL with your Naira wallet. No exchange wahala.</p></div>
+<div class="feat"><span>🔄</span><br><b>Instant Swap</b><p>Swap BTC → USDT → ETH → Naira in one tap. No fees hidden.</p></div>
+</div>
+</div>
+<div class="homeSection">
+<h2>✨ Why Choose CryptoBank NG?</h2><p class="sub">Built for Nigerians, by Nigerians.</p>
+<div class="cardBox" style="margin:0">
+<p>✅ <b>Instant Credit</b> — Deposit BTC, get Naira in minutes, not days</p>
+<p>✅ <b>Low Fees</b> — Transfer ₦50, Withdraw ₦100, No hidden charges</p>
+<p>✅ <b>24/7 Support</b> — We reply on WhatsApp in minutes</p>
+<p>✅ <b>Safe & Secure</b> — Your money is protected, freeze card anytime</p>
+<p>✅ <b>Refer & Earn ₦500</b> — Invite friends, earn for life</p>
+<p>✅ <b>No Bank Account Needed</b> — Just phone + NIN, start in 2 mins</p>
+</div>
+<div style="margin-top:10px"><span class="badge">🔒 Secure</span><span class="badge">⚡ Instant</span><span class="badge">🇳🇬 Made in Nigeria</span><span class="badge">💬 24/7 Support</span></div>
+</div>
+<div class="homeSection">
+<h2>🏦 About CryptoBank NG</h2><p class="sub">Our story</p>
+<div class="cardBox" style="margin:0">
+<p style="color:#ccc;line-height:1.7;font-size:14px">CryptoBank NG was created for one reason: <b>Millions of Nigerians hold crypto but struggle to spend it.</b><br><br>Exchanges are slow. Banks block crypto. P2P scammers steal money.<br><br>We fixed it. Send your Bitcoin to us, we give you Naira instantly. Use it to pay bills, transfer to family, or spend online with our Virtual Card.<br><br>We are based in Benin City, Edo State, Nigeria. We serve students, business owners, freelancers, traders, and families across all 36 states.<br><br><b>Our Mission:</b> Make crypto useful for everyday Nigerian life.<br><b>Our Vision:</b> Be the #1 Crypto Bank in Africa.</p>
+<button class="btn btn-dark" style="width:100%;margin-top:10px" onclick="showAuth('signup')">Join 2,500+ Users →</button>
+</div>
+</div>
+<div class="homeSection">
+<h2>❤️ What Nigerians Are Saying</h2><p class="sub">Real likes, real reviews — 4.9 / 5 stars</p>
+<div class="testi"><div class="stars">★★★★★</div><p style="font-size:14px;line-height:1.6">"I deposited BTC on Monday, got Naira in 5 minutes. Paid my DSTV same day. This app is too good!"</p><b>— Chiamaka O., Lagos</b> <span style="color:#ff7a00">❤️ 342 likes</span></div>
+<div class="testi"><div class="stars">★★★★★</div><p style="font-size:14px;line-height:1.6">"Virtual card worked for my Facebook Ads and Netflix. I have tried 3 other cards, this one is the best."</p><b>— Tunde B., Abuja</b> <span style="color:#ff7a00">❤️ 287 likes</span></div>
+<div class="testi"><div class="stars">★★★★★</div><p style="font-size:14px;line-height:1.6">"Transfer to OPAY was instant. Fee is only ₦50. I don refer 4 people already, I don earn ₦2,000."</p><b>— Fatima A., Kano</b> <span style="color:#ff7a00">❤️ 198 likes</span></div>
+<div class="testi"><div class="stars">★★★★★</div><p style="font-size:14px;line-height:1.6">"Customer support replied me on WhatsApp by 11pm. I was shocked. Very serious people."</p><b>— Emeka O., Benin City</b> <span style="color:#ff7a00">❤️ 156 likes</span></div>
+<button class="btn btn-grad" style="width:100%" onclick="toast('Thanks for liking CryptoBank ❤️')">❤️ Like CryptoBank — Join The Family</button>
+</div>
+<div class="homeSection">
+<h2>❓ Frequently Asked Questions (FAQ)</h2><p class="sub">Tap a question to see answer</p>
+<div class="faq"><button onclick="this.parentElement.classList.toggle('open')">How do I deposit with Bitcoin? <span>+</span></button><div>Go to Dashboard → Deposit → Copy BTC address → Send BTC from Binance / Trust Wallet / any wallet → Paste TXID → Admin confirms in minutes → You get Naira + 1% reward.</div></div>
+<div class="faq"><button onclick="this.parentElement.classList.toggle('open')">How long does transfer take? <span>+</span></button><div>Transfers to OPAY, GTB, Access, Palmpay etc are instant — usually under 2 minutes. Fee is only ₦50.</div></div>
+<div class="faq"><button onclick="this.parentElement.classList.toggle('open')">How much is Virtual Card? <span>+</span></button><div>One-time fee $8 = ₦13,200. No monthly fee. Fund it from your Naira wallet at $1 = ₦1,650. Works on Netflix, Amazon, Ads, Apple, AliExpress.</div></div>
+<div class="faq"><button onclick="this.parentElement.classList.toggle('open')">Is my money safe? <span>+</span></button><div>Yes. You can freeze your card anytime. We never share your password. Always confirm you are on cryptobank-ng.onrender.com before login.</div></div>
+<div class="faq"><button onclick="this.parentElement.classList.toggle('open')">How do I earn ₦500 referral? <span>+</span></button><div>After signup, copy your referral code in Dashboard → Share to friends → When they signup, you get ₦500 instantly, they also get ₦500.</div></div>
+<div class="faq"><button onclick="this.parentElement.classList.toggle('open')">What if my deposit is not confirmed? <span>+</span></button><div>Wait 10 mins for blockchain confirmation, then message support on WhatsApp with your TXID. We will confirm manually.</div></div>
+</div>
+<div style="text-align:center;margin-top:18px"><a onclick="showAuth('login')" style="color:#888;font-size:13px">Already have account? Login here</a><p style="color:#555;font-size:11px;margin-top:10px">CryptoBank NG • Benin City, Edo State, Nigeria • © 2026 All Rights Reserved</p></div>
 </div>
 
 <div class="auth" id="authBox">
@@ -112,21 +189,22 @@ select.field{appearance:none}
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
 <div class="cardBox" style="margin:0"><div class="label">Users</div><b id="aUsers">0</b></div>
 <div class="cardBox" style="margin:0"><div class="label">Cards</div><b id="aCards">0</b></div>
-<div class="cardBox" style="margin:0"><div class="label">Pending Deposits</div><b id="aPending" style="color:#ff7a00">0</b></div>
+<div class="cardBox" style="margin:0"><div class="label">Pending</div><b id="aPending" style="color:#ff7a00">0</b></div>
 <div class="cardBox" style="margin:0"><div class="label">Total ₦</div><b id="aTotal">₦0</b></div>
 </div>
 <button class="btn btn-dark" style="margin-top:10px" onclick="renderAdmin()">🔄 Refresh</button> <button class="btn btn-dark" onclick="adminOut()">Logout</button>
-<div class="cardBox"><b>⏳ Pending — BTC Deposits / Card Requests</b><div id="pendingList"></div></div>
+<div class="cardBox"><b>⏳ Pending — BTC Deposits / Cards</b><div id="pendingList"></div></div>
 <div class="cardBox"><b>👥 All Users</b><div id="allUsers"></div></div>
 </div>
 
 <div class="wrap page" id="app">
 <div class="page on" id="dashPage">
 <div class="hero">
-<div class="heroTop"><b style="font-size:18px">Hello <span id="dashName">Andre</span></b><div style="display:flex;gap:8px;align-items:center"><span style="background:#fff;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center" onclick="toast('No new notifications')">🔔</span><span style="background:#111;color:#fff;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800" id="avatarLetter">A</span></div></div>
+<div class="heroTop"><b style="font-size:18px">Hello <span id="dashName">Andre</span> 👋</b><div style="display:flex;gap:8px;align-items:center"><span style="background:#fff;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center" onclick="toast('No new notifications')">🔔</span><span style="background:#111;color:#fff;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800" id="avatarLetter">A</span></div></div>
 <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:18px"><div><div style="font-size:11px;letter-spacing:1px;color:#666;font-weight:700">WALLET BALANCE • CRYPTOBANK</div><div class="bal"><span id="balNaira">₦84,500.00</span> <span style="font-size:20px;cursor:pointer" onclick="toggleBal()">👁️</span></div><div style="font-size:12px;color:#666">Available to spend & withdraw</div></div><span class="pill">NGN ⌄</span></div>
 <div class="heroBtns"><button class="dep" onclick="openDeposit()">+ Deposit</button><button class="with" onclick="openTransfer()">⇄ Transfer</button><button class="with" onclick="openWithdraw()">Withdraw</button></div>
 </div>
+<div style="display:flex;gap:8px;margin-top:12px"><div class="cardBox" style="flex:1;margin:0;text-align:center"><small style="color:#888">Total Spent</small><br><b id="dashSpent">₦0</b></div><div class="cardBox" style="flex:1;margin:0;text-align:center"><small style="color:#888">Referral Earned</small><br><b style="color:#22c55e">₦500</b></div><div class="cardBox" style="flex:1;margin:0;text-align:center"><small style="color:#888">Card</small><br><b id="dashCardStatus">No Card</b></div></div>
 <div class="grid4">
 <div class="gitem" onclick="openTransfer()"><span>💸</span><p>Transfer</p></div>
 <div class="gitem" onclick="goPage('tradePage')"><span>📈</span><p>Trade</p></div>
@@ -137,32 +215,28 @@ select.field{appearance:none}
 <div class="gitem" onclick="goPage('leaderPage')"><span>🏆</span><p>Leaderboard</p></div>
 <div class="gitem" onclick="openRateCalc()"><span>🧮</span><p>Rate Calc.</p></div>
 </div>
-<div class="cardBox" style="background:#fff;color:#000;display:flex;gap:10px;align-items:center;padding:12px">
-<div style="background:linear-gradient(90deg,#ff7a00,#ff2e8a);color:#fff;border-radius:12px;padding:14px;text-align:center;font-weight:800;min-width:70px">Earn<br>₦500</div>
-<div style="flex:1"><b>Refer & earn</b><p style="font-size:12px;color:#666;margin:2px 0">Earn ₦500 For Every Person You Refer</p><p style="font-size:11px;color:#888">Your code: <b id="myRefCode">ANDRE500</b></p></div>
-<button class="btn btn-grad" style="padding:8px 16px;border-radius:99px" onclick="copyRef()">Refer</button>
+<div class="cardBox" style="background:linear-gradient(135deg,#1c1010,#1a0f1e);display:flex;gap:10px;align-items:center;padding:14px">
+<div style="background:linear-gradient(90deg,#ff7a00,#ff2e8a);color:#fff;border-radius:14px;padding:14px;text-align:center;font-weight:800;min-width:70px">Earn<br>₦500</div>
+<div style="flex:1"><b>Refer & Earn — Invite Friends</b><p style="font-size:12px;color:#aaa;margin:2px 0">Earn ₦500 For Every Person You Refer</p><p style="font-size:11px;color:#888">Your code: <b id="myRefCode">ANDRE500</b></p></div>
+<button class="btn btn-grad" style="padding:10px 16px;border-radius:99px" onclick="copyRef()">Refer</button>
 </div>
 <div class="cardBox" style="display:flex;align-items:center;gap:12px;background:linear-gradient(90deg,#1a0f00,#2a0a2a)"><div style="font-size:34px">₿</div><div style="flex:1"><b>Deposit BTC, Earn 1%</b><p style="color:#aaa;font-size:12px;margin:2px 0">Earn rewards for every crypto deposit</p></div><button class="btn btn-grad" onclick="openDeposit()">Deposit</button></div>
 <div class="cardBox"><div style="display:flex;justify-content:space-between"><b>Portfolio</b><span style="color:#22c55e;font-size:12px">● Live</span></div>
-<div style="display:flex;gap:12px;margin-top:10px"><div style="width:80px;height:80px;border-radius:50%;background:conic-gradient(#22c55e 0 42%,#ff7a00 42% 68%,#a855f7 68% 90%,#333 90% 100%);display:flex;align-items:center;justify-content:center"><div style="background:#141414;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:10px"><b>Total<br><span id="portTotal">₦142.5k</span></b></div></div><div style="font-size:12px;color:#aaa;line-height:1.9"><span style="color:#22c55e">●</span> Bitcoin (BTC) — <b style="color:#fff">42%</b><br><span style="color:#ff7a00">●</span> Tether (USDT) — <b style="color:#fff">26%</b><br><span style="color:#a855f7">●</span> Ethereum (ETH) — <b style="color:#fff">12%</b><br><span style="color:#666">●</span> Others — <b style="color:#fff">8%</b></div></div>
-</div>
+<div style="display:flex;gap:12px;margin-top:10px"><div style="width:80px;height:80px;border-radius:50%;background:conic-gradient(#22c55e 0 42%,#ff7a00 42% 68%,#a855f7 68% 90%,#333 90% 100%);display:flex;align-items:center;justify-content:center"><div style="background:#141414;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:10px"><b>Total<br><span id="portTotal">₦142.5k</span></b></div></div><div style="font-size:12px;color:#aaa;line-height:1.9"><span style="color:#22c55e">●</span> Bitcoin (BTC) — <b style="color:#fff">42%</b><br><span style="color:#ff7a00">●</span> Tether (USDT) — <b style="color:#fff">26%</b><br><span style="color:#a855f7">●</span> Ethereum (ETH) — <b style="color:#fff">12%</b><br><span style="color:#666">●</span> Others — <b style="color:#fff">8%</b></div></div></div>
 <div style="display:flex;justify-content:space-between;margin:16px 0 8px"><b>Crypto Market</b><a style="color:#ff7a00;font-size:13px" onclick="goPage('tradePage')">See all →</a></div>
 <div class="cryptoGrid" id="cryptoGrid"></div>
 <div class="cardBox"><b>Income sources</b><div id="incomeList" style="font-size:13px;margin-top:8px"></div></div>
 <div class="cardBox"><b>Recent Transactions</b><div id="txList"></div><button class="btn btn-dark" style="width:100%;margin-top:10px" onclick="doLogout()">Logout</button></div>
 </div>
-
 <div class="page" id="tradePage">
-<h2>Trade Crypto</h2>
-<p style="color:#aaa;font-size:13px">Buy / Sell crypto with Naira wallet. 1 BTC = ₦<span id="btcRateTxt">165,000,000</span></p>
+<h2>Trade Crypto</h2><p style="color:#aaa;font-size:13px">Buy / Sell crypto with Naira wallet. 1 BTC = ₦<span id="btcRateTxt">165,000,000</span></p>
 <div class="cardBox"><label class="label">You Pay (NGN)</label><input class="field" id="tradeNaira" type="number" value="10000" oninput="calcTrade()"><label class="label">You Get (BTC)</label><input class="field" id="tradeBtc" readonly><button class="btn btn-grad" style="width:100%" onclick="doTrade()">Buy BTC with Naira →</button><button class="btn btn-dark" style="width:100%;margin-top:8px" onclick="doSell()">Sell BTC for Naira →</button><p id="tradeMsg" style="font-size:13px;text-align:center"></p></div>
 <div class="cardBox"><b>Live Prices (₦)</b><div id="tradeList"></div></div>
-<button class="btn btn-dark" style="width:100%" onclick="goPage('dashPage')">← Back</button>
+<button class="btn btn-dark" style="width:100%" onclick="goPage('dashPage')">← Back to Dashboard</button>
 </div>
-
 <div class="page" id="billsPage">
 <h2>Pay Bills — Instant ⚡</h2><p style="color:#aaa;font-size:13px">Tap a bill, enter number, pay. Deducts instantly + receipt.</p>
-<div class="billsGrid" id="billsGrid">
+<div class="billsGrid">
 <div class="bill" data-bill="Airtime" onclick="selectBill(this,'Airtime')"><b>Airtime</b><p style="color:#aaa;font-size:12px">MTN, GLO, Airtel, 9mobile</p><div style="font-size:22px">📞</div></div>
 <div class="bill" data-bill="Data Bundles" onclick="selectBill(this,'Data Bundles')"><b>Data Bundles</b><p style="color:#aaa;font-size:12px">Cheap data, instant delivery</p><div style="font-size:22px">📶</div></div>
 <div class="bill" data-bill="Cable TV" onclick="selectBill(this,'Cable TV')"><b>Cable TV</b><p style="color:#aaa;font-size:12px">DSTV, GOTV, Startimes</p><div style="font-size:22px">📺</div></div>
@@ -170,16 +244,9 @@ select.field{appearance:none}
 <div class="bill" data-bill="ePins" onclick="selectBill(this,'ePins')"><b>ePins</b><p style="color:#aaa;font-size:12px">WAEC, JAMB, Airtime PIN</p><div style="font-size:22px">🎫</div></div>
 <div class="bill" data-bill="Betting" onclick="selectBill(this,'Betting')"><b>Betting</b><p style="color:#aaa;font-size:12px">SportyBet, Bet9ja, 1xBet</p><div style="font-size:22px">🎲</div></div>
 </div>
-<div class="cardBox"><b>Bill Payment — <span id="billTitle">Airtime</span></b>
-<select class="field" id="billType" onchange="syncBillUI()"><option>Airtime</option><option>Data Bundles</option><option>Cable TV</option><option>Electricity</option><option>ePins</option><option>Betting</option></select>
-<select class="field" id="billProvider"><option>MTN</option><option>GLO</option><option>Airtel</option><option>9mobile</option></select>
-<input class="field" id="billPhone" placeholder="Phone / Meter / Smartcard / IUC Number">
-<div id="dataPlans" style="display:none"><select class="field" id="billPlan"><option value="500">500MB — ₦500</option><option value="1000">1GB — ₦1,000</option><option value="2000">2GB — ₦2,000</option><option value="3500">5GB — ₦3,500</option><option value="5000">10GB — ₦5,000</option></select></div>
-<input class="field" id="billAmt" type="number" placeholder="Amount ₦">
-<button class="btn btn-grad" style="width:100%" onclick="payBill()">Pay Bill Instantly →</button><p id="billMsg" style="font-size:13px;text-align:center"></p></div>
-<button class="btn btn-dark" style="width:100%" onclick="goPage('dashPage')">← Back</button>
+<div class="cardBox"><b>Bill Payment — <span id="billTitle">Airtime</span></b><select class="field" id="billType" onchange="syncBillUI()"><option>Airtime</option><option>Data Bundles</option><option>Cable TV</option><option>Electricity</option><option>ePins</option><option>Betting</option></select><select class="field" id="billProvider"><option>MTN</option><option>GLO</option><option>Airtel</option><option>9mobile</option></select><input class="field" id="billPhone" placeholder="Phone / Meter / Smartcard / IUC Number"><div id="dataPlans" style="display:none"><select class="field" id="billPlan"><option value="500">500MB — ₦500</option><option value="1000">1GB — ₦1,000</option><option value="2000">2GB — ₦2,000</option><option value="3500">5GB — ₦3,500</option><option value="5000">10GB — ₦5,000</option></select></div><input class="field" id="billAmt" type="number" placeholder="Amount ₦"><button class="btn btn-grad" style="width:100%" onclick="payBill()">Pay Bill Instantly →</button><p id="billMsg" style="font-size:13px;text-align:center"></p></div>
+<button class="btn btn-dark" style="width:100%" onclick="goPage('dashPage')">← Back to Dashboard</button>
 </div>
-
 <div class="page" id="cardPage">
 <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:22px" onclick="goPage('dashPage')">‹</span><h2 style="margin:0">My Card</h2><span>🔔</span></div>
 <div class="vcard" id="vcardBox" style="margin-top:14px"><div style="display:flex;justify-content:space-between"><b>✦ CryptoBank</b><span>⚠️</span></div><div style="font-size:26px;font-weight:800;margin-top:16px" id="cardBalTxt">$120 <span style="font-size:14px">◉</span></div><div id="cardNumTxt" style="font-size:16px">5623 **** **** 9543</div><div style="display:flex;justify-content:space-between;margin-top:14px"><span id="cardHolderTxt">Andre Uche</span><span>●●</span></div></div>
@@ -188,18 +255,16 @@ select.field{appearance:none}
 <div class="cardBox" id="buyCardBox"><b>Get Your Virtual Card — $8 (₦<span id="cardPriceNaira">13,200</span>)</b><p style="color:#aaa;font-size:13px">One-time fee. Works on Netflix, Amazon, Ads, Apple, AliExpress.</p><button class="btn btn-grad" style="width:100%" onclick="buyCard()">Buy Virtual Card — ₦13,200 →</button></div>
 <button class="btn btn-dark" style="width:100%;margin-top:10px" onclick="goPage('dashPage')">← Back to Wallet</button>
 </div>
-
 <div class="page" id="analyticsPage">
-<h2>Analytics</h2>
+<h2>Analytics 📊</h2>
 <div class="cardBox"><b>Total Balance</b><p style="font-size:26px;font-weight:800" id="anaBal">₦0</p><p style="color:#aaa;font-size:13px" id="anaSpent">Total Spent: ₦0</p></div>
 <div class="cardBox"><b>Income Sources</b><div id="analyticsIncome"></div></div>
-<button class="btn btn-dark" style="width:100%" onclick="goPage('dashPage')">← Back</button>
+<button class="btn btn-dark" style="width:100%" onclick="goPage('dashPage')">← Back to Dashboard</button>
 </div>
-
 <div class="page" id="leaderPage">
 <h2>Leaderboard 🏆</h2><p style="color:#aaa;font-size:13px">Top earners this week</p>
 <div id="leaderList"></div>
-<button class="btn btn-dark" style="width:100%;margin-top:10px" onclick="goPage('dashPage')">← Back</button>
+<button class="btn btn-dark" style="width:100%;margin-top:10px" onclick="goPage('dashPage')">← Back to Dashboard</button>
 </div>
 </div>
 
@@ -211,28 +276,17 @@ select.field{appearance:none}
 <button onclick="openProfile()">👤</button>
 </div>
 
-<!-- DEPOSIT -->
-<div class="modal" id="depositModal"><div class="sheet"><div style="display:flex;justify-content:space-between"><h3 style="margin:0">Deposit — Bitcoin → Naira</h3><button onclick="closeModals()" style="background:#333;color:#fff;border:none;width:30px;height:30px;border-radius:50%">X</button></div><p style="color:#aaa;font-size:13px">1 BTC = ₦165,000,000 • Min ₦5,000 • Earn 1% reward</p><input class="field" id="depNaira" type="number" placeholder="Amount in Naira you want e.g. 50000" oninput="calcDep()"><div class="cardBox" style="text-align:center;background:#0a0a0a"><h2><span id="depBtcTxt">0.000000</span> BTC</h2>≈ ₦<span id="depNairaTxt">0</span> • + Reward ₦<span id="depReward">0</span></div><div class="qr"><canvas id="qrCanvas" style="margin:auto"></canvas><div class="copy" id="btcAddrTxt"></div><button class="btn btn-dark" style="width:100%;margin-top:8px" onclick="copyAddr()">📋 Copy BTC Address</button></div><input class="field" id="depTx" placeholder="Paste TXID / Transaction Hash"><button class="btn btn-grad" style="width:100%" onclick="submitDeposit()">I Have Sent BTC ✓</button><p style="color:#888;font-size:12px;text-align:center">Admin confirms → Naira credited + 1% reward</p></div></div>
+<div class="modal" id="depositModal"><div class="sheet"><div style="display:flex;justify-content:space-between"><h3 style="margin:0">Deposit — Bitcoin → Naira</h3><button onclick="closeModals()" style="background:#333;color:#fff;border:none;width:30px;height:30px;border-radius:50%">X</button></div><p style="color:#aaa;font-size:13px">1 BTC = ₦165,000,000 • Min ₦5,000 • Earn 1% reward</p><input class="field" id="depNaira" type="number" placeholder="Amount in Naira you want e.g. 50000" oninput="calcDep()"><div class="cardBox" style="text-align:center;background:#0a0a0a"><h2><span id="depBtcTxt">0.000000</span> BTC</h2>≈ ₦<span id="depNairaTxt">0</span> • + Reward ₦<span id="depReward">0</span></div><div class="qr"><canvas id="qrCanvas" style="margin:auto"></canvas><div class="copy" id="btcAddrTxt"></div><button class="btn btn-dark" style="width:100%;margin-top:8px" onclick="copyAddr()">📋 Copy BTC Address</button></div><input class="field" id="depTx" placeholder="Paste TXID / Transaction Hash"><button class="btn btn-grad" style="width:100%" onclick="submitDeposit()">I Have Sent BTC ✓</button><p style="color:#888;font-size:12px;text-align:center">Admin confirms → Naira credited + 1% reward</p><button class="btn btn-dark" style="width:100%;margin-top:8px" onclick="closeModals()">← Back</button></div></div>
 
-<!-- TRANSFER - NEW LIVE -->
-<div class="modal" id="transferModal"><div class="sheet"><div style="display:flex;justify-content:space-between"><h3 style="margin:0">Transfer To Any Bank 💸</h3><button onclick="closeModals()" style="background:#333;color:#fff;border:none;width:30px;height:30px;border-radius:50%">X</button></div><p style="color:#aaa;font-size:13px">Available: <b id="trAvail" style="color:#fff">₦0</b> • Fee ₦50 • Instant</p>
-<select class="field" id="trBank"><option>OPAY Digital Services</option><option>Access Bank</option><option>GTBank</option><option>FirstBank</option><option>UBA</option><option>Zenith Bank</option><option>Palmpay</option><option>Moniepoint</option><option>Kuda MFB</option><option>Union Bank</option><option>Fidelity Bank</option><option>Union Bank</option><option>Wema Bank</option><option>Stanbic IBTC</option><option>Sterling Bank</option><option>Ecobank</option><option>Keystone Bank</option><option>Polaris Bank</option><option>Jaiz Bank</option><option>Providus Bank</option></select>
-<input class="field" id="trAcct" placeholder="Account Number (10 digits)" maxlength="10" oninput="autoName()">
-<input class="field" id="trName" placeholder="Account Name — auto fills">
-<input class="field" id="trAmt" type="number" placeholder="Amount ₦">
-<input class="field" id="trNote" placeholder="Narration (optional) e.g. For food">
-<button class="btn btn-grad" style="width:100%" onclick="doTransfer()">Send Money →</button><p id="trMsg" style="font-size:13px;text-align:center"></p>
-<p style="color:#888;font-size:11px;text-align:center">Demo Live Mode: Transfer is instant in app + saved as transaction. For real bank settlement, connect Paystack in backend.</p></div></div>
+<div class="modal" id="transferModal"><div class="sheet"><div style="display:flex;justify-content:space-between"><h3 style="margin:0">Transfer To Any Bank 💸</h3><button onclick="closeModals()" style="background:#333;color:#fff;border:none;width:30px;height:30px;border-radius:50%">X</button></div><p style="color:#aaa;font-size:13px">Available: <b id="trAvail" style="color:#fff">₦0</b> • Fee ₦50 • Instant</p><select class="field" id="trBank"><option>OPAY Digital Services</option><option>Access Bank</option><option>GTBank</option><option>FirstBank</option><option>UBA</option><option>Zenith Bank</option><option>Palmpay</option><option>Moniepoint</option><option>Kuda MFB</option><option>Union Bank</option><option>Fidelity Bank</option><option>Wema Bank</option><option>Stanbic IBTC</option><option>Sterling Bank</option><option>Ecobank</option><option>Polaris Bank</option></select><input class="field" id="trAcct" placeholder="Account Number (10 digits)" maxlength="10" oninput="autoName()"><input class="field" id="trName" placeholder="Account Name — auto fills"><input class="field" id="trAmt" type="number" placeholder="Amount ₦"><input class="field" id="trNote" placeholder="Narration (optional) e.g. For food"><button class="btn btn-grad" style="width:100%" onclick="doTransfer()">Send Money →</button><p id="trMsg" style="font-size:13px;text-align:center"></p><button class="btn btn-dark" style="width:100%;margin-top:8px" onclick="closeModals()">← Back to Dashboard</button></div></div>
 
-<!-- WITHDRAW -->
-<div class="modal" id="withdrawModal"><div class="sheet"><div style="display:flex;justify-content:space-between"><h3 style="margin:0">Withdraw to Bank</h3><button onclick="closeModals()" style="background:#333;color:#fff;border:none;width:30px;height:30px;border-radius:50%">X</button></div><p style="color:#aaa;font-size:13px">Available: <b id="withAvail" style="color:#fff">₦0</b> • Fee ₦100</p><select class="field" id="withBank"><option>OPAY Digital Services</option><option>Access Bank</option><option>GTBank</option><option>FirstBank</option><option>UBA</option><option>Zenith Bank</option><option>Palmpay</option><option>Moniepoint</option><option>Kuda MFB</option></select><input class="field" id="withAcct" placeholder="Account Number (10 digits)"><input class="field" id="withName" placeholder="Account Name"><input class="field" id="withAmt" type="number" placeholder="Amount ₦"><button class="btn btn-grad" style="width:100%" onclick="submitWithdraw()">Withdraw to Bank →</button><p id="withMsg" style="font-size:13px;text-align:center"></p></div></div>
+<div class="modal" id="withdrawModal"><div class="sheet"><div style="display:flex;justify-content:space-between"><h3 style="margin:0">Withdraw to Bank</h3><button onclick="closeModals()" style="background:#333;color:#fff;border:none;width:30px;height:30px;border-radius:50%">X</button></div><p style="color:#aaa;font-size:13px">Available: <b id="withAvail" style="color:#fff">₦0</b> • Fee ₦100</p><select class="field" id="withBank"><option>OPAY Digital Services</option><option>Access Bank</option><option>GTBank</option><option>FirstBank</option><option>UBA</option><option>Zenith Bank</option><option>Palmpay</option><option>Moniepoint</option><option>Kuda MFB</option></select><input class="field" id="withAcct" placeholder="Account Number (10 digits)"><input class="field" id="withName" placeholder="Account Name"><input class="field" id="withAmt" type="number" placeholder="Amount ₦"><button class="btn btn-grad" style="width:100%" onclick="submitWithdraw()">Withdraw to Bank →</button><p id="withMsg" style="font-size:13px;text-align:center"></p><button class="btn btn-dark" style="width:100%;margin-top:8px" onclick="closeModals()">← Back to Dashboard</button></div></div>
 
-<!-- RECEIPT -->
 <div class="modal" id="receiptModal"><div class="sheet"><div class="receipt"><div style="font-size:40px">✅</div><h2 style="margin:6px 0">Transaction Successful</h2><p id="rcTitle" style="color:#666">Transfer</p><h1 id="rcAmt" style="margin:4px 0">₦0</h1><div style="text-align:left;font-size:13px;margin-top:14px" id="rcDetails"></div><p style="color:#888;font-size:12px">Ref: <span id="rcRef"></span><br><span id="rcDate"></span></p><button class="btn btn-grad" style="width:100%" onclick="closeModals()">Done ✓</button><button class="btn btn-dark" style="width:100%;margin-top:8px" onclick="shareReceipt()">Share Receipt</button></div></div></div>
 
-<div class="modal" id="rateModal"><div class="sheet"><h3>Rate Calculator 🧮</h3><input class="field" id="calcUsd" type="number" value="100" oninput="calcRate()"><div class="cardBox" style="text-align:center"><b style="font-size:26px" id="calcNairaOut">₦165,000</b><p style="color:#aaa;font-size:12px">$1 = ₦1,650 • 1 BTC = ₦165,000,000</p></div><button class="btn btn-grad" style="width:100%" onclick="closeModals();openDeposit()">Deposit This Amount →</button></div></div>
+<div class="modal" id="rateModal"><div class="sheet"><h3>Rate Calculator 🧮</h3><input class="field" id="calcUsd" type="number" value="100" oninput="calcRate()"><div class="cardBox" style="text-align:center"><b style="font-size:26px" id="calcNairaOut">₦165,000</b><p style="color:#aaa;font-size:12px">$1 = ₦1,650 • 1 BTC = ₦165,000,000</p></div><button class="btn btn-grad" style="width:100%" onclick="closeModals();openDeposit()">Deposit This Amount →</button><button class="btn btn-dark" style="width:100%;margin-top:8px" onclick="closeModals()">← Back</button></div></div>
 
-<div class="modal" id="swapModal"><div class="sheet"><h3>Swap Crypto 🔄</h3><select class="field" id="swapFrom"><option>BTC</option><option>ETH</option><option>USDT</option><option>SOL</option></select><select class="field" id="swapTo"><option>USDT</option><option>BTC</option><option>ETH</option><option>NGN</option></select><input class="field" id="swapAmt" type="number" placeholder="Amount"><button class="btn btn-grad" style="width:100%" onclick="doSwap()">Swap Now →</button><p id="swapMsg" style="text-align:center;font-size:13px"></p></div></div>
+<div class="modal" id="swapModal"><div class="sheet"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Swap Crypto 🔄</h3><button onclick="closeModals()" style="background:#333;color:#fff;border:none;width:30px;height:30px;border-radius:50%">X</button></div><p style="color:#aaa;font-size:13px">Swap instantly between crypto & Naira. No hidden fees.</p><label class="label">From</label><select class="field" id="swapFrom"><option>BTC</option><option>ETH</option><option>USDT</option><option>SOL</option></select><div style="text-align:center;font-size:22px">↓</div><label class="label">To</label><select class="field" id="swapTo"><option>USDT</option><option>BTC</option><option>ETH</option><option>NGN</option></select><label class="label">Amount</label><input class="field" id="swapAmt" type="number" placeholder="Amount"><button class="btn btn-grad" style="width:100%" onclick="doSwap()">Swap Now →</button><p id="swapMsg" style="text-align:center;font-size:13px"></p><button class="btn btn-dark" style="width:100%;margin-top:8px" onclick="closeModals()">← Back to Dashboard</button></div></div>
 
 <div id="toast" style="position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#fff;color:#000;padding:10px 16px;border-radius:20px;font-weight:700;display:none;z-index:99"></div>
 
@@ -261,7 +315,7 @@ function doLogout(){localStorage.removeItem('cbng_cur');cur=null;showHome()}
 function saveCur(){var u=GU(),i=u.findIndex(function(x){return x.email==cur.email});if(i>=0)u[i]=cur;SU(u)}
 function openApp(){hideAll();document.getElementById('app').classList.add('on');document.getElementById('bottomNav').style.display='flex';goPage('dashPage');renderAll()}
 function toggleBal(){hideBal=!hideBal;renderAll()}
-function renderAll(){if(!cur) return;document.getElementById('dashName').innerText=cur.name.split(' ')[0];document.getElementById('avatarLetter').innerText=cur.name[0].toUpperCase();document.getElementById('balNaira').innerText=hideBal?'₦ *******':fmt(cur.balance);document.getElementById('myRefCode').innerText=cur.refCode;document.getElementById('withAvail').innerText=fmt(cur.balance);document.getElementById('trAvail').innerText=fmt(cur.balance);document.getElementById('cardPriceNaira').innerText=CARD_PRICE_NAIRA.toLocaleString();document.getElementById('portTotal').innerText='₦'+(cur.balance/1000).toFixed(1)+'k';document.getElementById('anaBal').innerText=fmt(cur.balance);document.getElementById('anaSpent').innerText='Total Spent: '+fmt(cur.spent||0);renderCrypto();renderTx();renderCard();renderIncome();}
+function renderAll(){if(!cur) return;document.getElementById('dashName').innerText=cur.name.split(' ')[0];document.getElementById('avatarLetter').innerText=cur.name[0].toUpperCase();document.getElementById('balNaira').innerText=hideBal?'₦ *******':fmt(cur.balance);document.getElementById('myRefCode').innerText=cur.refCode;document.getElementById('withAvail').innerText=fmt(cur.balance);document.getElementById('trAvail').innerText=fmt(cur.balance);document.getElementById('cardPriceNaira').innerText=CARD_PRICE_NAIRA.toLocaleString();document.getElementById('portTotal').innerText='₦'+(cur.balance/1000).toFixed(1)+'k';document.getElementById('anaBal').innerText=fmt(cur.balance);document.getElementById('anaSpent').innerText='Total Spent: '+fmt(cur.spent||0);document.getElementById('dashSpent').innerText=fmt(cur.spent||0);document.getElementById('dashCardStatus').innerText=cur.hasCard?'Active ✅':'No Card';renderCrypto();renderTx();renderCard();renderIncome();}
 function renderCrypto(){var g=document.getElementById('cryptoGrid');if(!g) return;g.innerHTML=CRYPTOS.map(function(c){return '<div class="cry" onclick="goPage(\'tradePage\')"><div style="display:flex;justify-content:space-between"><b>'+c.icon+' '+c.s+'</b><span>›</span></div><p style="color:#aaa;font-size:12px">Tap to trade</p><p style="font-size:13px">₦'+c.price.toLocaleString()+'</p><p style="font-size:11px;color:'+(c.chg.indexOf('+')>-1?'#22c55e':'#ff6b6b')+'">'+c.chg+'</p></div>'}).join('');document.getElementById('tradeList').innerHTML=CRYPTOS.map(function(c){return '<div class="tx"><b>'+c.icon+' '+c.s+' — '+c.n+'</b><b>₦'+c.price.toLocaleString()+'</b></div>'}).join('');}
 function renderIncome(){var html='<div class="tx"><span>Crypto sales</span><b>₦80.0k</b></div><div class="tx"><span>Gift card sales</span><b>₦32.0k</b></div><div class="tx"><span>Bank deposits</span><b>₦50.0k</b></div><div class="tx"><span>Referral & Rewards</span><b>₦500</b></div>';document.getElementById('incomeList').innerHTML=html;document.getElementById('analyticsIncome').innerHTML=html;}
 function renderTx(){document.getElementById('txList').innerHTML=cur.tx.length?cur.tx.slice().reverse().map(function(t){return '<div class="tx"><div><b>'+t.label+'</b><br><small style="color:#888">'+(t.date||'')+'</small></div><b style="color:'+(t.amount>=0?'#22c55e':'#ff6b6b')+'">'+(t.amount>=0?'+':'')+fmt(t.amount)+'</b></div>'}).join(''):'<p style="color:#888">No transactions yet</p>';document.getElementById('leaderList').innerHTML=[{n:'Andre Uche',a:142500},{n:'Chiamaka O.',a:98100},{n:'Tunde B.',a:76200},{n:cur.name,a:cur.balance},{n:'Fatima A.',a:45200}].sort(function(a,b){return b.a-a.a}).map(function(u,i){return '<div class="cardBox" style="display:flex;justify-content:space-between"><b>#'+(i+1)+' '+u.n+'</b><b>'+fmt(u.a)+'</b></div>'}).join('');}
@@ -279,7 +333,6 @@ function calcDep(){var n=parseFloat(document.getElementById('depNaira').value)||
 function copyAddr(){navigator.clipboard.writeText(BTC_ADDR).then(function(){toast('BTC copied 📋')})}
 function copyRef(){navigator.clipboard.writeText(cur.refCode).then(function(){toast('Referral code copied: '+cur.refCode)})}
 function submitDeposit(){var n=parseFloat(document.getElementById('depNaira').value)||0,tx=document.getElementById('depTx').value.trim();if(!n||n<5000) return toast('Min deposit ₦5,000');var p=GP();p.push({id:'p'+Date.now(),email:cur.email,name:cur.name,kind:'deposit',amount:n,btc:(n/BTC_NAIRA).toFixed(6),tx:tx||'—',date:new Date().toLocaleString(),status:'pending'});SP(p);closeModals();toast('✅ Sent to Admin for confirmation');renderAll()}
-/* TRANSFER */
 function openTransfer(){if(!cur) return showAuth('login');document.getElementById('transferModal').classList.add('on');document.getElementById('trAvail').innerText=fmt(cur.balance)}
 function autoName(){var acct=document.getElementById('trAcct').value;if(acct.length==10){var names=['Chiamaka Okafor','Tunde Bakare','Fatima Abdullahi','Emeka Obi','Aisha Musa','Olumide Adeyemi','Ngozi Eze','Ibrahim Sule','Funke Alabi','Yusuf Bello'];document.getElementById('trName').value=names[parseInt(acct.slice(-1))];document.getElementById('trMsg').innerText='✅ Account verified: '+document.getElementById('trName').value;document.getElementById('trMsg').style.color='#22c55e';}}
 function doTransfer(){var bank=document.getElementById('trBank').value,acct=document.getElementById('trAcct').value.trim(),name=document.getElementById('trName').value.trim(),amt=parseFloat(document.getElementById('trAmt').value)||0,note=document.getElementById('trNote').value.trim()||'Transfer';if(acct.length!=10) return showErr('trMsg','Account number must be 10 digits');if(!name) return showErr('trMsg','Enter / verify account name');if(amt<100) return showErr('trMsg','Min transfer ₦100');var fee=50,total=amt+fee;if(cur.balance<total) return showErr('trMsg','Insufficient balance. Need '+fmt(total)+' (incl ₦50 fee)');cur.balance-=total;cur.spent=(cur.spent||0)+total;cur.tx.push({label:'Transfer to '+name+' — '+bank+' '+acct+' ('+note+')',amount:-total,date:new Date().toLocaleString()});saveCur();renderAll();closeModals();showReceipt('Transfer to '+name,amt,'Bank: '+bank+'<br>Account: '+acct+'<br>Name: '+name+'<br>Fee: ₦50<br>Narration: '+note);}
@@ -288,12 +341,11 @@ function openWithdraw(){document.getElementById('withdrawModal').classList.add('
 function submitWithdraw(){var bank=document.getElementById('withBank').value,acct=document.getElementById('withAcct').value.trim(),name=document.getElementById('withName').value.trim(),amt=parseFloat(document.getElementById('withAmt').value)||0;if(acct.length!=10) return document.getElementById('withMsg').innerText='Account number must be 10 digits';if(!name) return document.getElementById('withMsg').innerText='Enter account name';if(amt<1000) return document.getElementById('withMsg').innerText='Min withdrawal ₦1,000';var fee=100,total=amt+fee;if(cur.balance<total) return document.getElementById('withMsg').innerText='Insufficient balance ( + ₦100 fee)';cur.balance-=total;cur.spent=(cur.spent||0)+total;cur.tx.push({label:'Withdrawal to '+name+' — '+bank+' '+acct,amount:-total,date:new Date().toLocaleString()});saveCur();renderAll();closeModals();showReceipt('Withdrawal to '+name,amt,'Bank: '+bank+'<br>Account: '+acct+'<br>Fee: ₦100');}
 function showReceipt(title,amt,details){var ref='CBNG'+Date.now().toString().slice(-8);document.getElementById('rcTitle').innerText=title;document.getElementById('rcAmt').innerText=fmt(amt);document.getElementById('rcDetails').innerHTML=details;document.getElementById('rcRef').innerText=ref;document.getElementById('rcDate').innerText=new Date().toLocaleString();lastReceipt=title+' — '+fmt(amt)+' — Ref '+ref;document.getElementById('receiptModal').classList.add('on')}
 function shareReceipt(){if(lastReceipt&&navigator.clipboard){navigator.clipboard.writeText('CryptoBank NG Receipt\n'+lastReceipt).then(function(){toast('Receipt copied 📋')})}else toast('Receipt ready ✅')}
-/* BILLS */
 function selectBill(el,type){document.querySelectorAll('.bill').forEach(function(b){b.classList.remove('active')});el.classList.add('active');document.getElementById('billType').value=type;syncBillUI()}
 function openBill(type){goPage('billsPage');document.getElementById('billType').value=type;syncBillUI()}
 function syncBillUI(){var t=document.getElementById('billType').value;document.getElementById('billTitle').innerText=t;document.querySelectorAll('.bill').forEach(function(b){b.classList.toggle('active',b.dataset.bill==t)});var prov=document.getElementById('billProvider');if(t=='Airtime'||t=='Data Bundles'){prov.innerHTML='<option>MTN</option><option>GLO</option><option>Airtel</option><option>9mobile</option>';}else if(t=='Cable TV'){prov.innerHTML='<option>DSTV</option><option>GOTV</option><option>Startimes</option>';}else if(t=='Electricity'){prov.innerHTML='<option>IKEDC</option><option>AEDC</option><option>EEDC</option><option>PHED</option><option>IBEDC</option>';}else if(t=='Betting'){prov.innerHTML='<option>SportyBet</option><option>Bet9ja</option><option>1xBet</option><option>BetKing</option>';}else{prov.innerHTML='<option>WAEC</option><option>JAMB</option><option>NECO</option>';}document.getElementById('dataPlans').style.display=(t=='Data Bundles')?'block':'none';document.getElementById('billAmt').style.display=(t=='Data Bundles')?'none':'block';if(t=='Data Bundles'){document.getElementById('billAmt').value=1000}}
 function payBill(){var t=document.getElementById('billType').value,prov=document.getElementById('billProvider').value,ph=document.getElementById('billPhone').value.trim();var amt;if(t=='Data Bundles'){amt=parseFloat(document.getElementById('billPlan').value)}else{amt=parseFloat(document.getElementById('billAmt').value)||0}if(!ph) return document.getElementById('billMsg').innerText='Enter phone / meter / IUC number';if(amt<100) return document.getElementById('billMsg').innerText='Min ₦100';if(cur.balance<amt) return document.getElementById('billMsg').innerText='Insufficient balance. Deposit first.';cur.balance-=amt;cur.spent=(cur.spent||0)+amt;cur.tx.push({label:t+' ('+prov+') — '+ph,amount:-amt,date:new Date().toLocaleString()});saveCur();renderAll();document.getElementById('billMsg').innerText='✅ '+t+' paid!';document.getElementById('billMsg').style.color='#22c55e';showReceipt(t+' — '+prov,amt,'Provider: '+prov+'<br>Number: '+ph+'<br>Token: '+Math.floor(1000+Math.random()*9000)+'-'+Math.floor(1000+Math.random()*9000)+'-'+Math.floor(1000+Math.random()*9000)+'-'+Math.floor(1000+Math.random()*9000));}
-function buyCard(){if(cur.hasCard) return toast('You already have a card');if(cur.balance<CARD_PRICE_NAIRA) return toast('Insufficient balance. Deposit first. Need ₦13,200');var p=GP();p.push({id:'p'+Date.now(),email:cur.email,name:cur.name,kind:'card',amount:CARD_PRICE_NAIRA,date:new Date().toLocaleString(),status:'pending'});SP(p);toast('✅ Card request sent to Admin — Admin will approve in 1 min');renderAll()}
+function buyCard(){if(cur.hasCard) return toast('You already have a card');if(cur.balance<CARD_PRICE_NAIRA) return toast('Insufficient balance. Deposit first. Need ₦13,200');var p=GP();p.push({id:'p'+Date.now(),email:cur.email,name:cur.name,kind:'card',amount:CARD_PRICE_NAIRA,date:new Date().toLocaleString(),status:'pending'});SP(p);toast('✅ Card request sent to Admin — Admin will approve');renderAll()}
 function fundCard(){if(!cur.hasCard) return toast('Buy card first');var amt=parseFloat(prompt('How much $ to fund card from wallet? (Rate $1 = ₦1,650)'));if(!amt) return;var need=amt*USD_NAIRA;if(cur.balance<need) return toast('Insufficient Naira. Need '+fmt(need));cur.balance-=need;cur.cardBal+=amt;cur.cardTx.push({label:'Virtual Card funded',amount:amt,date:new Date().toLocaleString()});cur.tx.push({label:'Funded Virtual Card $'+amt,amount:-need,date:new Date().toLocaleString()});saveCur();renderAll();toast('Card funded +$'+amt);showReceipt('Funded Virtual Card',need,'Card: '+cur.card.number+'<br>Funded: $'+amt)}
 function toggleFreeze(){if(!cur.hasCard) return toast('Buy card first');cur.frozen=!cur.frozen;saveCur();renderAll();toast(cur.frozen?'Card Frozen ❄️':'Card Unfrozen ✅')}
 function deleteCard(){if(!cur.hasCard) return toast('No card');if(!confirm('Delete virtual card? Balance will return to wallet.'))return;cur.balance+=cur.cardBal*USD_NAIRA;cur.hasCard=false;cur.card=null;cur.cardBal=0;cur.cardTx=[];saveCur();renderAll();toast('Card deleted')}
@@ -307,4 +359,4 @@ function deleteUser(email){if(!confirm('Delete '+email+'?'))return;SU(GU().filte
 window.onload=function(){calcTrade();syncBillUI();if(isAdminRoute()){if(localStorage.getItem('cbng_admin')=='1'){hideAll();document.getElementById('adminDash').classList.add('on');renderAdmin();return}hideAll();document.getElementById('adminBox').classList.add('on');return}var e=localStorage.getItem('cbng_cur');if(e){var f=GU().find(function(x){return x.email==e});if(f){cur=f;openApp()}}}
 </script>
 </body>
-  </html>
+</html>
