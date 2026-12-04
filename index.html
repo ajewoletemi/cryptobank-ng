@@ -2,58 +2,79 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CryptoBank NG — Global Transfer</title>
+<title>CryptoBank — Global Transfer</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif}
 body{margin:0;background:#0a0a0a;color:#111}
-:root{--gold:#c9a86a;--gold2:#b9975b;--cream:#fdf8ef;--cream2:#f7efe0}
+:root{--gold:#c9a86a;--gold2:#b9975b;--cream:#fdf8ef}
 .top{background:#0a0a0a;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
-.top b{font-family:'Playfair Display';font-size:20px;letter-spacing:.5px}
+.top b{font-family:'Playfair Display';font-size:21px;letter-spacing:.5px}
 .top b span{color:var(--gold)}
 .top a{color:#ccc;font-size:12px;margin-left:10px;cursor:pointer}
-.wrap{max-width:520px;margin:0 auto;background:linear-gradient(180deg,#fffdf6,#fdf6e8);min-height:100vh;padding-bottom:110px}
-.hero{background:#0a0a0a;color:#fff;border-radius:0 0 28px 28px;padding:20px 18px 24px}
+.wrap{max-width:520px;margin:0 auto;background:linear-gradient(180deg,#fffdf6,#fdf6e8);min-height:100vh;padding-bottom:120px}
+.hero{background:#0a0a0a;color:#fff;border-radius:0 0 30px 30px;padding:22px 18px 26px;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;right:-40px;top:-40px;width:180px;height:180px;background:radial-gradient(circle,rgba(201,168,106,.4),transparent);border-radius:50%}
 .heroSmall{font-size:11px;letter-spacing:2px;color:var(--gold);font-weight:800}
-.heroBal{font-family:'Playfair Display';font-size:42px;margin:6px 0 2px}
+.heroBal{font-family:'Playfair Display';font-size:44px;margin:6px 0 2px}
 .heroBtns{display:flex;gap:10px;margin-top:16px}
-.btn{border:none;cursor:pointer;padding:14px;border-radius:14px;font-weight:800}
-.btn-gold{background:linear-gradient(90deg,#d4af6a,#b9975b);color:#111}
+.btn{border:none;cursor:pointer;padding:14px;border-radius:14px;font-weight:800;transition:.15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-gold{background:linear-gradient(90deg,#d4af6a,#b9975b);color:#111;box-shadow:0 8px 20px rgba(201,168,106,.35)}
 .btn-dark{background:#1a1a1a;color:#fff;border:1px solid #333}
 .btn-light{background:#fff;color:#111;border:1px solid #e8dcc0}
-.field{width:100%;padding:14px;border-radius:14px;border:1px solid #e8dcc0;background:#fff;color:#111;margin:7px 0;font-size:15px}
+.btn-outline{background:#fff;color:#111;border:1.5px solid #111}
+.field{width:100%;padding:15px;border-radius:14px;border:1.5px solid #e8dcc0;background:#fff;color:#111;margin:7px 0;font-size:15px}
 .field:focus{outline:none;border-color:var(--gold)}
 select.field{appearance:none}
-.card{background:#fff;border:1px solid #f0e6d0;border-radius:22px;padding:16px;margin:14px 14px 0;box-shadow:0 8px 25px rgba(201,168,106,.12)}
+.card{background:#fff;border:1px solid #f0e6d0;border-radius:24px;padding:16px;margin:14px 14px 0;box-shadow:0 10px 30px rgba(201,168,106,.12)}
 .label{font-size:11px;letter-spacing:1.5px;color:#999;font-weight:800;text-transform:uppercase}
-.title{font-family:'Playfair Display';font-size:32px;text-align:center;margin:18px 0 2px;color:#1a1a1a}
+.title{font-family:'Playfair Display';font-size:30px;text-align:center;margin:16px 0 2px;color:#1a1a1a}
 .subTitle{text-align:center;color:#888;font-size:13px}
-.divider{display:flex;align-items:center;gap:10px;justify-content:center;margin:10px 0;color:#c9a86a}
+.divider{display:flex;align-items:center;gap:10px;justify-content:center;margin:8px 0;color:#c9a86a}
 .divider:before,.divider:after{content:'';height:1px;width:50px;background:#e8dcc0}
 .divider i{font-style:normal;font-size:10px}
-.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:0 6px}
-.method{background:#fff;border:1.5px solid #f0e6d0;border-radius:18px;padding:14px 6px;text-align:left;cursor:pointer;display:flex;align-items:center;gap:8px;transition:.15s}
-.method:hover{border-color:var(--gold);transform:translateY(-1px)}
-.method.active{border:2px solid var(--gold);background:#fff8e6;box-shadow:0 6px 18px rgba(201,168,106,.25)}
-.method .ic{width:32px;height:32px;min-width:32px;border-radius:50%;background:#f7efe0;border:1px solid #e8dcc0;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#a67c2e}
-.method b{font-size:12px;line-height:1.1}
-.method small{display:block;color:#999;font-size:10px}
-.tabs{display:flex;background:#fff;border:1px solid #f0e6d0;border-radius:99px;padding:5px;margin:14px 14px 0}
-.tabs button{flex:1;border:none;background:none;padding:12px;border-radius:99px;font-weight:800;cursor:pointer}
-.tabs button.on{background:#111;color:#fff}
-.tx{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #f0e6d0}
+
+/* ===== LIST STYLE - REAL APP ===== */
+.methodList{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.methodRow{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid #f0e6d0;border-radius:18px;padding:13px 12px;cursor:pointer;transition:.15s}
+.methodRow:hover{border-color:var(--gold);box-shadow:0 6px 18px rgba(201,168,106,.18);transform:translateY(-1px)}
+.methodRow.active{border:2px solid var(--gold);background:#fff8e6}
+.methodRow .ic{width:46px;height:46px;min-width:46px;border-radius:50%;background:#f7efe0;border:1px solid #e8dcc0;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#8a6a2a}
+.methodRow .mid{flex:1}
+.methodRow .mid b{font-size:14px;display:block}
+.methodRow .mid small{color:#999;font-size:11px}
+.methodRow .right{text-align:right}
+.methodRow .right b{font-size:12px;color:#111;display:block}
+.methodRow .right small{color:#16a34a;font-size:11px;font-weight:700}
+.methodRow .arrow{color:#ccc;font-size:18px}
+
+/* Tabs / Steps */
+.steps{display:flex;gap:6px;margin:14px 14px 0;background:#fff;border:1px solid #f0e6d0;border-radius:99px;padding:5px}
+.steps button{flex:1;border:none;background:none;padding:11px 6px;border-radius:99px;font-weight:800;cursor:pointer;font-size:12px}
+.steps button.on{background:#111;color:#fff}
+.steps button.done{background:#e8f5e9;color:#16a34a}
+.tabsTop{display:flex;background:#fff;border:1px solid #f0e6d0;border-radius:99px;padding:5px;margin:14px 14px 0}
+.tabsTop button{flex:1;border:none;background:none;padding:12px;border-radius:99px;font-weight:800;cursor:pointer}
+.tabsTop button.on{background:#111;color:#fff}
+.stepPage{display:none}
+.stepPage.on{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
+.tx{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #f0e6d0}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:flex-end;justify-content:center;z-index:50}
 .modal.on{display:flex}
 .sheet{background:#fdf8ef;border-radius:28px 28px 0 0;padding:20px;width:100%;max-width:520px;max-height:92vh;overflow:auto}
 .auth{max-width:420px;margin:30px auto;background:#fff;border-radius:24px;padding:22px;border:1px solid #f0e6d0}
-.bottomNav{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:480px;background:#111;border-radius:99px;display:flex;justify-content:space-around;padding:8px;z-index:40}
-.bottomNav button{background:none;border:none;font-size:22px;cursor:pointer;padding:8px 16px;border-radius:99px;color:#fff}
-.bottomNav button.active{background:linear-gradient(90deg,#d4af6a,#b9975b)}
+.bottomNav{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:480px;background:#111;border-radius:99px;display:flex;justify-content:space-around;padding:6px;z-index:40;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.bottomNav button{background:none;border:none;cursor:pointer;padding:8px 10px;border-radius:99px;color:#aaa;text-align:center}
+.bottomNav button small{display:block;font-size:10px;font-weight:700}
+.bottomNav button.active{background:linear-gradient(90deg,#d4af6a,#b9975b);color:#111}
 .badge{display:inline-block;background:#fff8e6;border:1px solid #e8dcc0;padding:5px 10px;border-radius:99px;font-size:11px;color:#8a6a2a;margin:2px}
 .faq{border:1px solid #eee0c0;border-radius:16px;margin:8px 0;background:#fff;overflow:hidden}
 .faq button{width:100%;text-align:left;background:none;border:none;padding:14px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between}
 .faq div{padding:0 14px 14px;color:#777;font-size:13px;line-height:1.6;display:none}
 .faq.open div{display:block}
+.summaryRow{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #e8dcc0;font-size:14px}
 #toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:99px;font-weight:700;display:none;z-index:99}
 </style>
 </head>
@@ -66,40 +87,23 @@ select.field{appearance:none}
 <div style="text-align:center;padding:22px 16px 0">
 <div style="width:84px;height:84px;margin:0 auto;background:linear-gradient(135deg,#d4af6a,#8a6a2a);border-radius:22px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:32px;box-shadow:0 12px 30px rgba(201,168,106,.4)">CB</div>
 <div style="letter-spacing:3px;font-weight:800;font-size:12px;margin-top:10px">CRYPTOBANK NG • GLOBAL</div>
-<span class="badge">● Active 24/7</span><span class="badge">🇺🇸 USA</span><span class="badge">🇬🇧 UK</span><span class="badge">🇪🇺 EUR</span><span class="badge">🇳🇬 NG</span><span class="badge">🇨🇦 CA</span>
+<span class="badge">● Active 24/7</span><span class="badge">🇺🇸 USA</span><span class="badge">🇬🇧 UK</span><span class="badge">🇪🇺 EUR</span><span class="badge">🇳🇬 NG</span>
 <h1 style="font-family:'Playfair Display';font-size:38px;line-height:1.05;margin:12px 0">Send Money<br>Anywhere.<br><span style="color:#b9975b">Receive Anywhere.</span></h1>
 <p style="color:#777;line-height:1.6">Transfer & Receive with Chime, Cash App, Venmo, PayPal, Zelle, Apple Pay, Revolut, Skrill, Wire & more. One app, 18 methods, 24/7.</p>
 <button class="btn btn-gold" style="width:100%;font-size:16px" onclick="showAuth('signup')">Create Free Account →</button>
 <button class="btn btn-light" style="width:100%;margin-top:8px" onclick="goApp()">Open Wallet →</button>
 </div>
-
-<!-- TRANSFER METHOD - EXACT LIKE YOUR PICTURE -->
-<div class="card">
-<div class="title">Transfer method</div>
-<div class="divider"><i>◆</i></div>
-<p class="subTitle">Choose how you want to send or receive — Active 24/7</p>
-<div class="grid3" id="homeMethods"></div>
-<div style="text-align:center;margin-top:14px;color:#b9975b;font-size:12px;letter-spacing:2px">◆ &nbsp; ACTIVE 24/7 &nbsp; ◆</div>
-</div>
-
-<div class="card"><h3 style="margin:0;font-family:'Playfair Display'">Why CryptoBank Global?</h3>
-<p>✅ <b>18 Transfer Methods</b> — US, UK, EU, Canada, Nigeria<br>✅ <b>Instant Receive</b> — Get link, share, get paid<br>✅ <b>Low Fees</b> — From 0% - 1.5% depending on method<br>✅ <b>24/7 Active</b> — We never sleep<br>✅ <b>Secure</b> — Every transfer has Ref + Receipt</p>
-<button class="btn btn-dark" style="width:100%" onclick="showAuth('signup')">Start Sending →</button>
-</div>
-
-<div class="card"><h3 style="margin:0;font-family:'Playfair Display'">About Us</h3><p style="color:#666;line-height:1.7;font-size:14px">CryptoBank NG started in Benin City, Nigeria to solve one problem: sending and receiving money across borders is slow and expensive.<br><br>Now we support Chime, Cash App, Venmo, PayPal, Zelle, Revolut, Skrill, Wire Transfer, Western Union and more. Whether you are a freelancer, student, trader or family abroad — you can send and receive in minutes.</p></div>
-
+<div class="card"><div class="title">Transfer method</div><div class="divider"><i>◆</i></div><p class="subTitle">Tap any method to start — Active 24/7</p><div class="methodList" id="homeMethods"></div></div>
+<div class="card"><h3 style="margin:0;font-family:'Playfair Display'">Why CryptoBank Global?</h3><p>✅ <b>18 Transfer Methods</b> — US, UK, EU, Canada, Nigeria<br>✅ <b>Step-by-Step Flow</b> — Choose → Details → Confirm → Receipt<br>✅ <b>Low Fees</b> — From 0.5% - 1.5%<br>✅ <b>24/7 Active</b> — We never sleep</p><button class="btn btn-dark" style="width:100%" onclick="showAuth('signup')">Start Sending →</button></div>
+<div class="card"><h3 style="margin:0;font-family:'Playfair Display'">🏦 About Us</h3><p style="color:#666;line-height:1.7;font-size:14px">CryptoBank NG started in Benin City, Nigeria to solve one problem: sending and receiving money across borders is slow and expensive.<br><br>Now we support Chime, Cash App, Venmo, PayPal, Zelle, Revolut, Skrill, Wire Transfer, Western Union and more.</p></div>
 <div class="card"><h3 style="margin:0;font-family:'Playfair Display'">❤️ What People Say</h3>
 <div style="background:#fdf8ef;border-radius:14px;padding:12px;margin-top:10px"><b>★★★★★ Chiamaka — Lagos</b><p style="color:#666;font-size:13px">"Sent to Cash App, receiver got it in 10 mins. Best app!"</p><span style="color:#b9975b">❤️ 342 likes</span></div>
-<div style="background:#fdf8ef;border-radius:14px;padding:12px;margin-top:8px"><b>★★★★★ Tunde — Texas, USA</b><p style="color:#666;font-size:13px">"Zelle + Chime both work. I use it every week for family."</p><span style="color:#b9975b">❤️ 289 likes</span></div>
-<div style="background:#fdf8ef;border-radius:14px;padding:12px;margin-top:8px"><b>★★★★★ Fatima — London</b><p style="color:#666;font-size:13px">"UK Transfer to Revolut was instant. Very reliable."</p><span style="color:#b9975b">❤️ 201 likes</span></div>
+<div style="background:#fdf8ef;border-radius:14px;padding:12px;margin-top:8px"><b>★★★★★ Tunde — Texas, USA</b><p style="color:#666;font-size:13px">"Zelle + Chime both work. I use it every week."</p><span style="color:#b9975b">❤️ 289 likes</span></div>
 </div>
-
 <div class="card"><h3 style="margin:0;font-family:'Playfair Display'">❓ FAQ</h3>
-<div class="faq"><button onclick="this.parentElement.classList.toggle('open')">How fast is transfer? <span>+</span></button><div>Most methods: 2-15 mins. Wire / Western Union: 30 mins - 2 hours. EUR/UK: instant to 1 hour.</div></div>
-<div class="faq"><button onclick="this.parentElement.classList.toggle('open')">How do I receive money? <span>+</span></button><div>Go to Receive → Choose method → Copy your handle / link → Share to sender → You get credited + receipt.</div></div>
-<div class="faq"><button onclick="this.parentElement.classList.toggle('open')">What are fees? <span>+</span></button><div>Cash App, Zelle, Chime, Venmo: 1%. PayPal, Revolut, Skrill: 1.5%. Wire: $15 flat. Western Union: 2%. EUR/UK: 1%.</div></div>
-<div class="faq"><button onclick="this.parentElement.classList.toggle('open')">Is it API powered? <span>+</span></button><div>Yes. This app uses API layer — see API_CONFIG in code. Connect your Paystack / Flutterwave / Stripe / Wise keys to go fully live.</div></div>
+<div class="faq"><button onclick="this.parentElement.classList.toggle('open')">How fast is transfer? <span>+</span></button><div>Most methods: 2-15 mins. Wire / Western Union: 30 mins - 2 hours.</div></div>
+<div class="faq"><button onclick="this.parentElement.classList.toggle('open')">How do I receive? <span>+</span></button><div>Go to Receive → Choose method → Copy handle/link → Share to sender.</div></div>
+<div class="faq"><button onclick="this.parentElement.classList.toggle('open')">What are fees? <span>+</span></button><div>Cash App, Zelle, Chime, Venmo: 1%. PayPal, Revolut, Skrill: 1.5%. Wire: $15 flat. WU: 2%.</div></div>
 </div>
 <p style="text-align:center;color:#aaa;font-size:11px;padding:14px">CryptoBank NG © 2026 • Benin City, Nigeria • Active 24/7</p>
 </div>
@@ -107,12 +111,12 @@ select.field{appearance:none}
 <!-- AUTH -->
 <div class="wrap" id="authPage" style="display:none">
 <div class="auth">
-<div style="text-align:center"><div style="width:72px;height:72px;margin:0 auto;background:linear-gradient(135deg,#d4af6a,#8a6a2a);border-radius:20px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:28px">CB</div><h2 id="authTitle">Create Account</h2></div>
+<div style="text-align:center"><div style="width:72px;height:72px;margin:0 auto;background:linear-gradient(135deg,#d4af6a,#8a6a2a);border-radius:20px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:28px">CB</div><h2 id="authTitle" style="font-family:'Playfair Display'">Create Account</h2><p style="color:#888;font-size:13px">Join 2,500+ users worldwide</p></div>
 <input class="field" id="auName" placeholder="Full Name">
 <input class="field" id="auEmail" placeholder="Email">
 <input class="field" id="auPhone" placeholder="Phone">
 <input class="field" id="auPass" type="password" placeholder="Password 6+">
-<input class="field" id="auHandle" placeholder="Your $Cashtag / Handle e.g. $AndreUche (for Receive)">
+<input class="field" id="auHandle" placeholder="Your $Cashtag / Handle e.g. $AndreUche">
 <button class="btn btn-gold" style="width:100%" id="authBtn" onclick="doAuth()">Create Account →</button>
 <p id="authMsg" style="color:#c00;text-align:center"></p>
 <p style="text-align:center"><a onclick="toggleAuth(event)" style="color:#b9975b">Switch to Login / Signup</a></p>
@@ -120,119 +124,145 @@ select.field{appearance:none}
 </div>
 </div>
 
-<!-- APP -->
+<!-- APP - BEAUTIFIED TABS -->
 <div class="wrap" id="appPage" style="display:none">
 <div class="hero">
-<div style="display:flex;justify-content:space-between"><span class="heroSmall">CRYPTOBANK • GLOBAL WALLET</span><span style="background:#fff;color:#111;padding:4px 10px;border-radius:99px;font-size:11px">● Active 24/7</span></div>
-<div style="margin-top:12px">Hello <b id="dashName">Andre</b> 👋</div>
+<div style="display:flex;justify-content:space-between"><span class="heroSmall">CRYPTOBANK • GLOBAL WALLET</span><span style="background:#fff;color:#111;padding:5px 10px;border-radius:99px;font-size:11px">● Active 24/7</span></div>
+<div style="margin-top:14px">Hello <b id="dashName">Andre</b> 👋</div>
 <div class="heroBal"><span id="balTxt">$2,450.00</span></div>
-<div style="color:#aaa;font-size:12px">Available • <span id="balNairaTxt">₦4,042,500</span> • Your handle: <b id="myHandle" style="color:#d4af6a">$AndreUche</b></div>
-<div class="heroBtns"><button class="btn btn-gold" style="flex:1" onclick="openTransfer()">↑ Send</button><button class="btn btn-dark" style="flex:1" onclick="openReceive()">↓ Receive</button><button class="btn btn-dark" style="flex:1" onclick="openSwap()">⇄ Swap</button></div>
+<div style="color:#aaa;font-size:12px">Available • <span id="balNairaTxt">₦4,042,500</span> • Handle: <b id="myHandle" style="color:#d4af6a">$AndreUche</b></div>
+<div class="heroBtns"><button class="btn btn-gold" style="flex:1" onclick="goStep('send',1);showTab('transferTab')">↑ Send</button><button class="btn btn-dark" style="flex:1" onclick="goStep('receive',1);showTab('transferTab')">↓ Receive</button><button class="btn btn-dark" style="flex:1" onclick="showTab('activityTab')">📄 Activity</button></div>
 </div>
 
-<div class="tabs"><button id="tabSend" class="on" onclick="setMode('send')">Send / Transfer</button><button id="tabReceive" onclick="setMode('receive')">Receive</button></div>
+<!-- TOP TABS LIKE REAL APP -->
+<div class="tabsTop">
+<button id="btnWallet" class="on" onclick="showTab('walletTab')">🏠 Wallet</button>
+<button id="btnTransfer" onclick="showTab('transferTab')">💸 Transfer</button>
+<button id="btnReceiveTab" onclick="showTab('transferTab');goStep('receive',1)">↓ Receive</button>
+<button id="btnActivity" onclick="showTab('activityTab')">📄 Activity</button>
+</div>
 
-<div class="card">
-<div class="title" id="methodTitle" style="font-size:28px">Transfer method</div>
+<!-- WALLET TAB -->
+<div id="walletTab" class="stepPage on">
+<div class="card"><div style="display:flex;justify-content:space-between"><b>Quick Actions</b><span style="color:#b9975b;font-size:12px">View all →</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-top:12px;text-align:center">
+<div onclick="goStep('send',1);showTab('transferTab')" style="cursor:pointer"><div style="width:52px;height:52px;margin:0 auto;background:#fdf8ef;border:1px solid #e8dcc0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px">↑</div><p style="font-size:11px;font-weight:700;margin:6px 0 0">Send</p></div>
+<div onclick="goStep('receive',1);showTab('transferTab')" style="cursor:pointer"><div style="width:52px;height:52px;margin:0 auto;background:#fdf8ef;border:1px solid #e8dcc0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px">↓</div><p style="font-size:11px;font-weight:700;margin:6px 0 0">Receive</p></div>
+<div onclick="doSwap()" style="cursor:pointer"><div style="width:52px;height:52px;margin:0 auto;background:#fdf8ef;border:1px solid #e8dcc0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px">⇄</div><p style="font-size:11px;font-weight:700;margin:6px 0 0">Swap</p></div>
+<div onclick="showTab('activityTab')" style="cursor:pointer"><div style="width:52px;height:52px;margin:0 auto;background:#fdf8ef;border:1px solid #e8dcc0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px">📄</div><p style="font-size:11px;font-weight:700;margin:6px 0 0">History</p></div>
+</div></div>
+<div class="card"><b>Your Balances</b><div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #eee"><span>🇺🇸 USD Balance</span><b id="balUSD2">$2,450.00</b></div><div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #eee"><span>🇳🇬 NGN Balance</span><b id="balNGN2">₦4,042,500</b></div><div style="display:flex;justify-content:space-between;padding:10px 0"><span>🇪🇺 EUR Balance</span><b>€1,120.00</b></div></div>
+<div class="card"><b>Popular Methods — Tap to Send</b><div class="methodList" id="walletMethods"></div></div>
+<div class="card"><b>Your Receive Links</b><div id="receiveLinks"></div></div>
+</div>
+
+<!-- TRANSFER TAB - STEP WIZARD -->
+<div id="transferTab" class="stepPage">
+<div class="tabsTop" style="margin:14px">
+<button id="tabSendBtn" class="on" onclick="goStep('send',1)">↑ Send</button>
+<button id="tabReceiveBtn" onclick="goStep('receive',1)">↓ Receive</button>
+</div>
+
+<!-- STEP INDICATOR -->
+<div class="steps">
+<button id="step1Btn" class="on" onclick="gotoStep(1)">1. Method</button>
+<button id="step2Btn" onclick="gotoStep(2)">2. Details</button>
+<button id="step3Btn" onclick="gotoStep(3)">3. Confirm</button>
+</div>
+
+<!-- STEP 1 : CHOOSE METHOD - LIST -->
+<div id="step1Page" class="stepPage on">
+<div class="card" style="margin-top:12px">
+<div class="title" id="methodTitle">Transfer method</div>
 <div class="divider"><i>◆</i></div>
-<p class="subTitle" id="methodSub">Choose method to send money — Active 24/7</p>
-<div class="grid3" id="methodsGrid"></div>
+<p class="subTitle" id="methodSub">Choose method — Next step opens automatically</p>
+<input class="field" id="searchMethod" placeholder="🔍 Search Chime, Cash App, Zelle..." oninput="filterMethods()">
+<div class="methodList" id="methodsGrid"></div>
+</div>
 </div>
 
-<div class="card" id="transferFormCard">
-<div style="display:flex;justify-content:space-between;align-items:center"><b id="formTitle">Send via Cash App</b><span class="badge" id="formFee">Fee 1%</span></div>
+<!-- STEP 2 : DETAILS -->
+<div id="step2Page" class="stepPage">
+<div class="card">
+<div style="display:flex;align-items:center;gap:12px"><div id="step2Icon" style="width:54px;height:54px;border-radius:50%;background:#fdf8ef;border:1px solid #e8dcc0;display:flex;align-items:center;justify-content:center;font-size:24px">C</div><div><b id="step2Title" style="font-size:18px">Cash App</b><br><small id="step2Sub" style="color:#888">Send via Cash App • Fee 1% • 2-10 mins</small></div></div>
+<div style="margin-top:14px">
 <label class="label" id="field1Label">Receiver $Cashtag</label>
-<input class="field" id="fReceiver" placeholder="$Cashtag / Email / Phone / Account">
+<input class="field" id="fReceiver" placeholder="$Cashtag / Email / Phone">
 <label class="label">Amount (USD)</label>
-<input class="field" id="fAmount" type="number" placeholder="100" value="100" oninput="calcFee()">
-<div style="display:flex;justify-content:space-between;font-size:13px;color:#666"><span>Fee: <b id="feeTxt">$1.00</b></span><span>Total: <b id="totalTxt">$101.00</b></span><span>You send: <b id="sendTxt">$100</b></span></div>
-<input class="field" id="fNote" placeholder="Note / Narration (optional)">
-<button class="btn btn-gold" style="width:100%" id="mainActionBtn" onclick="doTransfer()">Send $100 via Cash App →</button>
+<input class="field" id="fAmount" type="number" value="100" placeholder="100" oninput="calcFee()">
+<div style="display:flex;gap:8px"><button class="btn btn-light" style="flex:1" onclick="setAmt(50)">$50</button><button class="btn btn-light" style="flex:1" onclick="setAmt(100)">$100</button><button class="btn btn-light" style="flex:1" onclick="setAmt(250)">$250</button><button class="btn btn-light" style="flex:1" onclick="setAmt(500)">$500</button></div>
+<label class="label">Note / Narration</label>
+<input class="field" id="fNote" placeholder="e.g. For family, For rent">
+<div style="background:#fdf8ef;border-radius:14px;padding:12px;font-size:13px"><div style="display:flex;justify-content:space-between"><span>Amount</span><b id="sendTxt">$100.00</b></div><div style="display:flex;justify-content:space-between"><span>Fee</span><b id="feeTxt">$1.00</b></div><div style="display:flex;justify-content:space-between"><span>Total</span><b id="totalTxt">$101.00</b></div></div>
+</div>
 <p id="formMsg" style="text-align:center;font-size:13px"></p>
-<div style="background:#fdf8ef;border:1px dashed #e8dcc0;border-radius:12px;padding:10px;font-size:12px;color:#777" id="apiLog">API: Ready — POST /api/transfer • Method: Cash App • Status: Connected (Demo / Live if keys added)</div>
+<button class="btn btn-gold" style="width:100%" onclick="gotoStep(3)">Continue → Review</button>
+<button class="btn btn-light" style="width:100%;margin-top:8px" onclick="gotoStep(1)">← Back to Methods</button>
+</div>
+<!-- RECEIVE DETAILS IN STEP 2 -->
+<div class="card" id="receiveCard" style="display:none">
+<b>Your Receive Details</b>
+<div style="background:#111;color:#fff;border-radius:16px;padding:16px;text-align:center;margin-top:10px"><div style="font-size:28px" id="recvIconBig">C</div><b id="recvMethodName">Cash App</b><p style="color:#aaa;font-size:12px">Your Handle / Link</p><div style="background:#fff;color:#111;padding:10px;border-radius:10px;font-weight:800" id="recvHandleBig">$AndreUche</div></div>
+<input class="field" id="recvAmt" type="number" placeholder="Amount to request e.g. 50">
+<button class="btn btn-gold" style="width:100%" onclick="createReceiveLink()">Create Receive Link →</button>
+<button class="btn btn-light" style="width:100%;margin-top:8px" onclick="gotoStep(1)">← Back to Methods</button>
+</div>
 </div>
 
-<div class="card"><b>Recent Transfers</b><div id="txList"></div></div>
+<!-- STEP 3 : CONFIRM -->
+<div id="step3Page" class="stepPage">
+<div class="card">
+<div style="text-align:center"><div style="width:64px;height:64px;margin:0 auto;background:#fdf8ef;border:1px solid #e8dcc0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px" id="confirmIcon">C</div><h3 style="font-family:'Playfair Display';margin:8px 0">Review & Confirm</h3><p style="color:#888;font-size:13px">Check details before sending</p></div>
+<div id="confirmBox"></div>
+<div style="background:#fdf8ef;border:1px dashed #e8dcc0;border-radius:12px;padding:10px;font-size:12px;color:#777;margin-top:10px" id="apiLog">API: Ready — POST /api/transfer • Mode: Demo</div>
+<button class="btn btn-gold" style="width:100%;margin-top:12px" id="confirmBtn" onclick="doTransfer()">Confirm & Send →</button>
+<button class="btn btn-light" style="width:100%;margin-top:8px" onclick="gotoStep(2)">← Back to Details</button>
+</div>
+</div>
+</div>
 
-<div class="card"><b>Your Receive Links</b><p style="color:#777;font-size:13px">Share any link, sender pays you with that method.</p><div id="receiveLinks"></div></div>
+<!-- ACTIVITY TAB -->
+<div id="activityTab" class="stepPage">
+<div class="card"><div style="display:flex;justify-content:space-between"><b>All Activity</b><span class="badge" id="activityCount">0 transfers</span></div><div id="txList"></div><button class="btn btn-light" style="width:100%;margin-top:10px" onclick="showTab('walletTab')">← Back to Wallet</button></div>
+<div class="card"><b>Insights</b><p style="color:#777;font-size:13px;line-height:1.6">Total Sent: <b id="totalSent">$0</b><br>Total Received: <b id="totalRecv">$0</b><br>Most Used: <b id="mostUsed">Cash App</b></p></div>
+</div>
 </div>
 
 <div class="bottomNav" id="bottomNav" style="display:none">
-<button class="active" onclick="goApp()">🏠</button><button onclick="openTransfer()">💸</button><button onclick="openReceive()">↓</button><button onclick="openSwap()">🔄</button><button onclick="showHome()">👤</button>
+<button class="active" id="navWallet" onclick="showTab('walletTab')"><span style="font-size:20px">🏠</span><small>Wallet</small></button>
+<button id="navTransfer" onclick="showTab('transferTab')"><span style="font-size:20px">💸</span><small>Transfer</small></button>
+<button id="navReceive" onclick="showTab('transferTab');goStep('receive',1)"><span style="font-size:20px">↓</span><small>Receive</small></button>
+<button id="navActivity" onclick="showTab('activityTab')"><span style="font-size:20px">📄</span><small>Activity</small></button>
+<button onclick="showHome()"><span style="font-size:20px">👤</span><small>Home</small></button>
 </div>
 
-<!-- RECEIVE MODAL -->
-<div class="modal" id="receiveModal"><div class="sheet"><div style="display:flex;justify-content:space-between"><h3 style="margin:0;font-family:'Playfair Display'">Receive Money</h3><button onclick="closeModals()" style="background:#111;color:#fff;border:none;width:30px;height:30px;border-radius:50%">X</button></div><p style="color:#777;font-size:13px">Share your handle. Sender sends via that method, you get credited.</p>
-<label class="label">Choose Receive Method</label><select class="field" id="recvMethod" onchange="updateReceive()"></select>
-<div style="background:#fff;border:1px solid #f0e6d0;border-radius:16px;padding:14px;text-align:center"><div style="font-size:32px" id="recvIcon">💵</div><b id="recvMethodName">Cash App</b><p style="color:#888;font-size:12px">Your Handle / Link</p><div style="background:#111;color:#fff;padding:12px;border-radius:12px;font-weight:800" id="recvHandle">$AndreUche</div><p style="color:#888;font-size:12px" id="recvInfo">Send $ via Cash App to $AndreUche</p></div>
-<button class="btn btn-gold" style="width:100%;margin-top:10px" onclick="copyReceive()">📋 Copy Receive Link</button>
-<input class="field" id="recvAmt" type="number" placeholder="Amount you want to request e.g. 50">
-<button class="btn btn-dark" style="width:100%" onclick="requestMoney()">Request Money →</button>
-<button class="btn btn-light" style="width:100%;margin-top:8px" onclick="closeModals()">← Back</button></div></div>
-
-<!-- TRANSFER MODAL (quick) -->
-<div class="modal" id="quickModal"><div class="sheet"><h3 style="margin:0;font-family:'Playfair Display'">Quick Send</h3><p style="color:#777;font-size:13px">Use the form on dashboard — same as this. Choose method below.</p><div id="quickMethods" class="grid3" style="padding:0"></div><button class="btn btn-light" style="width:100%;margin-top:12px" onclick="closeModals()">← Back</button></div></div>
-
-<!-- RECEIPT -->
-<div class="modal" id="receiptModal"><div class="sheet"><div style="background:#fff;border-radius:18px;padding:18px;text-align:center"><div style="font-size:42px">✅</div><h2 style="font-family:'Playfair Display';margin:6px 0">Transfer Successful</h2><p id="rcTitle" style="color:#888">Cash App</p><h1 id="rcAmt" style="font-family:'Playfair Display'">$100</h1><div style="text-align:left;font-size:13px" id="rcDetails"></div><p style="color:#888;font-size:12px">Ref: <span id="rcRef"></span><br><span id="rcDate"></span><br>API: <span id="rcApi"></span></p><button class="btn btn-gold" style="width:100%" onclick="closeModals()">Done ✓</button><button class="btn btn-light" style="width:100%;margin-top:8px" onclick="shareReceipt()">Share Receipt</button></div></div></div>
-
+<div class="modal" id="receiptModal"><div class="sheet"><div style="background:#fff;border-radius:18px;padding:18px;text-align:center"><div style="font-size:42px">✅</div><h2 style="font-family:'Playfair Display';margin:6px 0">Transfer Successful</h2><p id="rcTitle" style="color:#888">Cash App</p><h1 id="rcAmt" style="font-family:'Playfair Display'">$100</h1><div style="text-align:left;font-size:13px" id="rcDetails"></div><p style="color:#888;font-size:12px">Ref: <span id="rcRef"></span><br><span id="rcDate"></span></p><button class="btn btn-gold" style="width:100%" onclick="closeModals();gotoStep(1)">Done ✓</button><button class="btn btn-light" style="width:100%;margin-top:8px" onclick="shareReceipt()">Share Receipt</button></div></div></div>
 <div id="toast"></div>
 
 <script>
-// ===== API CONFIG - CONNECT YOUR REAL KEYS HERE =====
-const API_CONFIG = {
-  mode: "demo", // change to "live" when keys added
-  baseUrl: "https://api.cryptobank-ng.com/v1",
-  providers: {
-    paystack: { publicKey: "pk_test_xxx", secretKey: "sk_test_xxx", enabled: false },
-    flutterwave: { publicKey: "FLWPUBK_TEST-xxx", secretKey: "FLWSECK_TEST-xxx", enabled: false },
-    stripe: { publicKey: "pk_test_xxx", enabled: false },
-    wise: { apiKey: "xxx", enabled: false },
-    paypal: { clientId: "xxx", enabled: false }
-  },
-  // Map each method to provider API
-  routing: {
-    "Cash App": "stripe", "Venmo": "paypal", "PayPal": "paypal", "Zelle": "stripe",
-    "Chime": "stripe", "Apple Pay": "stripe", "OnePay": "stripe", "SoFi": "stripe",
-    "Varo": "stripe", "NetSpend": "stripe", "Wire Transfer": "wise", "Western Union": "wise",
-    "EUR Transfer": "wise", "UK Transfer": "wise", "E-Transfer": "wise", "PayID": "wise",
-    "Skrill": "paypal", "Revolut": "wise"
-  }
-};
-async function apiTransfer(payload){
-  // Real API call would be: fetch(API_CONFIG.baseUrl + "/transfer", {method:"POST", headers:{Authorization:"Bearer "+key}, body:JSON.stringify(payload)})
-  document.getElementById('apiLog').innerText = "API: POST /api/transfer • Provider: "+(API_CONFIG.routing[payload.method]||"stripe")+" • Mode: "+API_CONFIG.mode+" • Ref: "+payload.ref;
-  console.log("API_TRANSFER", payload, API_CONFIG);
-  await new Promise(r=>setTimeout(r,900));
-  return {success:true, ref:payload.ref, provider:API_CONFIG.routing[payload.method]||"stripe", status:"completed"};
-}
-async function apiReceive(payload){
-  document.getElementById('apiLog').innerText = "API: POST /api/receive • Method: "+payload.method+" • Mode: "+API_CONFIG.mode;
-  await new Promise(r=>setTimeout(r,700));
-  return {success:true, link:payload.link};
-}
-
+const API_CONFIG={mode:"demo",baseUrl:"https://api.cryptobank-ng.com/v1",routing:{"Cash App":"stripe","Venmo":"paypal","PayPal":"paypal","Zelle":"stripe","Chime":"stripe","Apple Pay":"stripe","OnePay":"stripe","SoFi":"stripe","Varo":"stripe","NetSpend":"stripe","Wire Transfer":"wise","Western Union":"wise","EUR Transfer":"wise","UK Transfer":"wise","E-Transfer":"wise","PayID":"wise","Skrill":"paypal","Revolut":"wise"}};
+async function apiTransfer(p){document.getElementById('apiLog').innerText="API: POST /api/transfer • Provider: "+(API_CONFIG.routing[p.method]||"stripe")+" • Mode: "+API_CONFIG.mode+" • Ref: "+p.ref;await new Promise(r=>setTimeout(r,900));return{success:true,ref:p.ref,provider:API_CONFIG.routing[p.method]||"stripe"}}
 var METHODS=[
- {name:"Chime",icon:"≡",fee:1,field:"Chime Username / Email",provider:"Chime"},
- {name:"Cash App",icon:"C",fee:1,field:"$Cashtag",provider:"Cash App"},
- {name:"Venmo",icon:"V",fee:1,field:"@Venmo Username",provider:"Venmo"},
- {name:"Apple Pay",icon:"",fee:1,field:"Apple ID / Phone",provider:"Apple Pay"},
- {name:"PayPal",icon:"P",fee:1.5,field:"PayPal Email",provider:"PayPal"},
- {name:"Zelle",icon:"Z",fee:1,field:"Zelle Email / Phone",provider:"Zelle"},
- {name:"OnePay",icon:"◍",fee:1,field:"OnePay Username",provider:"OnePay"},
- {name:"SoFi",icon:"▦",fee:1,field:"SoFi Username",provider:"SoFi"},
- {name:"Varo",icon:"C",fee:1,field:"Varo Username",provider:"Varo"},
- {name:"NetSpend",icon:"▭",fee:1.5,field:"NetSpend Card Number",provider:"NetSpend"},
- {name:"Wire Transfer",icon:"🌐",fee:15,field:"Bank + Routing + Account",provider:"Wire",flat:true},
- {name:"Western Union",icon:"W",fee:2,field:"Receiver Full Name + Country",provider:"WU"},
- {name:"EUR Transfer",icon:"€",fee:1,field:"IBAN",provider:"SEPA"},
- {name:"UK Transfer",icon:"£",fee:1,field:"Sort Code + Account",provider:"UK Faster Payments"},
- {name:"E-Transfer",icon:"↗",fee:0.5,field:"Interac Email / Phone",provider:"Interac"},
- {name:"PayID",icon:"◉",fee:0.5,field:"PayID (Email / Phone)",provider:"PayID"},
- {name:"Skrill",icon:"✦",fee:1.5,field:"Skrill Email",provider:"Skrill"},
- {name:"Revolut",icon:"◎",fee:1,field:"@Revtag",provider:"Revolut"},
+ {name:"Chime",icon:"≡",fee:1,field:"Chime Username / Email",time:"2-10 mins",desc:"Chime • US • Instant"},
+ {name:"Cash App",icon:"C",fee:1,field:"$Cashtag",time:"2-10 mins",desc:"Cash App • $Cashtag"},
+ {name:"Venmo",icon:"V",fee:1,field:"@Venmo Username",time:"5-15 mins",desc:"Venmo • @Username"},
+ {name:"Apple Pay",icon:"",fee:1,field:"Apple ID / Phone",time:"Instant",desc:"Apple Pay • iPhone"},
+ {name:"PayPal",icon:"P",fee:1.5,field:"PayPal Email",time:"5-15 mins",desc:"PayPal • Email"},
+ {name:"Zelle",icon:"Z",fee:1,field:"Zelle Email / Phone",time:"Instant",desc:"Zelle • Bank to Bank"},
+ {name:"OnePay",icon:"◍",fee:1,field:"OnePay Username",time:"5-15 mins",desc:"OnePay • Walmart"},
+ {name:"SoFi",icon:"▦",fee:1,field:"SoFi Username",time:"5-15 mins",desc:"SoFi • US Bank"},
+ {name:"Varo",icon:"C",fee:1,field:"Varo Username",time:"5-15 mins",desc:"Varo • US Bank"},
+ {name:"NetSpend",icon:"▭",fee:1.5,field:"NetSpend Card Number",time:"10-30 mins",desc:"NetSpend • Prepaid Card"},
+ {name:"Wire Transfer",icon:"🌐",fee:15,field:"Bank + Routing + Account",time:"30 mins - 2 hrs",desc:"Wire • Global • $15 flat",flat:true},
+ {name:"Western Union",icon:"W",fee:2,field:"Receiver Full Name + Country",time:"30 mins - 2 hrs",desc:"WU • Pickup / Bank"},
+ {name:"EUR Transfer",icon:"€",fee:1,field:"IBAN",time:"Instant - 1 hr",desc:"SEPA • Europe • IBAN"},
+ {name:"UK Transfer",icon:"£",fee:1,field:"Sort Code + Account",time:"Instant",desc:"UK • Faster Payments"},
+ {name:"E-Transfer",icon:"↗",fee:0.5,field:"Interac Email / Phone",time:"5-15 mins",desc:"Interac • Canada"},
+ {name:"PayID",icon:"◉",fee:0.5,field:"PayID (Email / Phone)",time:"Instant",desc:"PayID • Australia"},
+ {name:"Skrill",icon:"✦",fee:1.5,field:"Skrill Email",time:"5-15 mins",desc:"Skrill • Global"},
+ {name:"Revolut",icon:"◎",fee:1,field:"@Revtag",time:"Instant",desc:"Revolut • @Revtag"},
 ];
-var cur=null,mode='signup',selectedMethod=METHODS[1],sendReceiveMode='send';
+var cur=null,mode='signup',selectedMethod=METHODS[1],sendReceiveMode='send',currentStep=1,currentTab='walletTab';
 function toast(m){var t=document.getElementById('toast');t.innerText=m;t.style.display='block';setTimeout(()=>t.style.display='none',3000)}
 function fmtUSD(n){return "$"+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function fmtNGN(n){return "₦"+Number(n).toLocaleString('en-NG')}
@@ -241,26 +271,47 @@ function SU(u){localStorage.setItem('cb_global_u',JSON.stringify(u))}
 function showHome(){document.getElementById('homePage').style.display='block';document.getElementById('authPage').style.display='none';document.getElementById('appPage').style.display='none';document.getElementById('bottomNav').style.display='none'}
 function showAuth(m){mode=m;document.getElementById('homePage').style.display='none';document.getElementById('authPage').style.display='block';document.getElementById('appPage').style.display='none';document.getElementById('authTitle').innerText=m=='signup'?'Create Account':'Welcome Back';document.getElementById('authBtn').innerText=m=='signup'?'Create Account →':'Login →';document.getElementById('auName').style.display=m=='signup'?'block':'none';document.getElementById('auHandle').style.display=m=='signup'?'block':'none'}
 function toggleAuth(e){e.preventDefault();showAuth(mode=='signup'?'login':'signup')}
-function goApp(){if(!cur){showAuth('login');return}document.getElementById('homePage').style.display='none';document.getElementById('authPage').style.display='none';document.getElementById('appPage').style.display='block';document.getElementById('bottomNav').style.display='flex';renderAll()}
+function goApp(){if(!cur){showAuth('login');return}document.getElementById('homePage').style.display='none';document.getElementById('authPage').style.display='none';document.getElementById('appPage').style.display='block';document.getElementById('bottomNav').style.display='flex';renderAll();showTab('walletTab')}
 function doAuth(){var n=document.getElementById('auName').value.trim(),e=document.getElementById('auEmail').value.trim().toLowerCase(),ph=document.getElementById('auPhone').value.trim(),p=document.getElementById('auPass').value,h=document.getElementById('auHandle').value.trim()||"$"+(n.split(' ')[0]||"User");var msg=document.getElementById('authMsg');if(mode=='signup'){if(!n||!e||!ph) return msg.innerText='Fill name, email, phone';if(!p||p.length<6) return msg.innerText='Password 6+';var u=GU();if(u.find(x=>x.email==e)) return msg.innerText='Email exists. Login.';var nu={name:n,email:e,phone:ph,pass:p,handle:h,usd:2450,tx:[{label:'Welcome Bonus',amount:50,method:'Bonus',date:new Date().toLocaleString()}]};u.push(nu);SU(u);localStorage.setItem('cb_global_cur',e);cur=nu;toast('Welcome '+n.split(' ')[0]+'! +$50 bonus');goApp();}else{if(!e||!p) return msg.innerText='Enter email + password';var f=GU().find(x=>x.email==e&&x.pass==p);if(!f) return msg.innerText='Wrong email or password';localStorage.setItem('cb_global_cur',e);cur=f;goApp();}}
 function saveCur(){var u=GU(),i=u.findIndex(x=>x.email==cur.email);if(i>=0)u[i]=cur;SU(u)}
-function setMode(m){sendReceiveMode=m;document.getElementById('tabSend').classList.toggle('on',m=='send');document.getElementById('tabReceive').classList.toggle('on',m=='receive');document.getElementById('methodTitle').innerText=m=='send'?'Transfer method':'Receive method';document.getElementById('methodSub').innerText=m=='send'?'Choose method to send money — Active 24/7':'Choose method to receive money — Share your handle';document.getElementById('formTitle').innerText=(m=='send'?'Send via ':'Receive via ')+selectedMethod.name;document.getElementById('mainActionBtn').innerText=m=='send'?`Send via ${selectedMethod.name} →`:`Create Receive Link →`;if(m=='receive') openReceive();}
-function renderMethods(){var html=METHODS.map((mt,i)=>`<div class="method ${mt.name==selectedMethod.name?'active':''}" onclick="selectMethod(${i})"><div class="ic">${mt.icon}</div><div><b>${mt.name}</b><small>${mt.fee==0?'Free':mt.flat?'$'+mt.fee+' flat':mt.fee+'% fee'}</small></div></div>`).join('');document.getElementById('methodsGrid').innerHTML=html;document.getElementById('homeMethods').innerHTML=html;var sel=document.getElementById('recvMethod');if(sel && !sel.innerHTML) sel.innerHTML=METHODS.map(m=>`<option>${m.name}</option>`).join('');}
-function selectMethod(i){selectedMethod=METHODS[i];renderMethods();document.getElementById('formTitle').innerText=(sendReceiveMode=='send'?'Send via ':'Receive via ')+selectedMethod.name;document.getElementById('formFee').innerText=selectedMethod.flat?'Fee $'+selectedMethod.fee:'Fee '+selectedMethod.fee+'%';document.getElementById('field1Label').innerText=selectedMethod.field;document.getElementById('fReceiver').placeholder=selectedMethod.field;calcFee();updateReceive();}
-function calcFee(){var amt=parseFloat(document.getElementById('fAmount').value)||0;var fee=selectedMethod.flat?selectedMethod.fee:amt*selectedMethod.fee/100;document.getElementById('feeTxt').innerText=fmtUSD(fee);document.getElementById('totalTxt').innerText=fmtUSD(amt+fee);document.getElementById('sendTxt').innerText=fmtUSD(amt);document.getElementById('mainActionBtn').innerText=sendReceiveMode=='send'?`Send ${fmtUSD(amt)} via ${selectedMethod.name} →`:`Create Receive Link for ${fmtUSD(amt)} →`}
-function renderAll(){if(!cur) return;document.getElementById('dashName').innerText=cur.name.split(' ')[0];document.getElementById('balTxt').innerText=fmtUSD(cur.usd);document.getElementById('balNairaTxt').innerText=fmtNGN(cur.usd*1650);document.getElementById('myHandle').innerText=cur.handle;renderMethods();calcFee();document.getElementById('txList').innerHTML=cur.tx.length?cur.tx.slice().reverse().map(t=>`<div class="tx"><div><b>${t.label}</b><br><small style="color:#999">${t.method} • ${t.date}</small></div><b style="color:${t.amount>=0?'#16a34a':'#c00'}">${t.amount>=0?'+':''}${fmtUSD(t.amount)}</b></div>`).join(''):'<p style="color:#888">No transfers yet</p>';document.getElementById('receiveLinks').innerHTML=METHODS.slice(0,6).map(m=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f0e6d0"><b>${m.icon} ${m.name}</b><span style="font-size:12px;color:#666">${cur.handle}</span><button class="btn btn-light" style="padding:6px 12px" onclick="copyText('${cur.handle}')">Copy</button></div>`).join('');}
+function showTab(tab){currentTab=tab;['walletTab','transferTab','activityTab'].forEach(t=>document.getElementById(t).classList.toggle('on',t==tab));document.getElementById('btnWallet').classList.toggle('on',tab=='walletTab');document.getElementById('btnTransfer').classList.toggle('on',tab=='transferTab');document.getElementById('btnActivity').classList.toggle('on',tab=='activityTab');document.getElementById('navWallet').classList.toggle('active',tab=='walletTab');document.getElementById('navTransfer').classList.toggle('active',tab=='transferTab');document.getElementById('navActivity').classList.toggle('active',tab=='activityTab');window.scrollTo(0,0)}
+function goStep(modeStr,step){sendReceiveMode=modeStr;document.getElementById('tabSendBtn').classList.toggle('on',modeStr=='send');document.getElementById('tabReceiveBtn').classList.toggle('on',modeStr=='receive');document.getElementById('methodTitle').innerText=modeStr=='send'?'Transfer method':'Receive method';document.getElementById('methodSub').innerText=modeStr=='send'?'Choose method — Next step opens automatically':'Choose method to receive — Next step opens automatically';gotoStep(step)}
+function gotoStep(step){
+ if(step==2 && !selectedMethod) return toast('Choose a method first');
+ if(step==3){
+   var amt=parseFloat(document.getElementById('fAmount').value)||0;
+   if(sendReceiveMode=='send'){
+     var recv=document.getElementById('fReceiver').value.trim();
+     if(!recv) return toast('Enter receiver '+selectedMethod.field);
+     if(amt<1) return toast('Min $1');
+   }
+   buildConfirm();
+ }
+ currentStep=step;
+ ['step1Page','step2Page','step3Page'].forEach((id,i)=>document.getElementById(id).classList.toggle('on',i+1==step));
+ ['step1Btn','step2Btn','step3Btn'].forEach((id,i)=>{var b=document.getElementById(id);b.classList.toggle('on',i+1==step);b.classList.toggle('done',i+1<step)});
+ document.getElementById('receiveCard').style.display=(sendReceiveMode=='receive' && step==2)?'block':'none';
+ // Hide send form in receive mode step 2, show only receive card
+ var sendForm=document.querySelector('#step2Page .card');
+ if(sendReceiveMode=='receive' && step==2){sendForm.style.display='none'} else if(step==2){sendForm.style.display='block'}
+ if(step==2){document.getElementById('step2Title').innerText=selectedMethod.name;document.getElementById('step2Sub').innerText=(sendReceiveMode=='send'?'Send':'Receive')+' via '+selectedMethod.name+' • Fee '+(selectedMethod.flat?'$'+selectedMethod.fee+' flat':selectedMethod.fee+'%')+' • '+selectedMethod.time;document.getElementById('step2Icon').innerText=selectedMethod.icon;document.getElementById('field1Label').innerText=selectedMethod.field;document.getElementById('fReceiver').placeholder=selectedMethod.field;document.getElementById('recvMethodName').innerText=selectedMethod.name;document.getElementById('recvIconBig').innerText=selectedMethod.icon;document.getElementById('recvHandleBig').innerText=cur?cur.handle:'$AndreUche';calcFee()}
+ window.scrollTo(0,0);
+}
+function buildConfirm(){var amt=parseFloat(document.getElementById('fAmount').value)||0;var fee=selectedMethod.flat?selectedMethod.fee:amt*selectedMethod.fee/100;var total=amt+fee;var recv=document.getElementById('fReceiver').value.trim();var note=document.getElementById('fNote').value.trim()||'Transfer';document.getElementById('confirmIcon').innerText=selectedMethod.icon;document.getElementById('confirmBox').innerHTML=`<div class="summaryRow"><span>Method</span><b>${selectedMethod.name}</b></div><div class="summaryRow"><span>To</span><b>${recv}</b></div><div class="summaryRow"><span>Amount</span><b>${fmtUSD(amt)}</b></div><div class="summaryRow"><span>Fee</span><b>${fmtUSD(fee)}</b></div><div class="summaryRow"><span>Total to pay</span><b>${fmtUSD(total)}</b></div><div class="summaryRow"><span>Note</span><b>${note}</b></div><div class="summaryRow"><span>Speed</span><b>${selectedMethod.time}</b></div><div class="summaryRow"><span>From</span><b>${cur.handle} • ${fmtUSD(cur.usd)} available</b></div>`;document.getElementById('confirmBtn').innerText=`Confirm & Send ${fmtUSD(total)} →`;}
+function renderMethods(filter=''){var list=METHODS.filter(m=>m.name.toLowerCase().includes(filter.toLowerCase()));var html=list.map(m=>{var idx=METHODS.indexOf(m);return `<div class="methodRow ${m.name==selectedMethod.name?'active':''}" onclick="selectMethod(${idx})"><div class="ic">${m.icon}</div><div class="mid"><b>${m.name}</b><small>${m.desc}</small></div><div class="right"><b>${m.flat?'$'+m.fee+' flat':m.fee+'% fee'}</b><small>● ${m.time}</small></div><div class="arrow">›</div></div>`}).join('');document.getElementById('methodsGrid').innerHTML=html||'<p style="text-align:center;color:#888">No method found</p>';document.getElementById('homeMethods').innerHTML=METHODS.map(m=>`<div class="methodRow" onclick="goApp();showTab('transferTab');selectMethod(${METHODS.indexOf(m)})"><div class="ic">${m.icon}</div><div class="mid"><b>${m.name}</b><small>${m.desc}</small></div><div class="right"><b>${m.flat?'$'+m.fee:m.fee+'%'}</b><small>● ${m.time}</small></div><div class="arrow">›</div></div>`).join('');document.getElementById('walletMethods').innerHTML=METHODS.slice(0,5).map(m=>{var idx=METHODS.indexOf(m);return `<div class="methodRow" onclick="showTab('transferTab');selectMethod(${idx})"><div class="ic">${m.icon}</div><div class="mid"><b>${m.name}</b><small>${m.desc}</small></div><div class="right"><b>${m.flat?'$'+m.fee:m.fee+'%'}</b><small>● ${m.time}</small></div><div class="arrow">›</div></div>`}).join('');}
+function filterMethods(){renderMethods(document.getElementById('searchMethod').value)}
+function selectMethod(i){selectedMethod=METHODS[i];renderMethods(document.getElementById('searchMethod')?.value||'');calcFee();toast(selectedMethod.name+' selected — opening Details...');setTimeout(()=>gotoStep(2),350)}
+function setAmt(v){document.getElementById('fAmount').value=v;calcFee()}
+function calcFee(){var amt=parseFloat(document.getElementById('fAmount').value)||0;var fee=selectedMethod.flat?selectedMethod.fee:amt*selectedMethod.fee/100;document.getElementById('feeTxt').innerText=fmtUSD(fee);document.getElementById('totalTxt').innerText=fmtUSD(amt+fee);document.getElementById('sendTxt').innerText=fmtUSD(amt)}
+function renderAll(){if(!cur) return;document.getElementById('dashName').innerText=cur.name.split(' ')[0];document.getElementById('balTxt').innerText=fmtUSD(cur.usd);document.getElementById('balNairaTxt').innerText=fmtNGN(cur.usd*1650);document.getElementById('balUSD2').innerText=fmtUSD(cur.usd);document.getElementById('balNGN2').innerText=fmtNGN(cur.usd*1650);document.getElementById('myHandle').innerText=cur.handle;renderMethods();calcFee();var sent=cur.tx.filter(t=>t.amount<0).reduce((a,t)=>a+Math.abs(t.amount),0);var recv=cur.tx.filter(t=>t.amount>0).reduce((a,t)=>a+t.amount,0);document.getElementById('txList').innerHTML=cur.tx.length?cur.tx.slice().reverse().map(t=>`<div class="tx"><div><b>${t.label}</b><br><small style="color:#999">${t.method} • ${t.date}</small></div><b style="color:${t.amount>=0?'#16a34a':'#c00'}">${t.amount>=0?'+':''}${fmtUSD(t.amount)}</b></div>`).join(''):'<p style="color:#888">No transfers yet</p>';document.getElementById('activityCount').innerText=cur.tx.length+' transfers';document.getElementById('totalSent').innerText=fmtUSD(sent);document.getElementById('totalRecv').innerText=fmtUSD(recv);document.getElementById('receiveLinks').innerHTML=METHODS.slice(0,6).map(m=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f0e6d0"><b>${m.icon} ${m.name}</b><span style="font-size:12px;color:#666">${cur.handle}</span><button class="btn btn-light" style="padding:6px 12px" onclick="copyText('${cur.handle}')">Copy</button></div>`).join('');}
 function copyText(t){navigator.clipboard.writeText(t).then(()=>toast('Copied: '+t))}
-function openTransfer(){if(!cur) return showAuth('login');goApp();setMode('send');window.scrollTo(0,300)}
-function openReceive(){if(!cur) return showAuth('login');goApp();document.getElementById('receiveModal').classList.add('on');updateReceive()}
-function updateReceive(){var name=document.getElementById('recvMethod')?.value||selectedMethod.name;var m=METHODS.find(x=>x.name==name)||selectedMethod;document.getElementById('recvMethodName').innerText=m.name;document.getElementById('recvIcon').innerText=m.icon;document.getElementById('recvHandle').innerText=cur?cur.handle:'$AndreUche';document.getElementById('recvInfo').innerText=`Send money via ${m.name} to ${cur?cur.handle:'$AndreUche'} • Fee ${m.fee}%`;}
-function copyReceive(){var link=`https://cryptobank-ng.com/pay/${(cur?cur.handle:'$AndreUche').replace('$','')}/${document.getElementById('recvMethod').value}`;copyText(link);apiReceive({method:document.getElementById('recvMethod').value,link});}
-function requestMoney(){var amt=parseFloat(document.getElementById('recvAmt').value)||0;if(!amt) return toast('Enter amount to request');toast(`Request for ${fmtUSD(amt)} via ${document.getElementById('recvMethod').value} created — share your link`);closeModals()}
-function openSwap(){if(!cur) return showAuth('login');goApp();var amt=parseFloat(prompt('Swap amount USD? e.g. 100'));if(!amt) return;cur.tx.push({label:`Swap USD → USDT`,amount:0,method:'Swap',date:new Date().toLocaleString()});saveCur();renderAll();toast('Swap successful ✅')}
-async function doTransfer(){if(!cur) return showAuth('login');var recv=document.getElementById('fReceiver').value.trim();var amt=parseFloat(document.getElementById('fAmount').value)||0;var note=document.getElementById('fNote').value.trim()||'Transfer';if(sendReceiveMode=='receive'){var link=`https://cryptobank-ng.com/pay/${(cur.handle).replace('$','')}/${selectedMethod.name}?amount=${amt}`;copyText(link);toast('Receive link copied — share it');return}if(!recv) return document.getElementById('formMsg').innerText='Enter receiver '+selectedMethod.field;if(amt<1) return document.getElementById('formMsg').innerText='Min $1';var fee=selectedMethod.flat?selectedMethod.fee:amt*selectedMethod.fee/100;var total=amt+fee;if(cur.usd<total) return document.getElementById('formMsg').innerText='Insufficient balance. Need '+fmtUSD(total);document.getElementById('formMsg').innerText='⏳ Processing via API...';document.getElementById('formMsg').style.color='#b9975b';var ref='CBG'+Date.now().toString().slice(-8);var res=await apiTransfer({method:selectedMethod.name,receiver:recv,amount:amt,fee:fee,total:total,note:note,ref:ref,from:cur.handle});if(res.success){cur.usd-=total;cur.tx.push({label:`${sendReceiveMode=='send'?'Sent to ':''}${recv} — ${note}`,amount:-total,method:selectedMethod.name,date:new Date().toLocaleString()});saveCur();renderAll();document.getElementById('formMsg').innerText='✅ Sent!';document.getElementById('formMsg').style.color='#16a34a';showReceipt(selectedMethod.name,amt,recv,fee,total,ref,res.provider);}else{document.getElementById('formMsg').innerText='API failed. Try again.'}}
-function showReceipt(method,amt,recv,fee,total,ref,provider){document.getElementById('rcTitle').innerText=method+' • '+provider;document.getElementById('rcAmt').innerText=fmtUSD(amt);document.getElementById('rcDetails').innerHTML=`To: ${recv}<br>Fee: ${fmtUSD(fee)}<br>Total Charged: ${fmtUSD(total)}<br>From: ${cur.handle}`;document.getElementById('rcRef').innerText=ref;document.getElementById('rcDate').innerText=new Date().toLocaleString();document.getElementById('rcApi').innerText=provider+' / '+API_CONFIG.mode;document.getElementById('receiptModal').classList.add('on')}
+function doSwap(){if(!cur) return showAuth('login');var amt=parseFloat(prompt('Swap amount USD? e.g. 100'));if(!amt) return;cur.tx.push({label:'Swap USD → USDT',amount:0,method:'Swap',date:new Date().toLocaleString()});saveCur();renderAll();toast('Swap successful ✅')}
+function createReceiveLink(){var amt=parseFloat(document.getElementById('recvAmt').value)||0;var link=`https://cryptobank-ng.com/pay/${(cur.handle).replace('$','')}/${selectedMethod.name}${amt?'?amount='+amt:''}`;copyText(link);toast('Receive link copied — share it');gotoStep(1)}
+async function doTransfer(){var recv=document.getElementById('fReceiver').value.trim();var amt=parseFloat(document.getElementById('fAmount').value)||0;var note=document.getElementById('fNote').value.trim()||'Transfer';var fee=selectedMethod.flat?selectedMethod.fee:amt*selectedMethod.fee/100;var total=amt+fee;if(cur.usd<total){toast('Insufficient balance. Need '+fmtUSD(total));return}document.getElementById('confirmBtn').innerText='⏳ Processing via API...';var ref='CBG'+Date.now().toString().slice(-8);var res=await apiTransfer({method:selectedMethod.name,receiver:recv,amount:amt,fee:fee,total:total,note:note,ref:ref,from:cur.handle});if(res.success){cur.usd-=total;cur.tx.push({label:`Sent to ${recv} — ${note}`,amount:-total,method:selectedMethod.name,date:new Date().toLocaleString()});saveCur();renderAll();document.getElementById('confirmBtn').innerText='Confirm & Send →';showReceipt(selectedMethod.name,amt,recv,fee,total,ref,res.provider)}}
+function showReceipt(method,amt,recv,fee,total,ref,provider){document.getElementById('rcTitle').innerText=method+' • '+provider+' • API '+API_CONFIG.mode;document.getElementById('rcAmt').innerText=fmtUSD(amt);document.getElementById('rcDetails').innerHTML=`To: ${recv}<br>Fee: ${fmtUSD(fee)}<br>Total Charged: ${fmtUSD(total)}<br>From: ${cur.handle}`;document.getElementById('rcRef').innerText=ref;document.getElementById('rcDate').innerText=new Date().toLocaleString();document.getElementById('receiptModal').classList.add('on')}
 function shareReceipt(){copyText('CryptoBank Receipt — '+document.getElementById('rcRef').innerText+' — '+document.getElementById('rcAmt').innerText)}
 function closeModals(){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('on'))}
 window.onload=function(){renderMethods();calcFee();var e=localStorage.getItem('cb_global_cur');if(e){var f=GU().find(x=>x.email==e);if(f){cur=f;goApp()}}}
 </script>
 </body>
-                    </html>
+  </html>
