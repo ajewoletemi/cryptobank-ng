@@ -7,41 +7,36 @@
 <style>
 *{box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif}
 body{margin:0;background:#f6f9f6;color:#111}
-:root{--green:#16a34a;--green2:#15803d;--greenLight:#e8f5e9;--greenDark:#0f3d1e;--grey:#f4f6f4}
-.top{background:#fff;color:#111;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20;border-bottom:1px solid #e8ece8;box-shadow:0 2px 12px rgba(0,0,0,.04)}
-.top b{font-family:'Space Grotesk';font-size:21px;letter-spacing:-.5px}
+:root{--green:#16a34a;--greenDark:#0f3d1e}
+.top{background:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20;border-bottom:1px solid #e8ece8}
+.top b{font-family:'Space Grotesk';font-size:21px}
 .top b span{color:var(--green)}
 .top a{color:#666;font-size:12px;margin-left:10px;cursor:pointer;font-weight:700}
 .wrap{max-width:520px;margin:0 auto;background:#fff;min-height:100vh;padding-bottom:120px}
-.hero{background:linear-gradient(135deg,#0f3d1e,#16a34a,#22c55e);color:#fff;border-radius:0 0 30px 30px;padding:22px 18px 26px;position:relative;overflow:hidden}
-.hero:before{content:'';position:absolute;right:-30px;top:-30px;width:180px;height:180px;background:radial-gradient(circle,rgba(255,255,255,.25),transparent);border-radius:50%}
+.hero{background:linear-gradient(135deg,#0f3d1e,#16a34a,#22c55e);color:#fff;border-radius:0 0 30px 30px;padding:22px 18px 26px}
 .heroSmall{font-size:11px;letter-spacing:2px;color:#bbf7d0;font-weight:800}
-.heroBal{font-family:'Space Grotesk';font-size:44px;margin:6px 0 2px;letter-spacing:-1px}
+.heroBal{font-family:'Space Grotesk';font-size:44px;margin:6px 0 2px}
 .heroBtns{display:flex;gap:10px;margin-top:16px}
-.btn{border:none;cursor:pointer;padding:14px;border-radius:14px;font-weight:800;transition:.15s}
-.btn:hover{transform:translateY(-1px)}
-.btn-green{background:var(--green);color:#fff;box-shadow:0 8px 20px rgba(22,163,74,.35)}
+.btn{border:none;cursor:pointer;padding:14px;border-radius:14px;font-weight:800}
 .btn-greenGrad{background:linear-gradient(90deg,#16a34a,#22c55e);color:#fff;box-shadow:0 8px 20px rgba(22,163,74,.35)}
 .btn-dark{background:#111;color:#fff}
 .btn-white{background:#fff;color:#111;border:1px solid #e8ece8}
 .btn-light{background:#f4f6f4;color:#111;border:1px solid #e8ece8}
-.field{width:100%;padding:15px;border-radius:14px;border:1.5px solid #e8ece8;background:#fff;color:#111;margin:7px 0;font-size:15px}
+.field{width:100%;padding:15px;border-radius:14px;border:1.5px solid #e8ece8;background:#fff;margin:7px 0;font-size:15px}
 .field:focus{outline:none;border-color:var(--green)}
 select.field{appearance:none}
 .card{background:#fff;border:1px solid #eef2ee;border-radius:24px;padding:16px;margin:14px 14px 0;box-shadow:0 8px 25px rgba(22,163,74,.07)}
 .label{font-size:11px;letter-spacing:1.5px;color:#999;font-weight:800;text-transform:uppercase}
-.title{font-family:'Space Grotesk';font-size:28px;text-align:center;margin:16px 0 2px;color:#111}
+.title{font-family:'Space Grotesk';font-size:28px;text-align:center;margin:16px 0 2px}
 .subTitle{text-align:center;color:#888;font-size:13px}
 .divider{display:flex;align-items:center;gap:10px;justify-content:center;margin:8px 0;color:var(--green)}
 .divider:before,.divider:after{content:'';height:1px;width:50px;background:#d1e7d6}
 .divider i{font-style:normal;font-size:10px}
-/* LIST + POPULAR PICTURES */
 .methodList{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-.methodRow{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid #eef2ee;border-radius:18px;padding:12px;cursor:pointer;transition:.15s}
-.methodRow:hover{border-color:var(--green);box-shadow:0 6px 18px rgba(22,163,74,.15);transform:translateY(-1px)}
+.methodRow{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid #eef2ee;border-radius:18px;padding:12px;cursor:pointer}
+.methodRow:hover{border-color:var(--green);box-shadow:0 6px 18px rgba(22,163,74,.15)}
 .methodRow.active{border:2px solid var(--green);background:#f0fdf4}
-.methodRow .pic{width:52px;height:52px;min-width:52px;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#fff;position:relative}
-.methodRow .pic img{width:100%;height:100%;object-fit:cover}
+.methodRow .pic{width:52px;height:52px;min-width:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#fff}
 .methodRow .mid{flex:1}
 .methodRow .mid b{font-size:14px;display:block}
 .methodRow .mid small{color:#999;font-size:11px}
@@ -51,29 +46,27 @@ select.field{appearance:none}
 .methodRow .arrow{color:#ccc;font-size:18px}
 .popularRow{display:flex;gap:10px;overflow-x:auto;padding:6px 2px;scrollbar-width:none}
 .popularRow::-webkit-scrollbar{display:none}
-.popCard{min-width:118px;background:#fff;border:1.5px solid #eef2ee;border-radius:20px;padding:12px;cursor:pointer;text-align:left}
+.popCard{min-width:122px;background:#fff;border:1.5px solid #eef2ee;border-radius:20px;padding:12px;cursor:pointer;text-align:left}
 .popCard:hover{border-color:var(--green)}
-.popCard .pic{width:54px;height:54px;border-radius:16px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#fff;margin-bottom:8px}
-.popCard .pic img{width:100%;height:100%;object-fit:cover}
+.popCard .pic{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#fff;margin-bottom:8px}
 .popCard b{font-size:13px;display:block}
 .popCard small{color:#999;font-size:11px}
 .popCard span{color:var(--green);font-size:11px;font-weight:800}
-.steps{display:flex;gap:6px;margin:14px 14px 0;background:#f4f6f4;border:1px solid #eef2ee;border-radius:99px;padding:5px}
+.steps{display:flex;gap:6px;margin:14px 14px 0;background:#f4f6f4;border-radius:99px;padding:5px}
 .steps button{flex:1;border:none;background:none;padding:11px 6px;border-radius:99px;font-weight:800;cursor:pointer;font-size:12px}
 .steps button.on{background:var(--green);color:#fff}
 .steps button.done{background:#dcfce7;color:var(--green)}
-.tabsTop{display:flex;background:#f4f6f4;border:1px solid #eef2ee;border-radius:99px;padding:5px;margin:14px 14px 0}
+.tabsTop{display:flex;background:#f4f6f4;border-radius:99px;padding:5px;margin:14px 14px 0}
 .tabsTop button{flex:1;border:none;background:none;padding:12px;border-radius:99px;font-weight:800;cursor:pointer}
 .tabsTop button.on{background:#111;color:#fff}
 .stepPage{display:none}
-.stepPage.on{display:block;animation:fade .25s}
-@keyframes fade{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
+.stepPage.on{display:block}
 .tx{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #eef2ee}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:50}
 .modal.on{display:flex}
 .sheet{background:#fff;border-radius:28px 28px 0 0;padding:20px;width:100%;max-width:520px;max-height:92vh;overflow:auto}
 .auth{max-width:420px;margin:30px auto;background:#fff;border-radius:24px;padding:22px;border:1px solid #eef2ee}
-.bottomNav{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:480px;background:#111;border-radius:99px;display:flex;justify-content:space-around;padding:6px;z-index:40;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.bottomNav{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:480px;background:#111;border-radius:99px;display:flex;justify-content:space-around;padding:6px;z-index:40}
 .bottomNav button{background:none;border:none;cursor:pointer;padding:8px 10px;border-radius:99px;color:#aaa;text-align:center}
 .bottomNav button small{display:block;font-size:10px;font-weight:700}
 .bottomNav button.active{background:var(--green);color:#fff}
@@ -83,214 +76,84 @@ select.field{appearance:none}
 .faq div{padding:0 14px 14px;color:#777;font-size:13px;line-height:1.6;display:none}
 .faq.open div{display:block}
 .summaryRow{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #e8ece8;font-size:14px}
-/* BEAUTIFUL RECEIPT */
 .receiptTop{background:linear-gradient(135deg,#0f3d1e,#16a34a);color:#fff;border-radius:22px 22px 0 0;padding:22px;text-align:center}
 .receiptBody{background:#fff;border:1px solid #eef2ee;border-top:none;border-radius:0 0 22px 22px;padding:18px}
-.checkCircle{width:64px;height:64px;background:#fff;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.checkCircle{width:64px;height:64px;background:#fff;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:32px}
 #toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:99px;font-weight:700;display:none;z-index:99}
 .apiBadge{display:inline-block;background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;padding:4px 10px;border-radius:99px;font-size:11px;font-weight:800}
 </style>
 </head>
 <body>
-
 <div class="top"><b>CryptoBank <span>NG</span></b><div><a onclick="showHome()">Home</a><a onclick="goApp()">Wallet</a><a onclick="showAuth('login')">Login</a></div></div>
 
 <div class="wrap" id="homePage">
 <div style="text-align:center;padding:22px 16px 0">
-<div style="width:84px;height:84px;margin:0 auto;background:linear-gradient(135deg,#0f3d1e,#16a34a);border-radius:22px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:32px;box-shadow:0 12px 30px rgba(22,163,74,.4)">CB</div>
+<div style="width:84px;height:84px;margin:0 auto;background:linear-gradient(135deg,#0f3d1e,#16a34a);border-radius:22px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:32px">CB</div>
 <div style="letter-spacing:3px;font-weight:800;font-size:12px;margin-top:10px">CRYPTOBANK NG • GLOBAL</div>
 <span class="badge">● Active 24/7</span><span class="badge">🇺🇸 USA</span><span class="badge">🇬🇧 UK</span><span class="badge">🇪🇺 EUR</span><span class="badge">🇳🇬 NG</span>
 <h1 style="font-family:'Space Grotesk';font-size:38px;line-height:1.05;margin:12px 0">Send Money<br>Anywhere.<br><span style="color:var(--green)">Receive Anywhere.</span></h1>
-<p style="color:#777;line-height:1.6">Transfer & Receive with Chime, Cash App, Venmo, PayPal, Zelle, Apple Pay, Revolut, Skrill, Wire & more. White + Green. Clean. Fast. 24/7.</p>
+<p style="color:#777;line-height:1.6">Transfer & Receive with Chime, Cash App, Venmo, PayPal, Zelle, Apple Pay, Revolut, Skrill, Wire & more.</p>
 <button class="btn btn-greenGrad" style="width:100%;font-size:16px" onclick="showAuth('signup')">Create Free Account →</button>
 <button class="btn btn-light" style="width:100%;margin-top:8px" onclick="goApp()">Open Wallet →</button>
 </div>
-<div class="card"><h3 style="margin:0;font-family:'Space Grotesk'">🔥 Popular Right Now</h3><p style="color:#888;font-size:12px;margin:4px 0 0">Most used today • Tap to start</p><div class="popularRow" id="homePopular"></div></div>
-<div class="card"><div class="title">Transfer method</div><div class="divider"><i>◆</i></div><p class="subTitle">Tap any method to start — Active 24/7 • API Connected</p><div class="methodList" id="homeMethods"></div></div>
-<div class="card"><h3 style="margin:0;font-family:'Space Grotesk'">Why CryptoBank Global?</h3><p>✅ <b>18 Transfer Methods</b> — US, UK, EU, Canada, Nigeria<br>✅ <b>API Powered Transfers</b> — Every transfer goes via API<br>✅ <b>Low Fees</b> — From 0.5% - 1.5%<br>✅ <b>Beautiful Receipt</b> — Shareable, with Ref + Barcode</p><button class="btn btn-dark" style="width:100%" onclick="showAuth('signup')">Start Sending →</button></div>
+<div class="card"><h3 style="margin:0;font-family:'Space Grotesk'">🔥 Popular Right Now</h3><p style="color:#888;font-size:12px">Most used today • Tap to start</p><div class="popularRow" id="homePopular"></div></div>
+<div class="card"><div class="title">Transfer method</div><div class="divider"><i>◆</i></div><p class="subTitle">Tap any method — Active 24/7 • API Connected</p><div class="methodList" id="homeMethods"></div></div>
+<div class="card"><h3 style="margin:0;font-family:'Space Grotesk'">Why CryptoBank?</h3><p>✅ <b>18 Transfer Methods</b> — US, UK, EU, Canada, Nigeria<br>✅ <b>API Powered</b> — Every transfer via API<br>✅ <b>Low Fees</b> — 0.5% - 1.5%<br>✅ <b>Beautiful Receipt</b> — Shareable with Ref</p><button class="btn btn-dark" style="width:100%" onclick="showAuth('signup')">Start Sending →</button></div>
 <div class="card"><h3 style="margin:0;font-family:'Space Grotesk'">🏦 About Us</h3><p style="color:#666;line-height:1.7;font-size:14px">CryptoBank NG started in Benin City, Nigeria to solve one problem: sending and receiving money across borders is slow and expensive.<br><br>Now we support Chime, Cash App, Venmo, PayPal, Zelle, Revolut, Skrill, Wire Transfer, Western Union and more.</p></div>
-<div class="card"><h3 style="margin:0;font-family:'Space Grotesk'">❤️ What People Say</h3>
-<div style="background:#f0fdf4;border-radius:14px;padding:12px;margin-top:10px"><b>★★★★★ Chiamaka — Lagos</b><p style="color:#666;font-size:13px">"Sent to Cash App, receiver got it in 10 mins. Best app!"</p><span style="color:var(--green)">❤️ 342 likes</span></div>
-<div style="background:#f0fdf4;border-radius:14px;padding:12px;margin-top:8px"><b>★★★★★ Tunde — Texas, USA</b><p style="color:#666;font-size:13px">"Zelle + Chime both work. I use it every week."</p><span style="color:var(--green)">❤️ 289 likes</span></div>
-</div>
-<div class="card"><h3 style="margin:0;font-family:'Space Grotesk'">❓ FAQ</h3>
-<div class="faq"><button onclick="this.parentElement.classList.toggle('open')">How fast is transfer? <span>+</span></button><div>Most methods: 2-15 mins. Wire / Western Union: 30 mins - 2 hours.</div></div>
-<div class="faq"><button onclick="this.parentElement.classList.toggle('open')">How do I receive? <span>+</span></button><div>Go to Receive → Choose method → Copy handle/link → Share to sender.</div></div>
-<div class="faq"><button onclick="this.parentElement.classList.toggle('open')">What are fees? <span>+</span></button><div>Cash App, Zelle, Chime, Venmo: 1%. PayPal, Revolut, Skrill: 1.5%. Wire: $15 flat. WU: 2%.</div></div>
-</div>
+<div class="card"><h3 style="margin:0;font-family:'Space Grotesk'">❤️ What People Say</h3><div style="background:#f0fdf4;border-radius:14px;padding:12px;margin-top:10px"><b>★★★★★ Chiamaka — Lagos</b><p style="color:#666;font-size:13px">"Sent to Cash App, receiver got it in 10 mins. Best app!"</p><span style="color:var(--green)">❤️ 342 likes</span></div><div style="background:#f0fdf4;border-radius:14px;padding:12px;margin-top:8px"><b>★★★★★ Tunde — Texas, USA</b><p style="color:#666;font-size:13px">"Zelle + Chime both work. I use it every week."</p><span style="color:var(--green)">❤️ 289 likes</span></div></div>
+<div class="card"><h3 style="margin:0;font-family:'Space Grotesk'">❓ FAQ</h3><div class="faq"><button onclick="this.parentElement.classList.toggle('open')">How fast is transfer? <span>+</span></button><div>Most methods: 2-15 mins. Wire / Western Union: 30 mins - 2 hours.</div></div><div class="faq"><button onclick="this.parentElement.classList.toggle('open')">How do I receive? <span>+</span></button><div>Go to Receive → Choose method → Copy handle/link → Share to sender.</div></div><div class="faq"><button onclick="this.parentElement.classList.toggle('open')">What are fees? <span>+</span></button><div>Cash App, Zelle, Chime, Venmo: 1%. PayPal, Revolut, Skrill: 1.5%. Wire: $15 flat. WU: 2%.</div></div></div>
 <p style="text-align:center;color:#aaa;font-size:11px;padding:14px">CryptoBank NG © 2026 • Benin City, Nigeria • Active 24/7</p>
 </div>
 
 <div class="wrap" id="authPage" style="display:none">
-<div class="auth">
-<div style="text-align:center"><div style="width:72px;height:72px;margin:0 auto;background:linear-gradient(135deg,#0f3d1e,#16a34a);border-radius:20px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:28px">CB</div><h2 id="authTitle" style="font-family:'Space Grotesk'">Create Account</h2><p style="color:#888;font-size:13px">Join 2,500+ users worldwide</p></div>
-<input class="field" id="auName" placeholder="Full Name">
-<input class="field" id="auEmail" placeholder="Email">
-<input class="field" id="auPhone" placeholder="Phone">
-<input class="field" id="auPass" type="password" placeholder="Password 6+">
-<input class="field" id="auHandle" placeholder="Your $Cashtag / Handle e.g. $AndreUche">
-<button class="btn btn-greenGrad" style="width:100%" id="authBtn" onclick="doAuth()">Create Account →</button>
-<p id="authMsg" style="color:#c00;text-align:center"></p>
-<p style="text-align:center"><a onclick="toggleAuth(event)" style="color:var(--green)">Switch to Login / Signup</a></p>
-<button class="btn btn-light" style="width:100%" onclick="showHome()">← Back Home</button>
-</div>
+<div class="auth"><div style="text-align:center"><div style="width:72px;height:72px;margin:0 auto;background:linear-gradient(135deg,#0f3d1e,#16a34a);border-radius:20px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:28px">CB</div><h2 id="authTitle" style="font-family:'Space Grotesk'">Create Account</h2></div>
+<input class="field" id="auName" placeholder="Full Name"><input class="field" id="auEmail" placeholder="Email"><input class="field" id="auPhone" placeholder="Phone"><input class="field" id="auPass" type="password" placeholder="Password 6+"><input class="field" id="auHandle" placeholder="Your $Cashtag e.g. $AndreUche">
+<button class="btn btn-greenGrad" style="width:100%" id="authBtn" onclick="doAuth()">Create Account →</button><p id="authMsg" style="color:#c00;text-align:center"></p><p style="text-align:center"><a onclick="toggleAuth(event)" style="color:var(--green)">Switch to Login / Signup</a></p><button class="btn btn-light" style="width:100%" onclick="showHome()">← Back Home</button></div>
 </div>
 
 <div class="wrap" id="appPage" style="display:none">
-<div class="hero">
-<div style="display:flex;justify-content:space-between"><span class="heroSmall">CRYPTOBANK • GLOBAL WALLET</span><span style="background:#fff;color:#111;padding:5px 10px;border-radius:99px;font-size:11px">● Active 24/7</span></div>
-<div style="margin-top:14px">Hello <b id="dashName">Andre</b> 👋</div>
-<div class="heroBal"><span id="balTxt">$2,450.00</span></div>
-<div style="color:#d1fae5;font-size:12px">Available • <span id="balNairaTxt">₦4,042,500</span> • Handle: <b id="myHandle" style="color:#fff">$AndreUche</b></div>
-<div class="heroBtns"><button class="btn" style="flex:1;background:#fff;color:#111" onclick="goStep('send',1);showTab('transferTab')">↑ Send</button><button class="btn btn-dark" style="flex:1" onclick="goStep('receive',1);showTab('transferTab')">↓ Receive</button><button class="btn btn-dark" style="flex:1" onclick="showTab('activityTab')">📄 Activity</button></div>
-</div>
-
-<div class="tabsTop">
-<button id="btnWallet" class="on" onclick="showTab('walletTab')">🏠 Wallet</button>
-<button id="btnTransfer" onclick="showTab('transferTab')">💸 Transfer</button>
-<button id="btnReceiveTab" onclick="showTab('transferTab');goStep('receive',1)">↓ Receive</button>
-<button id="btnActivity" onclick="showTab('activityTab')">📄 Activity</button>
-</div>
+<div class="hero"><div style="display:flex;justify-content:space-between"><span class="heroSmall">CRYPTOBANK • GLOBAL WALLET</span><span style="background:#fff;color:#111;padding:5px 10px;border-radius:99px;font-size:11px">● Active 24/7</span></div><div style="margin-top:14px">Hello <b id="dashName">Andre</b> 👋</div><div class="heroBal"><span id="balTxt">$2,450.00</span></div><div style="color:#d1fae5;font-size:12px">Available • <span id="balNairaTxt">₦4,042,500</span> • Handle: <b id="myHandle" style="color:#fff">$AndreUche</b></div><div class="heroBtns"><button class="btn" style="flex:1;background:#fff;color:#111" onclick="safeGo('send')">↑ Send</button><button class="btn btn-dark" style="flex:1" onclick="safeGo('receive')">↓ Receive</button><button class="btn btn-dark" style="flex:1" onclick="showTab('activityTab')">📄 Activity</button></div></div>
+<div class="tabsTop"><button id="btnWallet" class="on" onclick="showTab('walletTab')">🏠 Wallet</button><button id="btnTransfer" onclick="showTab('transferTab')">💸 Transfer</button><button id="btnReceiveTab" onclick="safeGo('receive')">↓ Receive</button><button id="btnActivity" onclick="showTab('activityTab')">📄 Activity</button></div>
 
 <div id="walletTab" class="stepPage on">
-<div class="card"><div style="display:flex;justify-content:space-between"><b>Quick Actions</b><span style="color:var(--green);font-size:12px">View all →</span></div>
-<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-top:12px;text-align:center">
-<div onclick="goStep('send',1);showTab('transferTab')" style="cursor:pointer"><div style="width:52px;height:52px;margin:0 auto;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px">↑</div><p style="font-size:11px;font-weight:700;margin:6px 0 0">Send</p></div>
-<div onclick="goStep('receive',1);showTab('transferTab')" style="cursor:pointer"><div style="width:52px;height:52px;margin:0 auto;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px">↓</div><p style="font-size:11px;font-weight:700;margin:6px 0 0">Receive</p></div>
-<div onclick="doSwap()" style="cursor:pointer"><div style="width:52px;height:52px;margin:0 auto;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px">⇄</div><p style="font-size:11px;font-weight:700;margin:6px 0 0">Swap</p></div>
-<div onclick="showTab('activityTab')" style="cursor:pointer"><div style="width:52px;height:52px;margin:0 auto;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px">📄</div><p style="font-size:11px;font-weight:700;margin:6px 0 0">History</p></div>
+<div class="card"><div style="display:flex;justify-content:space-between"><b>Quick Actions</b><span style="color:var(--green);font-size:12px">View all →</span></div><div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-top:12px;text-align:center">
+<div onclick="safeGo('send')" style="cursor:pointer"><div style="width:52px;height:52px;margin:0 auto;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px">↑</div><p style="font-size:11px;font-weight:700">Send</p></div>
+<div onclick="safeGo('receive')" style="cursor:pointer"><div style="width:52px;height:52px;margin:0 auto;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px">↓</div><p style="font-size:11px;font-weight:700">Receive</p></div>
+<div onclick="doSwap()" style="cursor:pointer"><div style="width:52px;height:52px;margin:0 auto;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px">⇄</div><p style="font-size:11px;font-weight:700">Swap</p></div>
+<div onclick="showTab('activityTab')" style="cursor:pointer"><div style="width:52px;height:52px;margin:0 auto;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px">📄</div><p style="font-size:11px;font-weight:700">History</p></div>
 </div></div>
 <div class="card"><b>Your Balances</b><div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #eee"><span>🇺🇸 USD Balance</span><b id="balUSD2">$2,450.00</b></div><div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #eee"><span>🇳🇬 NGN Balance</span><b id="balNGN2">₦4,042,500</b></div><div style="display:flex;justify-content:space-between;padding:10px 0"><span>🇪🇺 EUR Balance</span><b>€1,120.00</b></div></div>
-<div class="card"><b>🔥 Popular Transfer Methods</b><p style="color:#888;font-size:12px;margin:2px 0">Tap to send instantly — API connected</p><div class="popularRow" id="walletPopular"></div><div class="methodList" id="walletMethods"></div></div>
+<div class="card"><b>🔥 Popular Transfer Methods</b><p style="color:#888;font-size:12px">Tap to send — API connected</p><div class="popularRow" id="walletPopular"></div><div class="methodList" id="walletMethods"></div></div>
 <div class="card"><b>Your Receive Links</b><div id="receiveLinks"></div></div>
 </div>
 
 <div id="transferTab" class="stepPage">
-<div class="tabsTop" style="margin:14px">
-<button id="tabSendBtn" class="on" onclick="goStep('send',1)">↑ Send</button>
-<button id="tabReceiveBtn" onclick="goStep('receive',1)">↓ Receive</button>
+<div class="tabsTop" style="margin:14px"><button id="tabSendBtn" class="on" onclick="goStep('send',1)">↑ Send</button><button id="tabReceiveBtn" onclick="goStep('receive',1)">↓ Receive</button></div>
+<div class="steps"><button id="step1Btn" class="on" onclick="gotoStep(1)">1. Method</button><button id="step2Btn" onclick="gotoStep(2)">2. Details</button><button id="step3Btn" onclick="gotoStep(3)">3. Confirm</button></div>
+<div id="step1Page" class="stepPage on"><div class="card" style="margin-top:12px"><div style="display:flex;justify-content:space-between"><b>🔥 Popular</b><span class="apiBadge">● API LIVE • 18 METHODS</span></div><div class="popularRow" id="transferPopular"></div><div class="title">Transfer method</div><div class="divider"><i>◆</i></div><p class="subTitle">Choose method — Next step opens automatically</p><input class="field" id="searchMethod" placeholder="🔍 Search Chime, Cash App, Zelle..." oninput="filterMethods()"><div class="methodList" id="methodsGrid"></div></div></div>
+<div id="step2Page" class="stepPage"><div class="card"><div style="display:flex;align-items:center;gap:12px"><div id="step2Icon" style="width:54px;height:54px;border-radius:16px;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800">C</div><div><b id="step2Title" style="font-size:18px">Cash App</b><br><small id="step2Sub" style="color:#888">Send via Cash App • Fee 1%</small></div><span class="apiBadge" style="margin-left:auto" id="step2Api">API: Stripe</span></div><div style="margin-top:14px"><label class="label" id="field1Label">Receiver $Cashtag</label><input class="field" id="fReceiver" placeholder="$Cashtag / Email / Phone"><label class="label">Amount (USD)</label><input class="field" id="fAmount" type="number" value="100" oninput="calcFee()"><div style="display:flex;gap:8px"><button class="btn btn-light" style="flex:1" onclick="setAmt(50)">$50</button><button class="btn btn-light" style="flex:1" onclick="setAmt(100)">$100</button><button class="btn btn-light" style="flex:1" onclick="setAmt(250)">$250</button><button class="btn btn-light" style="flex:1" onclick="setAmt(500)">$500</button></div><label class="label">Note</label><input class="field" id="fNote" placeholder="e.g. For family"><div style="background:#f0fdf4;border-radius:14px;padding:12px;font-size:13px"><div style="display:flex;justify-content:space-between"><span>Amount</span><b id="sendTxt">$100.00</b></div><div style="display:flex;justify-content:space-between"><span>Fee</span><b id="feeTxt">$1.00</b></div><div style="display:flex;justify-content:space-between"><span>Total</span><b id="totalTxt">$101.00</b></div></div></div><p id="formMsg" style="text-align:center;font-size:13px"></p><button class="btn btn-greenGrad" style="width:100%" onclick="gotoStep(3)">Continue → Review</button><button class="btn btn-light" style="width:100%;margin-top:8px" onclick="gotoStep(1)">← Back to Methods</button></div><div class="card" id="receiveCard" style="display:none"><b>Your Receive Details</b><div style="background:#111;color:#fff;border-radius:16px;padding:16px;text-align:center;margin-top:10px"><div style="font-size:28px" id="recvIconBig">C</div><b id="recvMethodName">Cash App</b><p style="color:#aaa;font-size:12px">Your Handle / Link</p><div style="background:#fff;color:#111;padding:10px;border-radius:10px;font-weight:800" id="recvHandleBig">$AndreUche</div></div><input class="field" id="recvAmt" type="number" placeholder="Amount to request e.g. 50"><button class="btn btn-greenGrad" style="width:100%" onclick="createReceiveLink()">Create Receive Link →</button><button class="btn btn-light" style="width:100%;margin-top:8px" onclick="gotoStep(1)">← Back to Methods</button></div></div>
+<div id="step3Page" class="stepPage"><div class="card"><div style="text-align:center"><div style="width:64px;height:64px;margin:0 auto;background:#16a34a;color:#fff;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800" id="confirmIcon">C</div><h3 style="font-family:'Space Grotesk';margin:8px 0">Review & Confirm</h3><p style="color:#888;font-size:13px">Check details before sending • Via API</p></div><div id="confirmBox"></div><div style="background:#f0fdf4;border:1px dashed #bbf7d0;border-radius:12px;padding:10px;font-size:12px;color:#166534;margin-top:10px" id="apiLog">API: Ready — POST /api/transfer • Mode: Demo • Only Transfer uses API</div><button class="btn btn-greenGrad" style="width:100%;margin-top:12px" id="confirmBtn" onclick="doTransfer()">Confirm & Send →</button><button class="btn btn-light" style="width:100%;margin-top:8px" onclick="gotoStep(2)">← Back to Details</button></div></div>
 </div>
-<div class="steps">
-<button id="step1Btn" class="on" onclick="gotoStep(1)">1. Method</button>
-<button id="step2Btn" onclick="gotoStep(2)">2. Details</button>
-<button id="step3Btn" onclick="gotoStep(3)">3. Confirm</button>
-</div>
-<div id="step1Page" class="stepPage on">
-<div class="card" style="margin-top:12px">
-<div style="display:flex;justify-content:space-between;align-items:center"><b>🔥 Popular</b><span class="apiBadge">● API LIVE • 18 METHODS</span></div>
-<div class="popularRow" id="transferPopular"></div>
-<div class="title">Transfer method</div>
-<div class="divider"><i>◆</i></div>
-<p class="subTitle">Choose method — Next step opens automatically • All via API</p>
-<input class="field" id="searchMethod" placeholder="🔍 Search Chime, Cash App, Zelle..." oninput="filterMethods()">
-<div class="methodList" id="methodsGrid"></div>
-</div>
-</div>
-<div id="step2Page" class="stepPage">
-<div class="card">
-<div style="display:flex;align-items:center;gap:12px"><div id="step2Icon" style="width:54px;height:54px;border-radius:16px;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;overflow:hidden">C</div><div><b id="step2Title" style="font-size:18px">Cash App</b><br><small id="step2Sub" style="color:#888">Send via Cash App • Fee 1% • 2-10 mins</small></div><span class="apiBadge" style="margin-left:auto" id="step2Api">API: Stripe</span></div>
-<div style="margin-top:14px">
-<label class="label" id="field1Label">Receiver $Cashtag</label>
-<input class="field" id="fReceiver" placeholder="$Cashtag / Email / Phone">
-<label class="label">Amount (USD)</label>
-<input class="field" id="fAmount" type="number" value="100" placeholder="100" oninput="calcFee()">
-<div style="display:flex;gap:8px"><button class="btn btn-light" style="flex:1" onclick="setAmt(50)">$50</button><button class="btn btn-light" style="flex:1" onclick="setAmt(100)">$100</button><button class="btn btn-light" style="flex:1" onclick="setAmt(250)">$250</button><button class="btn btn-light" style="flex:1" onclick="setAmt(500)">$500</button></div>
-<label class="label">Note / Narration</label>
-<input class="field" id="fNote" placeholder="e.g. For family, For rent">
-<div style="background:#f0fdf4;border-radius:14px;padding:12px;font-size:13px"><div style="display:flex;justify-content:space-between"><span>Amount</span><b id="sendTxt">$100.00</b></div><div style="display:flex;justify-content:space-between"><span>Fee</span><b id="feeTxt">$1.00</b></div><div style="display:flex;justify-content:space-between"><span>Total</span><b id="totalTxt">$101.00</b></div></div>
-</div>
-<p id="formMsg" style="text-align:center;font-size:13px"></p>
-<button class="btn btn-greenGrad" style="width:100%" onclick="gotoStep(3)">Continue → Review</button>
-<button class="btn btn-light" style="width:100%;margin-top:8px" onclick="gotoStep(1)">← Back to Methods</button>
-</div>
-<div class="card" id="receiveCard" style="display:none">
-<b>Your Receive Details</b>
-<div style="background:#111;color:#fff;border-radius:16px;padding:16px;text-align:center;margin-top:10px"><div style="font-size:28px" id="recvIconBig">C</div><b id="recvMethodName">Cash App</b><p style="color:#aaa;font-size:12px">Your Handle / Link</p><div style="background:#fff;color:#111;padding:10px;border-radius:10px;font-weight:800" id="recvHandleBig">$AndreUche</div></div>
-<input class="field" id="recvAmt" type="number" placeholder="Amount to request e.g. 50">
-<button class="btn btn-greenGrad" style="width:100%" onclick="createReceiveLink()">Create Receive Link →</button>
-<button class="btn btn-light" style="width:100%;margin-top:8px" onclick="gotoStep(1)">← Back to Methods</button>
-</div>
-</div>
-<div id="step3Page" class="stepPage">
-<div class="card">
-<div style="text-align:center"><div style="width:64px;height:64px;margin:0 auto;background:#16a34a;color:#fff;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800" id="confirmIcon">C</div><h3 style="font-family:'Space Grotesk';margin:8px 0">Review & Confirm</h3><p style="color:#888;font-size:13px">Check details before sending • Via API</p></div>
-<div id="confirmBox"></div>
-<div style="background:#f0fdf4;border:1px dashed #bbf7d0;border-radius:12px;padding:10px;font-size:12px;color:#166534;margin-top:10px" id="apiLog">API: Ready — POST /api/transfer • Mode: Demo • Only Transfer uses API</div>
-<button class="btn btn-greenGrad" style="width:100%;margin-top:12px" id="confirmBtn" onclick="doTransfer()">Confirm & Send →</button>
-<button class="btn btn-light" style="width:100%;margin-top:8px" onclick="gotoStep(2)">← Back to Details</button>
-</div>
-</div>
-</div>
-
-<div id="activityTab" class="stepPage">
-<div class="card"><div style="display:flex;justify-content:space-between"><b>All Activity</b><span class="badge" id="activityCount">0 transfers</span></div><div id="txList"></div><button class="btn btn-light" style="width:100%;margin-top:10px" onclick="showTab('walletTab')">← Back to Wallet</button></div>
-<div class="card"><b>Insights</b><p style="color:#777;font-size:13px;line-height:1.6">Total Sent: <b id="totalSent">$0</b><br>Total Received: <b id="totalRecv">$0</b><br>Most Used: <b id="mostUsed">Cash App</b></p></div>
-</div>
+<div id="activityTab" class="stepPage"><div class="card"><div style="display:flex;justify-content:space-between"><b>All Activity</b><span class="badge" id="activityCount">0 transfers</span></div><div id="txList"></div><button class="btn btn-light" style="width:100%;margin-top:10px" onclick="showTab('walletTab')">← Back to Wallet</button></div><div class="card"><b>Insights</b><p style="color:#777;font-size:13px">Total Sent: <b id="totalSent">$0</b><br>Total Received: <b id="totalRecv">$0</b><br>Most Used: <b id="mostUsed">Cash App</b></p></div></div>
 </div>
 
 <div class="bottomNav" id="bottomNav" style="display:none">
 <button class="active" id="navWallet" onclick="showTab('walletTab')"><span style="font-size:20px">🏠</span><small>Wallet</small></button>
 <button id="navTransfer" onclick="showTab('transferTab')"><span style="font-size:20px">💸</span><small>Transfer</small></button>
-<button id="navReceive" onclick="showTab('transferTab');goStep('receive',1)"><span style="font-size:20px">↓</span><small>Receive</small></button>
+<button id="navReceive" onclick="safeGo('receive')"><span style="font-size:20px">↓</span><small>Receive</small></button>
 <button id="navActivity" onclick="showTab('activityTab')"><span style="font-size:20px">📄</span><small>Activity</small></button>
 <button onclick="showHome()"><span style="font-size:20px">👤</span><small>Home</small></button>
 </div>
 
-<!-- BEAUTIFUL RECEIPT -->
-<div class="modal" id="receiptModal"><div class="sheet"><div class="receiptTop"><div class="checkCircle">✅</div><h2 style="font-family:'Space Grotesk';margin:10px 0 2px">Transfer Successful!</h2><p style="color:#bbf7d0;font-size:13px;margin:0">Money sent • API Confirmed • <span id="rcApiTop">Stripe</span></p><h1 id="rcAmt" style="font-family:'Space Grotesk';font-size:38px;margin:12px 0 0">$100.00</h1><p id="rcTitle" style="color:#d1fae5;margin:4px 0 0">Cash App</p></div><div class="receiptBody"><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #eee;font-size:14px"><span style="color:#888">To</span><b id="rcTo">—</b></div><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #eee;font-size:14px"><span style="color:#888">From</span><b id="rcFrom">—</b></div><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #eee;font-size:14px"><span style="color:#888">Fee</span><b id="rcFee">—</b></div><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #eee;font-size:14px"><span style="color:#888">Total Charged</span><b id="rcTotal">—</b></div><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #eee;font-size:14px"><span style="color:#888">Method</span><b id="rcMethod">—</b></div><div style="text-align:left;font-size:13px;margin-top:10px;color:#555" id="rcDetails"></div><div style="text-align:center;margin-top:14px"><div style="font-family:monospace;letter-spacing:4px;font-size:18px">▮▮ ▮ ▮▮▮ ▮▮ ▮</div><p style="color:#888;font-size:12px;margin:4px 0">Ref: <b id="rcRef" style="color:#111">CBG00000000</b><br><span id="rcDate"></span><br>API: <span id="rcApi">Stripe</span> • Status: <span style="color:#16a34a;font-weight:800">● Completed</span></p></div><button class="btn btn-greenGrad" style="width:100%" onclick="closeModals();gotoStep(1)">Done ✓</button><button class="btn btn-light" style="width:100%;margin-top:8px" onclick="shareReceipt()">📤 Share Receipt</button><button class="btn btn-light" style="width:100%;margin-top:8px" onclick="downloadReceipt()">⬇ Download Receipt</button></div></div></div>
+<div class="modal" id="receiptModal"><div class="sheet"><div class="receiptTop"><div class="checkCircle">✅</div><h2 style="font-family:'Space Grotesk';margin:10px 0 2px">Transfer Successful!</h2><p style="color:#bbf7d0;font-size:13px;margin:0">Money sent • API Confirmed • <span id="rcApiTop">Stripe</span></p><h1 id="rcAmt" style="font-family:'Space Grotesk';font-size:38px;margin:12px 0 0">$100.00</h1><p id="rcTitle" style="color:#d1fae5">Cash App</p></div><div class="receiptBody"><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #eee;font-size:14px"><span style="color:#888">To</span><b id="rcTo">—</b></div><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #eee;font-size:14px"><span style="color:#888">From</span><b id="rcFrom">—</b></div><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #eee;font-size:14px"><span style="color:#888">Fee</span><b id="rcFee">—</b></div><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #eee;font-size:14px"><span style="color:#888">Total Charged</span><b id="rcTotal">—</b></div><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #eee;font-size:14px"><span style="color:#888">Method</span><b id="rcMethod">—</b></div><div style="text-align:left;font-size:13px;margin-top:10px;color:#555" id="rcDetails"></div><div style="text-align:center;margin-top:14px"><div style="font-family:monospace;letter-spacing:4px;font-size:18px">▮▮ ▮ ▮▮▮ ▮▮ ▮</div><p style="color:#888;font-size:12px">Ref: <b id="rcRef" style="color:#111">CBG00000000</b><br><span id="rcDate"></span><br>API: <span id="rcApi">Stripe</span> • Status: <span style="color:#16a34a;font-weight:800">● Completed</span></p></div><button class="btn btn-greenGrad" style="width:100%" onclick="closeModals();gotoStep(1)">Done ✓</button><button class="btn btn-light" style="width:100%;margin-top:8px" onclick="shareReceipt()">📤 Share Receipt</button><button class="btn btn-light" style="width:100%;margin-top:8px" onclick="downloadReceipt()">⬇ Download Receipt</button></div></div></div>
 <div id="toast"></div>
 
 <script>
-/* ===== API ONLY IN TRANSFER OPTION — NOWHERE ELSE =====
-   Every transfer method has its own API route.
-   Other features (Swap, Receive Link, Activity) do NOT call API.
-   To go live: put real keys below + change mode to "live"
-*/
-const API_CONFIG = {
-  mode: "demo",
-  baseUrl: "https://api.cryptobank-ng.com/v1",
-  keys: {
-    stripe: "pk_test_xxx",
-    paypal: "paypal_client_xxx",
-    wise: "wise_api_xxx",
-    flutterwave: "FLWPUBK_TEST-xxx",
-    paystack: "pk_test_xxx"
-  },
-  // EACH METHOD -> ITS OWN API
-  methodsApi: {
-    "Chime": {provider:"Stripe", endpoint:"/transfer/chime", key:"stripe"},
-    "Cash App": {provider:"Stripe", endpoint:"/transfer/cashapp", key:"stripe"},
-    "Venmo": {provider:"PayPal", endpoint:"/transfer/venmo", key:"paypal"},
-    "Apple Pay": {provider:"Stripe", endpoint:"/transfer/applepay", key:"stripe"},
-    "PayPal": {provider:"PayPal", endpoint:"/transfer/paypal", key:"paypal"},
-    "Zelle": {provider:"Stripe", endpoint:"/transfer/zelle", key:"stripe"},
-    "OnePay": {provider:"Stripe", endpoint:"/transfer/onepay", key:"stripe"},
-    "SoFi": {provider:"Stripe", endpoint:"/transfer/sofi", key:"stripe"},
-    "Varo": {provider:"Stripe", endpoint:"/transfer/varo", key:"stripe"},
-    "NetSpend": {provider:"Stripe", endpoint:"/transfer/netspend", key:"stripe"},
-    "Wire Transfer": {provider:"Wise", endpoint:"/transfer/wire", key:"wise"},
-    "Western Union": {provider:"Wise", endpoint:"/transfer/western-union", key:"wise"},
-    "EUR Transfer": {provider:"Wise", endpoint:"/transfer/sepa", key:"wise"},
-    "UK Transfer": {provider:"Wise", endpoint:"/transfer/uk-faster-payments", key:"wise"},
-    "E-Transfer": {provider:"Wise", endpoint:"/transfer/interac", key:"wise"},
-    "PayID": {provider:"Wise", endpoint:"/transfer/payid", key:"wise"},
-    "Skrill": {provider:"PayPal", endpoint:"/transfer/skrill", key:"paypal"},
-    "Revolut": {provider:"Wise", endpoint:"/transfer/revolut", key:"wise"}
-  }
-};
-async function apiTransfer(payload){
-  var cfg = API_CONFIG.methodsApi[payload.method] || {provider:"Stripe", endpoint:"/transfer", key:"stripe"};
-  var logEl = document.getElementById('apiLog');
-  if(logEl) logEl.innerText = "API: POST "+API_CONFIG.baseUrl+cfg.endpoint+" • Provider: "+cfg.provider+" • Method: "+payload.method+" • Mode: "+API_CONFIG.mode+" • Ref: "+payload.ref;
-  console.log("API_TRANSFER_ONLY", {provider:cfg.provider, endpoint:cfg.endpoint, payload});
-  // Real live call would be:
-  // fetch(API_CONFIG.baseUrl + cfg.endpoint, {method:"POST", headers:{Authorization:"Bearer "+API_CONFIG.keys[cfg.key]}, body:JSON.stringify(payload)})
-  await new Promise(r=>setTimeout(r,1000));
-  return {success:true, ref:payload.ref, provider:cfg.provider, endpoint:cfg.endpoint, status:"completed"};
-}
+const API_CONFIG={mode:"demo",baseUrl:"https://api.cryptobank-ng.com/v1",keys:{stripe:"pk_test_xxx",paypal:"paypal_client_xxx",wise:"wise_api_xxx"},methodsApi:{"Chime":{provider:"Stripe",endpoint:"/transfer/chime"},"Cash App":{provider:"Stripe",endpoint:"/transfer/cashapp"},"Venmo":{provider:"PayPal",endpoint:"/transfer/venmo"},"Apple Pay":{provider:"Stripe",endpoint:"/transfer/applepay"},"PayPal":{provider:"PayPal",endpoint:"/transfer/paypal"},"Zelle":{provider:"Stripe",endpoint:"/transfer/zelle"},"OnePay":{provider:"Stripe",endpoint:"/transfer/onepay"},"SoFi":{provider:"Stripe",endpoint:"/transfer/sofi"},"Varo":{provider:"Stripe",endpoint:"/transfer/varo"},"NetSpend":{provider:"Stripe",endpoint:"/transfer/netspend"},"Wire Transfer":{provider:"Wise",endpoint:"/transfer/wire"},"Western Union":{provider:"Wise",endpoint:"/transfer/western-union"},"EUR Transfer":{provider:"Wise",endpoint:"/transfer/sepa"},"UK Transfer":{provider:"Wise",endpoint:"/transfer/uk-faster-payments"},"E-Transfer":{provider:"Wise",endpoint:"/transfer/interac"},"PayID":{provider:"Wise",endpoint:"/transfer/payid"},"Skrill":{provider:"PayPal",endpoint:"/transfer/skrill"},"Revolut":{provider:"Wise",endpoint:"/transfer/revolut"}}};
+async function apiTransfer(p){var cfg=API_CONFIG.methodsApi[p.method]||{provider:"Stripe",endpoint:"/transfer"};var el=document.getElementById('apiLog');if(el)el.innerText="API: POST "+API_CONFIG.baseUrl+cfg.endpoint+" • Provider: "+cfg.provider+" • Method: "+p.method+" • Mode: "+API_CONFIG.mode+" • Ref: "+p.ref;await new Promise(r=>setTimeout(r,1000));return{success:true,ref:p.ref,provider:cfg.provider}}
 var METHODS=[
- {name:"Chime",icon:"≡",fee:1,field:"Chime Username / Email",time:"2-10 mins",desc:"Chime • US • Instant",color:"#00d54b",img:"https://i.imgur.com/3G9ZQ2X.png",popular:true,users:"12.4k"},
- {name:"Cash App",icon:"$",fee:1,field:"$Cashtag",time:"2-10 mins",desc:"Cash App • $Cashtag",color:"#00c244",img:"https://i.imgur.com/8QKZQ2X.png",popular:true,users:"18.2k"},
+ {name:"Chime",icon:"≡",fee:1,field:"Chime Username / Email",time:"2-10 mins",desc:"Chime • US • Instant",color:"#00d54b",popular:true,users:"12.4k"},
+ {name:"Cash App",icon:"$",fee:1,field:"$Cashtag",time:"2-10 mins",desc:"Cash App • $Cashtag",color:"#00c244",popular:true,users:"18.2k"},
  {name:"Venmo",icon:"V",fee:1,field:"@Venmo Username",time:"5-15 mins",desc:"Venmo • @Username",color:"#3d95ce",popular:true,users:"9.1k"},
  {name:"Apple Pay",icon:"",fee:1,field:"Apple ID / Phone",time:"Instant",desc:"Apple Pay • iPhone",color:"#000000",popular:true,users:"7.8k"},
  {name:"PayPal",icon:"P",fee:1.5,field:"PayPal Email",time:"5-15 mins",desc:"PayPal • Email",color:"#003087",popular:true,users:"15.6k"},
@@ -308,39 +171,44 @@ var METHODS=[
  {name:"Skrill",icon:"✦",fee:1.5,field:"Skrill Email",time:"5-15 mins",desc:"Skrill • Global",color:"#7b2d8e"},
  {name:"Revolut",icon:"R",fee:1,field:"@Revtag",time:"Instant",desc:"Revolut • @Revtag",color:"#0666eb"},
 ];
-var cur=null,mode='signup',selectedMethod=METHODS[1],sendReceiveMode='send',currentStep=1;
-function toast(m){var t=document.getElementById('toast');t.innerText=m;t.style.display='block';setTimeout(()=>t.style.display='none',3000)}
+var cur=null,mode='signup',selectedMethod=METHODS[1],sendReceiveMode='send',pendingMethod=null;
+function toast(m){var t=document.getElementById('toast');if(!t)return; t.innerText=m;t.style.display='block';setTimeout(()=>t.style.display='none',3000)}
 function fmtUSD(n){return "$"+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function fmtNGN(n){return "₦"+Number(n).toLocaleString('en-NG')}
 function GU(){try{return JSON.parse(localStorage.getItem('cb_global_u')||'[]')}catch(e){return[]}}
 function SU(u){localStorage.setItem('cb_global_u',JSON.stringify(u))}
-function picHTML(m,size){return `<div class="pic" style="background:${m.color};${size?'width:'+size+'px;height:'+size+'px;':''}">${m.icon}</div>`}
-function showHome(){document.getElementById('homePage').style.display='block';document.getElementById('authPage').style.display='none';document.getElementById('appPage').style.display='none';document.getElementById('bottomNav').style.display='none'}
-function showAuth(m){mode=m;document.getElementById('homePage').style.display='none';document.getElementById('authPage').style.display='block';document.getElementById('appPage').style.display='none';document.getElementById('authTitle').innerText=m=='signup'?'Create Account':'Welcome Back';document.getElementById('authBtn').innerText=m=='signup'?'Create Account →':'Login →';document.getElementById('auName').style.display=m=='signup'?'block':'none';document.getElementById('auHandle').style.display=m=='signup'?'block':'none'}
-function toggleAuth(e){e.preventDefault();showAuth(mode=='signup'?'login':'signup')}
-function goApp(){if(!cur){showAuth('login');return}document.getElementById('homePage').style.display='none';document.getElementById('authPage').style.display='none';document.getElementById('appPage').style.display='block';document.getElementById('bottomNav').style.display='flex';renderAll();showTab('walletTab')}
-function doAuth(){var n=document.getElementById('auName').value.trim(),e=document.getElementById('auEmail').value.trim().toLowerCase(),ph=document.getElementById('auPhone').value.trim(),p=document.getElementById('auPass').value,h=document.getElementById('auHandle').value.trim()||"$"+(n.split(' ')[0]||"User");var msg=document.getElementById('authMsg');if(mode=='signup'){if(!n||!e||!ph) return msg.innerText='Fill name, email, phone';if(!p||p.length<6) return msg.innerText='Password 6+';var u=GU();if(u.find(x=>x.email==e)) return msg.innerText='Email exists. Login.';var nu={name:n,email:e,phone:ph,pass:p,handle:h,usd:2450,tx:[{label:'Welcome Bonus',amount:50,method:'Bonus',date:new Date().toLocaleString()}]};u.push(nu);SU(u);localStorage.setItem('cb_global_cur',e);cur=nu;toast('Welcome '+n.split(' ')[0]+'! +$50 bonus');goApp();}else{if(!e||!p) return msg.innerText='Enter email + password';var f=GU().find(x=>x.email==e&&x.pass==p);if(!f) return msg.innerText='Wrong email or password';localStorage.setItem('cb_global_cur',e);cur=f;goApp();}}
-function saveCur(){var u=GU(),i=u.findIndex(x=>x.email==cur.email);if(i>=0)u[i]=cur;SU(u)}
-function showTab(tab){['walletTab','transferTab','activityTab'].forEach(t=>document.getElementById(t).classList.toggle('on',t==tab));document.getElementById('btnWallet').classList.toggle('on',tab=='walletTab');document.getElementById('btnTransfer').classList.toggle('on',tab=='transferTab');document.getElementById('btnActivity').classList.toggle('on',tab=='activityTab');document.getElementById('navWallet').classList.toggle('active',tab=='walletTab');document.getElementById('navTransfer').classList.toggle('active',tab=='transferTab');document.getElementById('navActivity').classList.toggle('active',tab=='activityTab');window.scrollTo(0,0)}
-function goStep(modeStr,step){sendReceiveMode=modeStr;document.getElementById('tabSendBtn').classList.toggle('on',modeStr=='send');document.getElementById('tabReceiveBtn').classList.toggle('on',modeStr=='receive');document.getElementById('methodTitle').innerText=modeStr=='send'?'Transfer method':'Receive method';document.getElementById('methodSub').innerText=modeStr=='send'?'Choose method — Next step opens automatically':'Choose method to receive — Next step opens automatically';gotoStep(step)}
-function gotoStep(step){if(step==2 && !selectedMethod) return toast('Choose a method first');if(step==3){var amt=parseFloat(document.getElementById('fAmount').value)||0;if(sendReceiveMode=='send'){var recv=document.getElementById('fReceiver').value.trim();if(!recv) return toast('Enter receiver '+selectedMethod.field);if(amt<1) return toast('Min $1')}buildConfirm()}currentStep=step;['step1Page','step2Page','step3Page'].forEach((id,i)=>document.getElementById(id).classList.toggle('on',i+1==step));['step1Btn','step2Btn','step3Btn'].forEach((id,i)=>{var b=document.getElementById(id);b.classList.toggle('on',i+1==step);b.classList.toggle('done',i+1<step)});document.getElementById('receiveCard').style.display=(sendReceiveMode=='receive' && step==2)?'block':'none';var sendForm=document.querySelector('#step2Page .card');if(sendReceiveMode=='receive' && step==2){sendForm.style.display='none'}else if(step==2){sendForm.style.display='block'}if(step==2){document.getElementById('step2Title').innerText=selectedMethod.name;document.getElementById('step2Sub').innerText=(sendReceiveMode=='send'?'Send':'Receive')+' via '+selectedMethod.name+' • Fee '+(selectedMethod.flat?'$'+selectedMethod.fee+' flat':selectedMethod.fee+'%')+' • '+selectedMethod.time;var ic=document.getElementById('step2Icon');ic.innerText=selectedMethod.icon;ic.style.background=selectedMethod.color;document.getElementById('step2Api').innerText='API: '+(API_CONFIG.methodsApi[selectedMethod.name]?.provider||'Stripe');document.getElementById('field1Label').innerText=selectedMethod.field;document.getElementById('fReceiver').placeholder=selectedMethod.field;document.getElementById('recvMethodName').innerText=selectedMethod.name;document.getElementById('recvIconBig').innerText=selectedMethod.icon;document.getElementById('recvHandleBig').innerText=cur?cur.handle:'$AndreUche';calcFee()}window.scrollTo(0,0)}
-function buildConfirm(){var amt=parseFloat(document.getElementById('fAmount').value)||0;var fee=selectedMethod.flat?selectedMethod.fee:amt*selectedMethod.fee/100;var total=amt+fee;var recv=document.getElementById('fReceiver').value.trim();var note=document.getElementById('fNote').value.trim()||'Transfer';document.getElementById('confirmIcon').innerText=selectedMethod.icon;document.getElementById('confirmIcon').style.background=selectedMethod.color;document.getElementById('confirmBox').innerHTML=`<div class="summaryRow"><span>Method</span><b>${selectedMethod.name} • ${API_CONFIG.methodsApi[selectedMethod.name]?.provider||'Stripe'} API</b></div><div class="summaryRow"><span>To</span><b>${recv}</b></div><div class="summaryRow"><span>Amount</span><b>${fmtUSD(amt)}</b></div><div class="summaryRow"><span>Fee</span><b>${fmtUSD(fee)}</b></div><div class="summaryRow"><span>Total to pay</span><b>${fmtUSD(total)}</b></div><div class="summaryRow"><span>Note</span><b>${note}</b></div><div class="summaryRow"><span>Speed</span><b>${selectedMethod.time}</b></div><div class="summaryRow"><span>From</span><b>${cur.handle} • ${fmtUSD(cur.usd)} available</b></div>`;document.getElementById('confirmBtn').innerText=`Confirm & Send ${fmtUSD(total)} via API →`}
-function renderPopular(containerId){var pops=METHODS.filter(m=>m.popular);document.getElementById(containerId).innerHTML=pops.map(m=>{var idx=METHODS.indexOf(m);return `<div class="popCard" onclick="showTab('transferTab');selectMethod(${idx})"><div class="pic" style="background:${m.color}">${m.icon}</div><b>${m.name}</b><small>${m.desc}</small><br><span>● ${m.users} users</span><br><small style="color:#111;font-weight:700">${m.fee}% fee • ${m.time}</small></div>`}).join('')}
-function renderMethods(filter=''){var list=METHODS.filter(m=>m.name.toLowerCase().includes(filter.toLowerCase()));var html=list.map(m=>{var idx=METHODS.indexOf(m);var api=API_CONFIG.methodsApi[m.name];return `<div class="methodRow ${m.name==selectedMethod.name?'active':''}" onclick="selectMethod(${idx})"><div class="pic" style="background:${m.color}">${m.icon}</div><div class="mid"><b>${m.name}</b><small>${m.desc}</small><br><span style="font-size:10px;background:#f0fdf4;color:#166534;padding:2px 6px;border-radius:99px;font-weight:700">API: ${api.provider}</span></div><div class="right"><b>${m.flat?'$'+m.fee+' flat':m.fee+'% fee'}</b><small>● ${m.time}</small></div><div class="arrow">›</div></div>`}).join('');document.getElementById('methodsGrid').innerHTML=html||'<p style="text-align:center;color:#888">No method found</p>';document.getElementById('homeMethods').innerHTML=METHODS.map(m=>`<div class="methodRow" onclick="goApp();showTab('transferTab');selectMethod(${METHODS.indexOf(m)})"><div class="pic" style="background:${m.color}">${m.icon}</div><div class="mid"><b>${m.name}</b><small>${m.desc}</small></div><div class="right"><b>${m.flat?'$'+m.fee:m.fee+'%'}</b><small>● ${m.time}</small></div><div class="arrow">›</div></div>`).join('');document.getElementById('walletMethods').innerHTML=METHODS.slice(0,5).map(m=>{var idx=METHODS.indexOf(m);return `<div class="methodRow" onclick="showTab('transferTab');selectMethod(${idx})"><div class="pic" style="background:${m.color}">${m.icon}</div><div class="mid"><b>${m.name}</b><small>${m.desc}</small></div><div class="right"><b>${m.flat?'$'+m.fee:m.fee+'%'}</b><small>● ${m.time}</small></div><div class="arrow">›</div></div>`}).join('');renderPopular('homePopular');renderPopular('walletPopular');renderPopular('transferPopular');}
-function filterMethods(){renderMethods(document.getElementById('searchMethod').value)}
-function selectMethod(i){selectedMethod=METHODS[i];renderMethods(document.getElementById('searchMethod')?.value||'');calcFee();toast(selectedMethod.name+' selected — opening Details... API: '+(API_CONFIG.methodsApi[selectedMethod.name]?.provider||'Stripe'));setTimeout(()=>gotoStep(2),350)}
-function setAmt(v){document.getElementById('fAmount').value=v;calcFee()}
-function calcFee(){var amt=parseFloat(document.getElementById('fAmount').value)||0;var fee=selectedMethod.flat?selectedMethod.fee:amt*selectedMethod.fee/100;document.getElementById('feeTxt').innerText=fmtUSD(fee);document.getElementById('totalTxt').innerText=fmtUSD(amt+fee);document.getElementById('sendTxt').innerText=fmtUSD(amt)}
-function renderAll(){if(!cur) return;document.getElementById('dashName').innerText=cur.name.split(' ')[0];document.getElementById('balTxt').innerText=fmtUSD(cur.usd);document.getElementById('balNairaTxt').innerText=fmtNGN(cur.usd*1650);document.getElementById('balUSD2').innerText=fmtUSD(cur.usd);document.getElementById('balNGN2').innerText=fmtNGN(cur.usd*1650);document.getElementById('myHandle').innerText=cur.handle;renderMethods();calcFee();var sent=cur.tx.filter(t=>t.amount<0).reduce((a,t)=>a+Math.abs(t.amount),0);var recv=cur.tx.filter(t=>t.amount>0).reduce((a,t)=>a+t.amount,0);document.getElementById('txList').innerHTML=cur.tx.length?cur.tx.slice().reverse().map(t=>`<div class="tx"><div><b>${t.label}</b><br><small style="color:#999">${t.method} • ${t.date}</small></div><b style="color:${t.amount>=0?'#16a34a':'#c00'}">${t.amount>=0?'+':''}${fmtUSD(t.amount)}</b></div>`).join(''):'<p style="color:#888">No transfers yet</p>';document.getElementById('activityCount').innerText=cur.tx.length+' transfers';document.getElementById('totalSent').innerText=fmtUSD(sent);document.getElementById('totalRecv').innerText=fmtUSD(recv);document.getElementById('receiveLinks').innerHTML=METHODS.slice(0,6).map(m=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eef2ee"><b>${m.icon} ${m.name}</b><span style="font-size:12px;color:#666">${cur.handle}</span><button class="btn btn-light" style="padding:6px 12px" onclick="copyText('${cur.handle}')">Copy</button></div>`).join('');}
-function copyText(t){navigator.clipboard.writeText(t).then(()=>toast('Copied: '+t))}
-function doSwap(){if(!cur) return showAuth('login');var amt=parseFloat(prompt('Swap amount USD? e.g. 100'));if(!amt) return;cur.tx.push({label:'Swap USD → USDT',amount:0,method:'Swap',date:new Date().toLocaleString()});saveCur();renderAll();toast('Swap successful ✅ — No API used here')}
-function createReceiveLink(){var amt=parseFloat(document.getElementById('recvAmt').value)||0;var link=`https://cryptobank-ng.com/pay/${(cur.handle).replace('$','')}/${selectedMethod.name}${amt?'?amount='+amt:''}`;copyText(link);toast('Receive link copied — share it');gotoStep(1)}
-async function doTransfer(){var recv=document.getElementById('fReceiver').value.trim();var amt=parseFloat(document.getElementById('fAmount').value)||0;var note=document.getElementById('fNote').value.trim()||'Transfer';var fee=selectedMethod.flat?selectedMethod.fee:amt*selectedMethod.fee/100;var total=amt+fee;if(cur.usd<total){toast('Insufficient balance. Need '+fmtUSD(total));return}document.getElementById('confirmBtn').innerText='⏳ Processing via API...';var ref='CBG'+Date.now().toString().slice(-8);var cfg=API_CONFIG.methodsApi[selectedMethod.name]||{provider:'Stripe',endpoint:'/transfer'};var res=await apiTransfer({method:selectedMethod.name,receiver:recv,amount:amt,fee:fee,total:total,note:note,ref:ref,from:cur.handle,provider:cfg.provider,endpoint:cfg.endpoint});if(res.success){cur.usd-=total;cur.tx.push({label:`Sent to ${recv} — ${note}`,amount:-total,method:selectedMethod.name+' • '+res.provider+' API',date:new Date().toLocaleString()});saveCur();renderAll();document.getElementById('confirmBtn').innerText='Confirm & Send →';showReceipt(selectedMethod.name,amt,recv,fee,total,ref,res.provider)}}
-function showReceipt(method,amt,recv,fee,total,ref,provider){document.getElementById('rcAmt').innerText=fmtUSD(amt);document.getElementById('rcTitle').innerText=method;document.getElementById('rcApiTop').innerText=provider+' API';document.getElementById('rcApi').innerText=provider+' API • '+API_CONFIG.mode;document.getElementById('rcTo').innerText=recv;document.getElementById('rcFrom').innerText=cur.handle+' • '+cur.name;document.getElementById('rcFee').innerText=fmtUSD(fee);document.getElementById('rcTotal').innerText=fmtUSD(total);document.getElementById('rcMethod').innerText=method+' • '+provider;document.getElementById('rcDetails').innerHTML=`Note: ${document.getElementById('fNote').value||'Transfer'}<br>Speed: ${selectedMethod.time} • Fee: ${fmtUSD(fee)}`;document.getElementById('rcRef').innerText=ref;document.getElementById('rcDate').innerText=new Date().toLocaleString();document.getElementById('receiptModal').classList.add('on')}
-function shareReceipt(){copyText('CryptoBank Receipt — '+document.getElementById('rcRef').innerText+' — '+document.getElementById('rcAmt').innerText+' via '+document.getElementById('rcTitle').innerText)}
-function downloadReceipt(){var txt=`CRYPTOBANK NG — RECEIPT\nAmount: ${document.getElementById('rcAmt').innerText}\nTo: ${document.getElementById('rcTo').innerText}\nFrom: ${document.getElementById('rcFrom').innerText}\nRef: ${document.getElementById('rcRef').innerText}\nDate: ${document.getElementById('rcDate').innerText}\nStatus: Completed via API`;var blob=new Blob([txt],{type:'text/plain'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='CryptoBank-Receipt-'+document.getElementById('rcRef').innerText+'.txt';a.click();toast('Receipt downloaded ✅')}
+function el(id){return document.getElementById(id)}
+function showHome(){el('homePage').style.display='block';el('authPage').style.display='none';el('appPage').style.display='none';el('bottomNav').style.display='none'}
+function showAuth(m){mode=m;el('homePage').style.display='none';el('authPage').style.display='block';el('appPage').style.display='none';el('authTitle').innerText=m=='signup'?'Create Account':'Welcome Back';el('authBtn').innerText=m=='signup'?'Create Account →':'Login →';el('auName').style.display=m=='signup'?'block':'none';el('auHandle').style.display=m=='signup'?'block':'none'}
+function toggleAuth(e){if(e)e.preventDefault();showAuth(mode=='signup'?'login':'signup')}
+/* FIXED: goApp now works even if not logged in */
+function goApp(){if(!cur){toast('Please login first');showAuth('login');return}el('homePage').style.display='none';el('authPage').style.display='none';el('appPage').style.display='block';el('bottomNav').style.display='flex';renderAll();showTab('walletTab')}
+/* FIXED: safeGo — used by ALL Send/Receive buttons */
+function safeGo(modeStr){if(!cur){pendingMethod=null;toast('Please login first');showAuth('login');return}goApp();showTab('transferTab');goStep(modeStr,1)}
+function doAuth(){var n=el('auName').value.trim(),e=el('auEmail').value.trim().toLowerCase(),ph=el('auPhone').value.trim(),p=el('auPass').value,h=el('auHandle').value.trim()||"$"+(n.split(' ')[0]||"User");var msg=el('authMsg');if(mode=='signup'){if(!n||!e||!ph) return msg.innerText='Fill name, email, phone';if(!p||p.length<6) return msg.innerText='Password 6+';var u=GU();if(u.find(x=>x.email==e)) return msg.innerText='Email exists. Login.';var nu={name:n,email:e,phone:ph,pass:p,handle:h,usd:2450,tx:[{label:'Welcome Bonus',amount:50,method:'Bonus',date:new Date().toLocaleString()}]};u.push(nu);SU(u);localStorage.setItem('cb_global_cur',e);cur=nu;toast('Welcome '+n.split(' ')[0]+'! +$50 bonus');goApp();if(pendingMethod!==null){selectMethod(pendingMethod);pendingMethod=null}}else{if(!e||!p) return msg.innerText='Enter email + password';var f=GU().find(x=>x.email==e&&x.pass==p);if(!f) return msg.innerText='Wrong email or password';localStorage.setItem('cb_global_cur',e);cur=f;goApp();if(pendingMethod!==null){selectMethod(pendingMethod);pendingMethod=null}}}
+function saveCur(){if(!cur)return;var u=GU(),i=u.findIndex(x=>x.email==cur.email);if(i>=0)u[i]=cur;SU(u)}
+function showTab(tab){if(!cur){showAuth('login');return}['walletTab','transferTab','activityTab'].forEach(t=>el(t).classList.toggle('on',t==tab));el('btnWallet').classList.toggle('on',tab=='walletTab');el('btnTransfer').classList.toggle('on',tab=='transferTab');el('btnActivity').classList.toggle('on',tab=='activityTab');el('navWallet').classList.toggle('active',tab=='walletTab');el('navTransfer').classList.toggle('active',tab=='transferTab');el('navActivity').classList.toggle('active',tab=='activityTab');window.scrollTo(0,0)}
+function goStep(modeStr,step){sendReceiveMode=modeStr;el('tabSendBtn').classList.toggle('on',modeStr=='send');el('tabReceiveBtn').classList.toggle('on',modeStr=='receive');gotoStep(step)}
+function gotoStep(step){if(!cur){showAuth('login');return}if(step==2 && !selectedMethod) return toast('Choose a method first');if(step==3){var amt=parseFloat(el('fAmount').value)||0;if(sendReceiveMode=='send'){var recv=el('fReceiver').value.trim();if(!recv) return toast('Enter receiver '+selectedMethod.field);if(amt<1) return toast('Min $1')}buildConfirm()}['step1Page','step2Page','step3Page'].forEach((id,i)=>el(id).classList.toggle('on',i+1==step));['step1Btn','step2Btn','step3Btn'].forEach((id,i)=>{var b=el(id);b.classList.toggle('on',i+1==step);b.classList.toggle('done',i+1<step)});el('receiveCard').style.display=(sendReceiveMode=='receive' && step==2)?'block':'none';var sendForm=document.querySelector('#step2Page .card');if(sendReceiveMode=='receive' && step==2){sendForm.style.display='none'}else if(step==2){sendForm.style.display='block'}if(step==2){el('step2Title').innerText=selectedMethod.name;el('step2Sub').innerText=(sendReceiveMode=='send'?'Send':'Receive')+' via '+selectedMethod.name+' • Fee '+(selectedMethod.flat?'$'+selectedMethod.fee+' flat':selectedMethod.fee+'%')+' • '+selectedMethod.time;var ic=el('step2Icon');ic.innerText=selectedMethod.icon;ic.style.background=selectedMethod.color;el('step2Api').innerText='API: '+(API_CONFIG.methodsApi[selectedMethod.name]?.provider||'Stripe');el('field1Label').innerText=selectedMethod.field;el('fReceiver').placeholder=selectedMethod.field;el('recvMethodName').innerText=selectedMethod.name;el('recvIconBig').innerText=selectedMethod.icon;el('recvHandleBig').innerText=cur?cur.handle:'$AndreUche';calcFee()}window.scrollTo(0,0)}
+function buildConfirm(){var amt=parseFloat(el('fAmount').value)||0;var fee=selectedMethod.flat?selectedMethod.fee:amt*selectedMethod.fee/100;var total=amt+fee;var recv=el('fReceiver').value.trim();var note=el('fNote').value.trim()||'Transfer';el('confirmIcon').innerText=selectedMethod.icon;el('confirmIcon').style.background=selectedMethod.color;el('confirmBox').innerHTML=`<div class="summaryRow"><span>Method</span><b>${selectedMethod.name} • ${API_CONFIG.methodsApi[selectedMethod.name]?.provider||'Stripe'} API</b></div><div class="summaryRow"><span>To</span><b>${recv}</b></div><div class="summaryRow"><span>Amount</span><b>${fmtUSD(amt)}</b></div><div class="summaryRow"><span>Fee</span><b>${fmtUSD(fee)}</b></div><div class="summaryRow"><span>Total</span><b>${fmtUSD(total)}</b></div><div class="summaryRow"><span>Note</span><b>${note}</b></div><div class="summaryRow"><span>Speed</span><b>${selectedMethod.time}</b></div><div class="summaryRow"><span>From</span><b>${cur.handle} • ${fmtUSD(cur.usd)}</b></div>`;el('confirmBtn').innerText=`Confirm & Send ${fmtUSD(total)} via API →`}
+function renderPopular(id){var e=el(id);if(!e)return;e.innerHTML=METHODS.filter(m=>m.popular).map(m=>{var idx=METHODS.indexOf(m);return `<div class="popCard" onclick="tapMethod(${idx})"><div class="pic" style="background:${m.color}">${m.icon}</div><b>${m.name}</b><small>${m.desc}</small><br><span>● ${m.users} users</span><br><small style="color:#111;font-weight:700">${m.fee}% fee • ${m.time}</small></div>`}).join('')}
+/* FIXED: tapMethod — works from Home even if logged out */
+function tapMethod(idx){if(!cur){pendingMethod=idx;toast('Please login first — then we open '+METHODS[idx].name);showAuth('login');return}goApp();showTab('transferTab');selectMethod(idx)}
+function renderMethods(filter=''){var list=METHODS.filter(m=>m.name.toLowerCase().includes(filter.toLowerCase()));var html=list.map(m=>{var idx=METHODS.indexOf(m);var api=API_CONFIG.methodsApi[m.name];return `<div class="methodRow ${m.name==selectedMethod.name?'active':''}" onclick="tapMethod(${idx})"><div class="pic" style="background:${m.color}">${m.icon}</div><div class="mid"><b>${m.name}</b><small>${m.desc}</small><br><span style="font-size:10px;background:#f0fdf4;color:#166534;padding:2px 6px;border-radius:99px;font-weight:700">API: ${api.provider}</span></div><div class="right"><b>${m.flat?'$'+m.fee+' flat':m.fee+'% fee'}</b><small>● ${m.time}</small></div><div class="arrow">›</div></div>`}).join('');if(el('methodsGrid'))el('methodsGrid').innerHTML=html;if(el('homeMethods'))el('homeMethods').innerHTML=METHODS.map(m=>`<div class="methodRow" onclick="tapMethod(${METHODS.indexOf(m)})"><div class="pic" style="background:${m.color}">${m.icon}</div><div class="mid"><b>${m.name}</b><small>${m.desc}</small></div><div class="right"><b>${m.flat?'$'+m.fee:m.fee+'%'}</b><small>● ${m.time}</small></div><div class="arrow">›</div></div>`).join('');if(el('walletMethods'))el('walletMethods').innerHTML=METHODS.slice(0,5).map(m=>`<div class="methodRow" onclick="tapMethod(${METHODS.indexOf(m)})"><div class="pic" style="background:${m.color}">${m.icon}</div><div class="mid"><b>${m.name}</b><small>${m.desc}</small></div><div class="right"><b>${m.flat?'$'+m.fee:m.fee+'%'}</b><small>● ${m.time}</small></div><div class="arrow">›</div></div>`).join('');renderPopular('homePopular');renderPopular('walletPopular');renderPopular('transferPopular')}
+function filterMethods(){renderMethods(el('searchMethod').value)}
+function selectMethod(i){selectedMethod=METHODS[i];renderMethods(el('searchMethod')?.value||'');calcFee();toast(selectedMethod.name+' selected — opening Details... API: '+(API_CONFIG.methodsApi[selectedMethod.name]?.provider||'Stripe'));setTimeout(()=>gotoStep(2),350)}
+function setAmt(v){el('fAmount').value=v;calcFee()}
+function calcFee(){var amt=parseFloat(el('fAmount').value)||0;var fee=selectedMethod.flat?selectedMethod.fee:amt*selectedMethod.fee/100;el('feeTxt').innerText=fmtUSD(fee);el('totalTxt').innerText=fmtUSD(amt+fee);el('sendTxt').innerText=fmtUSD(amt)}
+function renderAll(){if(!cur)return;el('dashName').innerText=cur.name.split(' ')[0];el('balTxt').innerText=fmtUSD(cur.usd);el('balNairaTxt').innerText=fmtNGN(cur.usd*1650);el('balUSD2').innerText=fmtUSD(cur.usd);el('balNGN2').innerText=fmtNGN(cur.usd*1650);el('myHandle').innerText=cur.handle;renderMethods();calcFee();var sent=cur.tx.filter(t=>t.amount<0).reduce((a,t)=>a+Math.abs(t.amount),0);var recv=cur.tx.filter(t=>t.amount>0).reduce((a,t)=>a+t.amount,0);el('txList').innerHTML=cur.tx.length?cur.tx.slice().reverse().map(t=>`<div class="tx"><div><b>${t.label}</b><br><small style="color:#999">${t.method} • ${t.date}</small></div><b style="color:${t.amount>=0?'#16a34a':'#c00'}">${t.amount>=0?'+':''}${fmtUSD(t.amount)}</b></div>`).join(''):'<p style="color:#888">No transfers yet</p>';el('activityCount').innerText=cur.tx.length+' transfers';el('totalSent').innerText=fmtUSD(sent);el('totalRecv').innerText=fmtUSD(recv);el('receiveLinks').innerHTML=METHODS.slice(0,6).map(m=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eef2ee"><b>${m.icon} ${m.name}</b><span style="font-size:12px;color:#666">${cur.handle}</span><button class="btn btn-light" style="padding:6px 12px" onclick="copyText('${cur.handle}')">Copy</button></div>`).join('')}
+function copyText(t){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('Copied: '+t));else toast('Copied: '+t)}
+function doSwap(){if(!cur){showAuth('login');return}var amt=parseFloat(prompt('Swap amount USD? e.g. 100'));if(!amt)return;cur.tx.push({label:'Swap USD → USDT',amount:0,method:'Swap',date:new Date().toLocaleString()});saveCur();renderAll();toast('Swap successful ✅')}
+function createReceiveLink(){if(!cur)return;var amt=parseFloat(el('recvAmt').value)||0;var link=`https://cryptobank-ng.com/pay/${(cur.handle).replace('$','')}/${selectedMethod.name}${amt?'?amount='+amt:''}`;copyText(link);toast('Receive link copied — share it');gotoStep(1)}
+async function doTransfer(){if(!cur)return;var recv=el('fReceiver').value.trim();var amt=parseFloat(el('fAmount').value)||0;var note=el('fNote').value.trim()||'Transfer';var fee=selectedMethod.flat?selectedMethod.fee:amt*selectedMethod.fee/100;var total=amt+fee;if(cur.usd<total){toast('Insufficient balance. Need '+fmtUSD(total));return}el('confirmBtn').innerText='⏳ Processing via API...';var ref='CBG'+Date.now().toString().slice(-8);var cfg=API_CONFIG.methodsApi[selectedMethod.name]||{provider:'Stripe'};var res=await apiTransfer({method:selectedMethod.name,receiver:recv,amount:amt,fee:fee,total:total,note:note,ref:ref,from:cur.handle});if(res.success){cur.usd-=total;cur.tx.push({label:`Sent to ${recv} — ${note}`,amount:-total,method:selectedMethod.name+' • '+res.provider+' API',date:new Date().toLocaleString()});saveCur();renderAll();el('confirmBtn').innerText='Confirm & Send →';showReceipt(selectedMethod.name,amt,recv,fee,total,ref,res.provider)}}
+function showReceipt(method,amt,recv,fee,total,ref,provider){el('rcAmt').innerText=fmtUSD(amt);el('rcTitle').innerText=method;el('rcApiTop').innerText=provider+' API';el('rcApi').innerText=provider+' API • '+API_CONFIG.mode;el('rcTo').innerText=recv;el('rcFrom').innerText=cur.handle+' • '+cur.name;el('rcFee').innerText=fmtUSD(fee);el('rcTotal').innerText=fmtUSD(total);el('rcMethod').innerText=method+' • '+provider;el('rcDetails').innerHTML=`Note: ${el('fNote').value||'Transfer'}<br>Speed: ${selectedMethod.time}`;el('rcRef').innerText=ref;el('rcDate').innerText=new Date().toLocaleString();el('receiptModal').classList.add('on')}
+function shareReceipt(){copyText('CryptoBank Receipt — '+el('rcRef').innerText+' — '+el('rcAmt').innerText+' via '+el('rcTitle').innerText)}
+function downloadReceipt(){var txt=`CRYPTOBANK NG — RECEIPT\nAmount: ${el('rcAmt').innerText}\nTo: ${el('rcTo').innerText}\nFrom: ${el('rcFrom').innerText}\nRef: ${el('rcRef').innerText}\nDate: ${el('rcDate').innerText}\nStatus: Completed via API`;var blob=new Blob([txt],{type:'text/plain'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='CryptoBank-Receipt-'+el('rcRef').innerText+'.txt';a.click();toast('Receipt downloaded ✅')}
 function closeModals(){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('on'))}
 window.onload=function(){renderMethods();calcFee();var e=localStorage.getItem('cb_global_cur');if(e){var f=GU().find(x=>x.email==e);if(f){cur=f;goApp()}}}
 </script>
 </body>
-                                                                                                                                            </html>
+   </html>
